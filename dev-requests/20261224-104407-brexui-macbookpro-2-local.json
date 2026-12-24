@@ -1,0 +1,22 @@
+{
+  "id": "20261224-104407-brexui-macbookpro-2-local",
+  "at": "2026-12-24T10:44:07+09:00",
+  "pc": "BREXui-MacBookPro-2.local",
+  "pcSlug": "brexui-macbookpro-2-local",
+  "user": "유병규",
+  "os": "mac",
+  "version": "0.48.10",
+  "team": "stagora",
+  "from": "R024",
+  "title": "복사 옮기기: 받는 쪽에 같은 이름의 디자인 화면(섹션 안)이 있으면 기획서 화면을 바꿔 끼우지 못하고 새로 놓음",
+  "problem": "J706(2026-12-24) LR-PRT-01-P를 ②(q1QkD0i2MPyGQOSFsH8Krf, 🎯 SB&DE)로 옮길 때 ②에 같은 이름 FRAME이 둘(기획서 최상위 프레임 2584x1946 + 디자인 섹션 「LR-PRT-01-P」 안의 디자인 프레임 315:136532, 1920x1080)이라 xPut ③(같은 이름 여럿 → 위치 같은 것만)에서 amb로 새 화면을 놓음. 요청자: 디자인 쪽 이름은 바꿀 수 없으니 기획서와 디자인을 구분해서 옮겨야 한다.",
+  "fix": "figma_plugin/code.js XPUT 구간 xPut(784~787줄 부근): 같은 이름 · 종류 후보가 여럿이고 위치로 못 고를 때, 원본과 크기(frames[].sig 앞 두 값 = w.h)가 같은 후보가 하나뿐이면 그것을 바꾼다. 또는 원본 최상위 화면이면 섹션 안 후보(부모가 SECTION인 것) 중 크기 · 구조(설명 패널 「Frame 1」 유무)가 다른 것은 후보에서 뺀다. xInfo의 dup 계산(761줄)도 같은 기준으로. docs/claude/transfer.md 「복사 옮기기」 같은 이름 여럿 줄도 함께 고침.",
+  "files": [
+    "figma_plugin/code.js",
+    "docs/claude/transfer.md"
+  ],
+  "status": "반영함",
+  "reply": "",
+  "doneAt": "2026-12-24T11:16:56+09:00",
+  "doneBy": "최고관리자"
+}

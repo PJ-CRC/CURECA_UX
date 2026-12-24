@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R023",
+  "kind": "request",
+  "reqId": "R023",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:39:58+09:00",
+  "from": "2026-12-24T10:35:37+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-01-P",
+  "nodeId": "72:4029",
+  "text": "원래 옮길때 기존 프레임은 삭제 되고 신규 프레임이 해당 위치로 가는게 아닌가?\n왜 이번에는 기존 프레임 위에 신규 프레임을 올렸지?",
+  "models": {
+    "claude-opus-5-5": 33
+  },
+  "calls": 33,
+  "input": 70,
+  "cacheWrite": 88307,
+  "cacheRead": 2398740,
+  "output": 16129,
+  "total": 2503246,
+  "usd": 1.5091,
+  "status": "완료",
+  "workMin": 3.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 1
+}

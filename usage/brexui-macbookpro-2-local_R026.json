@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R026",
+  "kind": "request",
+  "reqId": "R026",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:52:55+09:00",
+  "from": "2026-12-24T10:50:59+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "",
+  "nodeId": "",
+  "text": "이런식으로 디자인과 기획이 구분이 확실한대 왜 구분이 애매 하지?",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 35,
+  "cacheWrite": 67644,
+  "cacheRead": 1068139,
+  "output": 9469,
+  "total": 1145287,
+  "usd": 0.9443,
+  "status": "완료",
+  "workMin": 1.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

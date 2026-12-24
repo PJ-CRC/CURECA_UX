@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-133855_brex-gram-2",
+  "by": "하승현",
+  "at": "2026-12-24T13:38:55+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 언어셋 · Material Setup",
+  "base": "20261224-130350_brex-gram-2",
+  "pc": "BREX_GRAM_2",
+  "req": "",
+  "jobId": "",
+  "file": "../language-set/db/material-setup.md",
+  "orig": true,
+  "auto": true,
+  "work": "R060"
+}

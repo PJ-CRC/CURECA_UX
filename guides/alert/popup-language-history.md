@@ -722,3 +722,8 @@
 | 2026-12-23 |  | LID-MSA-041-T | Alert / Confirm / Toast | MS_Alert_041 | 추가 |  | This trolley is currently in use. | MS 소모품 Trolley · STAT SB 팝업 문구를 기존 문구에 맞춤 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-23 |  | LID-MSA-041-S | Alert / Confirm / Toast | MS_Alert_041 | 추가 |  | It cannot be moved to another sample trolley until its use is complete. | MS 소모품 Trolley · STAT SB 팝업 문구를 기존 문구에 맞춤 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-23 |  | LID-MSA-041-BP | Alert / Confirm / Toast | MS_Alert_041 | 추가 |  | OK | MS 소모품 Trolley · STAT SB 팝업 문구를 기존 문구에 맞춤 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSA-041-S | Alert / Confirm / Toast | MS_Alert_041 | 변경 | It cannot be moved to another sample trolley until its use is complete. | Please wait until its use is complete and try again. | 검체 적재 화면(SAM-03-01 · 03-03)에서도 쓰게 되어 세 화면에 맞는 문구로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSC-034-T | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | Reset this trolley? | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSC-034-S | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | The consumables and reagents loaded on {Trolley Name} will be reset. | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSC-034-BP | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | Reset | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSC-034-BS | Alert / Confirm / Toast | MS_Confirm_034 | 추가 |  | Cancel | LCR-01-01 소모품 Trolley 개별 [Reset] 버튼 추가 (Figma SH Room Section 4) | Claude (서보경 요청) |

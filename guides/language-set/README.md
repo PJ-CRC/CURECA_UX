@@ -41,7 +41,7 @@
 | [Information](db/information.md) | 81 | 81 | 0 | INF |
 | [Dashboard](db/dashboard.md) | 54 | 45 | 9 | DAS |
 | [Dashboard (All)](db/dashboard-all.md) | 47 | 47 | 0 | DAS |
-| [Material Setup](db/material-setup.md) | 419 | 390 | 29 | IVT, MAS |
+| [Material Setup](db/material-setup.md) | 450 | 397 | 53 | IVT, MAS |
 
 - **Alert · Confirm · Toast 팝업(MS 포함) 문구는 언어셋 DB가 아닙니다**(2026-12-14, R042): 언어셋 규칙과 별도로 관리하는 파일 `alert/popup-language.md`(팝업 문구)와 `alert/popup-language-history.md`(그 이력)에 둡니다. 예전 `db/alert.md`와 `db/history.md`의 팝업 이력 줄을 그리로 옮겼습니다. ID · ref 규칙은 `alert/popup-language.md` 머리.
 

@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R022",
+  "kind": "request",
+  "reqId": "R022",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:34:25+09:00",
+  "from": "2026-12-24T10:28:58+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-01-P",
+  "nodeId": "72:4029",
+  "text": "동일한 프레임명 찾아서 같은 위치로 이동 시켜야 하는데\n디자인 프레임들은 무시하고 기획 프레임 위치에 맞게 이동 시켜",
+  "models": {
+    "claude-opus-5-5": 25
+  },
+  "calls": 25,
+  "input": 49,
+  "cacheWrite": 100937,
+  "cacheRead": 1855855,
+  "output": 18759,
+  "total": 1975600,
+  "usd": 1.554,
+  "status": "완료",
+  "workMin": 3.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 1
+}
