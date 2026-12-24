@@ -179,3 +179,5 @@
 {"at":"2026-12-24T07:49:29.084Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:49:35.255Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 구성이 있는 검체 Trolley를 고칠 때 — 수정 불가 · 리셋 Confirm(#-# 회의)과 다시","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:07:51.569Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T08:07:58.503Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:07:58.556Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"decisions","via":"tab"}
