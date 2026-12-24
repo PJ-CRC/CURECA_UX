@@ -328,7 +328,7 @@
 | LCR-01-02 | 검체 적재 trolley 스캔 | 구성 없음: MS_Confirm_012 / 구성 있음: MS_Confirm_031 |
 | LCR-01-02 | 다른 차례의 소모품 Trolley 스캔 | 4-2 표 |
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
-| LCR-01-03 | 다른 검체 Trolley 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
+| LCR-01-03 | 다른 차례(같은 검체 Trolley의 다른 차례 포함) 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
 | LCR-01-03 | 잔여 항목이 적재된 Tray 스캔 | 적재된 만큼 slot 점유 & 선택한 Trolley 몫으로 카운팅 |
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
 | LCR-01-04 | [Add new] | Tray & 하위 데이터 저장, 필요 수량 차감, LCR-01-03으로 이동 |
@@ -414,7 +414,7 @@
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
 | 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Add new]도 저장 (Preparing) |
-| 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing |
+| 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing. 같은 검체 Trolley의 다른 차례 Tray도 026 |
 | 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | [Add new]와 [Done]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
 | 20 | POL-MAT-006 · 007 · 008 | 스캔 화면 [Next] | 삭제 (PKI-01 · LPR-01 안내 화면 [Next]는 유지) |
