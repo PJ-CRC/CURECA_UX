@@ -111,3 +111,4 @@
 {"at":"2026-12-24T07:00:14.848Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 구성이 있는 검체 Trolley를 고칠 때 — 수정 불가 · 리셋 Confirm(#-# 회의)과 다시","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:00:16.678Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:00:54.969Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"다시 답하기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:02:59.974Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
