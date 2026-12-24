@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_chat_20261223-180233",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-23T18:02:33+09:00",
+  "from": "2026-12-23T16:57:55+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "작업 대기에 있는 Material Setup 항목들 관련 정책서 확인 및 아래 링크에 있는 피그마 대조해서 이미 반영되어 있어서 필요 없는 항목…",
+  "turns": 12,
+  "models": {
+    "claude-opus-5-6": 93
+  },
+  "calls": 93,
+  "input": 206,
+  "cacheWrite": 1336188,
+  "cacheRead": 20798460,
+  "output": 192882,
+  "total": 22327736,
+  "usd": 18.7077
+}
