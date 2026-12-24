@@ -913,6 +913,7 @@
 | TI-STN-06-R01 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | SMTP Server 예시 값이 파일 경로("\\192.168.0.100\data\csv") | 서버 주소 예시로 (예: smtp.example.com) | 화면 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q7 답: 개발 쪽에서 확인 후 대응) |
 | TI-STN-06-R03 | Setting | SMTP Setting (TI-STN-06) | 기준 자료 변경 | 2 "입력 조건 없음" (Port Number 형식) | 숫자만 등 조건 확인 | 헌법 8조 | 제외 (2026-12-09, 바꾸지 않음 — 20261202-서보경-smtp-setting Q4 답: 개발 쪽에서 확인 후 대응) |
 | TI-STN-06-R02 | Setting | SMTP Setting (TI-STN-06) | 점검 발견 | 5 Use SMTP Feature를 Enable에서 Disable로 바꿔 저장하는 경우 [Save]가 비활성화되어 끌 수 없음 | 팀 논의 후 정함 | DS-0060 (PD-0002에서 옮김) | 반영 완료 (2026-12-09) |
+| TI-STN-08-R01 | Setting | Assay Pack Setting (TI-STN-08) | 기준 자료 변경 | 개수 표기 Items {N} + 노출 개수 Dropdown 「10 items」 (Items 오른쪽) | 노출 개수 Dropdown(숫자만, Default 10 · 10/30/50/100)을 왼쪽에 두고 「{N} of {M} Items」 한 줄. 디스크립션 · MD 표기 같이 | Common UX COMM-5-g (2026-12-11 Test Order Tobe · UI 문구 대조로 수정) | 제외 (2026-12-24, 바꾸지 않음 · 요청자 답 R037 Q6) |
 | LI-CPW-01-P-R01 | Profile | Profile (General) (LI-CPW-01-P) | 다른 화면 파급 | Email "필수 값 아님" (TI-CPW-01-P에는 없음) | T(TI-CPW-01-P)에도 같은 조건을 넣어 T/L 같게. L은 그대로 (2026-12-07 요청자 안대로) | TI-CPW-01-P | 반영 완료 (2026-12-10) |
 | LI-CPW-01-P-R02 | Profile | Profile (General) (LI-CPW-01-P) | 점검 발견 | ID 칸 예시 값이 "John Doe" | ID: user1234 (2026-12-07 요청자 안대로) | ID 조건 | 반영 완료 (2026-12-10) |
 | LI-CPW-02-P-R01 | Profile | Profile (Change Password) (LI-CPW-02-P) | 기준 자료 변경 | 비밀번호 조건을 화면에 다시 적음 | 조건 문장은 정책서 비밀번호 규칙과 같게 풀어 쓰고 끝에 「정책 참고 : POL-ACC-006」 (2026-12-07 요청자 안대로) | 헌법 3조 | 반영 완료 (2026-12-10) |
