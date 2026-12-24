@@ -245,6 +245,16 @@
 - 장비 통합 상태가 Not Initialized 또는 Ready이고 **소모품 구성이 없을 때만** 수정 가능
 - Completed는 소모품 구성으로 보지 않음
 
+### 5-6. 소모품 Trolley 개별 리셋 (LCR-01-01 [Reset])
+
+- 각 Trolley 목록 우측의 [Reset] → MS_Confirm_034 → 바로 리셋. 리셋 범위는 검체 항목 변경 때와 같음 (5-1)
+
+| 상태 | [Reset] | 리셋 뒤 |
+|---|---|---|
+| (없음) · Completed | 미노출 | - |
+| Preparing · Ready | 항상 활성화 | Trolley Name · Status 미노출, 해당 차례의 필요 수량 업데이트 |
+| In use | 장비 통합 상태가 Not Initialized 또는 Ready일 때만 활성화 | In use 유지, 적재 데이터만 리셋, 해당 차례의 필요 수량 업데이트 |
+
 ## 6. STAT Storage
 
 - LI-TSS-PSI-01의 **STAT 탭**에 **한 행**으로 노출. Location은 「STAT Storage」 고정
@@ -304,6 +314,7 @@
 | LCR-01-01 | 필요 수량 | 적재되지 않은 항목 · 수량만 노출 (4-2) |
 | LCR-01-01 | Trolley 차례 Dropdown | All(디폴트) · 1st Trolley · 2nd Trolley … |
 | LCR-01-01 | Choose the trolley to load | 차례를 투입 순서대로 노출. LCR-01-05 [Done] 뒤 Trolley Name + 상태 배지 |
+| LCR-01-01 | [Reset] | MS_Confirm_034 (5-6) |
 | LCR-01-02 | 검체 적재 trolley 스캔 | 구성 없음: MS_Confirm_012 / 구성 있음: MS_Confirm_031 |
 | LCR-01-02 | 다른 차례의 소모품 Trolley 스캔 | 4-2 표 |
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
@@ -338,6 +349,7 @@
 | MS_Confirm_031 | 소모품 Trolley가 구성된 검체 항목을 추가 · 제거 · 이동할 때 | SAM-01-01 ~ 04 · 02-02 · 03-02, LCR-01-02 · 01-03, DXI-01 |
 | MS_Confirm_032 | 다른 차례에서 Completed된 소모품 Trolley 스캔 | LCR-01-02 |
 | MS_Confirm_033 | 다른 차례의 Preparing · Ready 소모품 Trolley 스캔 | LCR-01-02 |
+| MS_Confirm_034 | 소모품 Trolley 목록의 [Reset] 선택 | LCR-01-01 |
 | MS_Alert_036 | Run Start(Batch ID 생성)한 검체 Trolley의 Tube · Socket · Tray · Trolley 스캔 | SAM-01-01 ~ 03-03 |
 | MS_Alert_037 | STAT Run Start 뒤 STAT 검체가 모두 반환되기 전 STAT Storage 스캔 | DXI |
 | MS_Alert_038 | 신규만 넣는 품목에 이미 쓴 항목 스캔 | DXI-02 · 05 |
@@ -403,7 +415,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제 추가 |
+| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제, LCR-01-01 [Reset] 선택 시 개별 리셋(MS_Confirm_034) 추가 |
 | 25 | POL-MAT-010 규칙 4 | 품목이 남으면 「사용 중인 Trolley」 | 「품목이 남은 Trolley」로 바꿈 (In use와 구분) |
 | 26 | POL-MAT-009 규칙 4 | Lot을 구성한 PCR Box는 MS_Confirm_030으로 재구성 | 구성품이 모두 미사용일 때만. 1개라도 썼으면 MS_Alert_039로 막음 |
 | 27 | POL-MAT-009 규칙 1, POL-INV-007 규칙 1 | 다른 박스와 섞어 쓰지 않음 | 사용자가 지킬 원칙이고 시스템이 걸러내지 못함을 명시 |
@@ -412,7 +424,7 @@
 
 ### 10-5. 정책서와 함께 바꿀 것
 
-- 팝업 목록: MS_Confirm_031 ~ 033, MS_Alert_036 ~ 041 추가, MS_Confirm_027 사용 안 함
+- 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 041 추가, MS_Confirm_027 사용 안 함
 - Common UX 가이드 Confirm: 버튼 3개인 경우 추가 (MS_Confirm_032는 [Reset] · [Continue] · [X])
 
 ### 10-6. 아직 정하지 않은 것
