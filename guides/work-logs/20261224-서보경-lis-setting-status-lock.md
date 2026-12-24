@@ -71,7 +71,7 @@ started: 2026-12-24
 
 | # | 무엇 (절차 4번 순서 3 "뒤 단계로 넘김"의 1 ~ 5) | 관련된 곳 (CID · 디스크립션 번호) | 넘기는 곳 (2단계 / 3단계) | 이어진 번호 (Q · C · 논의 대상 ID / 근거로 풀림) |
 | --- | --- | --- | --- | --- |
-| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 정책서 POL-SYS-001 · POL-SYS-002에 장비 통합 상태 조건(DS-0069)이 들어 있는지 확인 | TI-STN-04-01-T #2 ~ #6 · TI-STN-04-02-T #4 · #5 | 2단계 | |
+| 1 | 4. 요청과 기존 화면이 맞지 않는 곳: 정책서 POL-SYS-001 · POL-SYS-002에 장비 통합 상태 조건(DS-0069)이 들어 있는지 확인 | TI-STN-04-01-T #2 ~ #6 · TI-STN-04-02-T #4 · #5 | 2단계 | 근거로 풀림 (POL-SYS-001 규칙 9 · POL-SYS-002 규칙 7, DS-0069 반영 2026-12-24) |
 | 2 | 5. 대상 화면에서 찾은 고칠 점: 화면 MD 「화면 표기 글자」 표 출처에 없는 케이스 `Case 1-3`이 있음 (케이스는 1-1 · 1-2뿐) → `Case 1-1 · 1-2` | TI-STN-04-01-T 화면 MD 「화면 표기 글자」 Order Reception Mode · Query Mode · T-IOS Network · Push Mode Only · Port 줄 | 3단계 | |
 
 ## 대상 화면의 반영 대기 항목
@@ -82,6 +82,46 @@ started: 2026-12-24
 | 1 논의 결정 (DS-0069, 기준 TI-STN-08-P 6) | Code Mapping (TI-STN-04-02-T) | TI-STN-04-02-T-R04 | 4 [Edit] · 5 [Save] (장비 통합 상태 조건 없음) | 디스크립션에 넣음: 4 [Edit] · 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save] 버튼 비활성화 (Disabled)」 (5의 수정 내역 조건은 그대로 두고 더함) (POL-SYS-002) | 반영 (화면설계서 작업대기에서 고른 항목, 요청 R030) |
 
 ## 근거
+
+요건 1 읽는 강도: 정책 전부 + 장비 · Alert · 권한 (경로 분기 기준 4 그대로). 화면 `basis`(2026-11-27 14:45) 뒤로 바뀐 걸린 정책은 POL-SYS-001 규칙 9 · POL-SYS-002 규칙 7뿐(이 요건 자체, DS-0069)이라 요건 추가 없음.
+
+**읽은 자료 목록**
+
+| 요건 | 종류 | 자료 (ID · 파일) | 연결 근거 (왜 이 요건과 관련 있나) | 설계에 씀 (O / -) | 쓰는 화면 · 요소 | 설계에 쓸 규칙 (번호 · 문장, `-`면 쓰지 않는 이유) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 정책 | POL-SYS-001 | 정책 `cids`에 TI-STN-04-01-T, 화면 머리말 `policies` | O | Interface Configuration (TI-STN-04-01-T) #2 · #3 · #4 · #5 · #6 | 규칙 9: "Interface Configuration은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 Transport Protocol(Radio) · Order Reception Mode(Dropdown) · T-IOS Network · LIS Network 입력칸과 [Save]를 비활성화함 (DS-0069)". 규칙 5(Push Mode일 때만 Port)는 그대로 |
+| 1 | 정책 | POL-SYS-002 | 정책 `cids`에 TI-STN-04-02-T, 화면 머리말 `policies` | O | Code Mapping (TI-STN-04-02-T) #4 [Edit] · #5 [Save] | 규칙 7: "Code Mapping은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 고칠 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save]를 비활성화함 (DS-0069)" |
+| 1 | 논의 대상 | DS-0069 (종료) | 반영 대기 항목 근거 | O | 두 화면 | 결정: 설정 변경은 Not Initialized 또는 Ready일 때만, 그 밖에는 UI 입력 컨트롤 비활성화. 표기 모양은 기준 화면 Assay Pack File Details (TI-STN-08-P) #4 [Save] 활성화 조건 두 줄과 같게. Tube · LIS에는 안내 배너 넣지 않음 |
+| 1 | 화면 (기준) | TI-STN-08-P #4 [Save] | DS-0069가 기준 모양으로 정함 | O | 두 화면의 활성화 조건 줄 | 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save] 버튼 비활성화 (Disabled)」 |
+| 1 | 정책 | POL-COM-005 | 화면 머리말 `policies` | - | | (CURECA마다 설정을 따로 둠. 이번 조건과 상관없음 — 상태는 상단에서 고른 CURECA의 장비 통합 상태) |
+| 1 | 정책 | POL-TST-010 | TI-STN-04-02-T 머리말 `policies` | - | | (검사 항목 목록 규칙이라 이 요건에 쓰이지 않음) |
+| 1 | 정책 | POL-COM-001 ~ 007 | 공통 정책 전부 | - | | (상태 조건과 이어지는 규칙 없음. POL-COM-007 실시간 갱신은 상태 바뀜 반영의 일반 규칙으로만 참고) |
+| 1 | 정책 | POL-EQP-001 · POL-EQP-002 | 장비 통합 상태값 정의 | O | 두 화면 조건 줄의 상태 이름 | 장비 통합 상태: Not Initialized / Initializing / Ready / Running / Partial Running / Stopping / Paused / Error. 규칙 2: 어느 단계의 상태인지 함께 밝힘 (「장비 통합 상태가 …」) |
+| 1 | 정책 | `policy/equipment-states.md` 2 · 7절 | 장비 상태 | - | | (2절 상태별 동작과 어긋남 없음. 7절 「상태별 제한」 모음 표에 LIS Setting 줄이 없으나 모음 표라 정의는 POL-SYS-001 · 002에 있음, 화면에 영향 없음) |
+| 1 | 기준데이터 | `glossary/status-values.csv` · `glossary/terms.csv` | 상태값 표기 | O | 조건 줄 상태 이름 | UI 표기: Not Initialized, Initializing, Ready, Running, Partial Running, Stopping, Paused, Error |
+| 1 | Alert | `alert/alert-catalog.csv` Confirm_010 · Confirm_016 · Alert_017 · Alert_052 | 화면 Alert 표의 코드 | - | | (버튼이 비활성화되면 열리지 않을 뿐 문구 · 사용처는 바뀌지 않음) |
+| 1 | 권한 | `policy/permission-matrix.csv` Setting > LIS Setting | User Type | - | | (Service · Admin, 이번 조건과 따로 둠. client-mode-matrix는 T-IOS 전용이라 해당 없음) |
+
+**관련 자료 없는 영역 · 요소**
+
+없음
+
+**대조**
+
+| 요건 · 화면 · 요소 | 결과 | 근거 | 다음 |
+| --- | --- | --- | --- |
+| 요건 1 · Interface Configuration (TI-STN-04-01-T) #2 · #3 · #4 · #6 입력 컨트롤, #5 [Save] | 정책에 있음 | POL-SYS-001 규칙 9 | 3단계에서 반영 대기 TI-STN-04-01-T-R05 값대로 넣고 정책 참고 POL-SYS-001 |
+| 요건 1 · Code Mapping (TI-STN-04-02-T) #4 [Edit] · #5 [Save] | 정책에 있음 | POL-SYS-002 규칙 7 | 3단계에서 반영 대기 TI-STN-04-02-T-R04 값대로 넣고 정책 참고 POL-SYS-002 |
+
+**정책 수정 범위**
+
+없음 (두 정책에 DS-0069 결정이 이미 들어 있음)
+
+**용어 목록**
+
+| 원래 표현 | 표준어 | 어디서 | 새 용어면 처리 | 찾은 때 (2단계 / 3단계) |
+| --- | --- | --- | --- | --- |
+| 없음 (요건 · 반영 대기 문구의 「장비 통합 상태」 · 상태값 이름 · 「비활성화 (Disabled)」 모두 표준어) | | TI-STN-04-01-T-R05 · TI-STN-04-02-T-R04 | | 2단계 |
 
 ## 설계
 
@@ -103,7 +143,7 @@ started: 2026-12-24
 
 | # | 생긴 날 | 단계 · 절차 (질문 번호 또는 `예외`) | 물은 것 | 관련된 곳 (CID · 디스크립션 번호 · Language ID) | 답을 받을 때까지 둔 모습 (예외 질문만) | 답 (날짜) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12-24 | 1단계 · 절차 5 (물을 것 7) | 요건 목록과 흐름대로 진행할지 | 요건 1 (TI-STN-04-01-T · TI-STN-04-02-T) | | |
+| 1 | 2026-12-24 | 1단계 · 절차 5 (물을 것 7) | 요건 목록과 흐름대로 진행할지 | 요건 1 (TI-STN-04-01-T · TI-STN-04-02-T) | | 이대로 진행 (2026-12-24) |
 
 ## 이 작업의 논의 대상
 
