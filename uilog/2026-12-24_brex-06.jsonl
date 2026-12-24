@@ -201,3 +201,5 @@
 {"at":"2026-12-24T06:57:17.606Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-24T06:57:28.340Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Change_History","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
 {"at":"2026-12-24T06:57:28.382Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Figma_Workbench","tab":"","from":"Change_History","fromTab":"","via":"nav"}
+{"at":"2026-12-24T07:21:12.315Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
+{"at":"2026-12-24T07:21:12.726Z","pc":"brex-06","team":"stagora","sid":"my13ge2qn44v","t":"view","page":"Change_History","tab":"","from":"Figma_Workbench","fromTab":"","via":"nav"}
