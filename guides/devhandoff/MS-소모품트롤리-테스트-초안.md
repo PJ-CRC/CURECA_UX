@@ -342,7 +342,7 @@
 | LCR-01-05 | 이어서 쓰는 Trolley | 이미 적재된 2F~6F Tray는 최대 5개에 포함, 1F Tray는 미포함. 1F에 소모품/시약이 적재된 Tray(반환된 Tray)가 있으면 빈 Tray로 교체해야 Ready (1F 스캔 시 MS_Confirm_008). 교체하지 않고 [Done]하면 Preparing. 뺀 Tray는 2F~6F에 적재할 수 있고, 이때 5개에 포함 |
 | LCR-01-05 | [Remove] | 적재된 Trolley floor 수가 1개 이상이면 활성화 |
 | LCR-01-05 | [Done] | Tray를 1개 이상 적재하면 활성화 (필요 수량을 floor에 모두 적재하지 않아도 가능). 저장 뒤 상태는 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재했으면 Ready, 하나라도 모자라면 Preparing, 도킹된 Trolley는 In use 유지. LCR-01-01로 이동하고 새로 Ready가 된 경우만 MS_Toast_008 |
-| PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
+| PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley나 STAT 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
 | PKI-03, LPR-03 | 필요 항목 외 PK/IC Tube · PCR Box 스캔 | MS_Alert_040. 026으로 옮겨 온 socket의 잔여 항목이 필요 항목 외면 「NN/-」 표기 |
 | LTG-02-01 · 02-03 | Lot grouping 완료한 PCR Box 재스캔 | 구성품이 모두 미사용: MS_Confirm_030 / 1개 이상 사용(Used Counts 1 이상): MS_Alert_039 |
 
