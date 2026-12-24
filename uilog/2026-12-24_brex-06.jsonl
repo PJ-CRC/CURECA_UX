@@ -299,3 +299,6 @@
 {"at":"2026-12-24T08:16:04.736Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Material Setup(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:16:06.694Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:17:25.091Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"backlog","from":"Common_UX_Guide","fromTab":"spec","via":"reload"}
+{"at":"2026-12-24T08:17:55.471Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-24T08:17:55.535Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"backlog","via":"nav"}
+{"at":"2026-12-24T08:17:58.705Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Agents","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
