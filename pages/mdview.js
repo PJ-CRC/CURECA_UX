@@ -31,15 +31,27 @@
   function mdNo(n){ return /\)$/.test(n) ? n : n.replace(/[.:]$/, '') + '.'; }
   /* 질문 줄(2026-11-26): 「Q1 질문 - 값 / 값 (추천: 값, 근거)」 → 질문 · 고를 값(▪, 추천 표시) · 덧붙임.
      나눔은 괄호 밖의 「 - 」 · 「 - 」 가운데, 뒤에 괄호 밖 「 / 」가 있는 마지막 것. 끝의 「중 무엇으로 할지」는 질문 쪽으로 */
+  // 끝에 붙은 괄호 「값 (덧붙임)」: 끝의 닫는 괄호에서 거꾸로 짝을 찾는다(안의 괄호는 한 겹까지). 예전 정규식은 글 길이의 제곱으로 느려졌다
+  function mdTail(s){
+    s = s.trim(); if (!/[)）]$/.test(s)) return null;
+    for (var k = s.length - 1, dep = 0; k >= 0; k--) {
+      if (s[k] === ')' || s[k] === '）') { if (++dep > 2) return null; }
+      else if ((s[k] === '(' || s[k] === '（') && --dep === 0) return [s.slice(0, k).trim(), s.slice(k + 1, -1).trim()];
+    }
+    return null;
+  }
+  var MAX_Q = 8000;   // 이보다 긴 줄은 질문으로 나누지 않는다(2026-12-24, 보안 점검 8번 F21)
   function mdQ(body){
-    var b = String(body), best = -1, sepLen = 0, seps = [' - ', ' — ', ' – '];
-    seps.forEach(function(sp){ var idx = -1; while ((idx = b.indexOf(sp, idx + 1)) >= 0) { if (mdSplitTop(b.slice(idx + sp.length), ' / ').length >= 2 && idx > best) { best = idx; sepLen = sp.length; } } });
+    var b = String(body), best = -1, sepLen = 3, at = [], end = b.lastIndexOf(' / '), k; if (b.length > MAX_Q || end < 0) return null;
+    [' - ', ' — ', ' – '].forEach(function(sp){ var idx = -1; while ((idx = b.indexOf(sp, idx + 1)) >= 0 && idx < end) at.push(idx); });
+    at.sort(function(x, y){ return y - x; });   // 뒤에서부터: 뒤에 괄호 밖 「 / 」가 있는 첫 자리가 답
+    for (k = 0; k < at.length && k < 60; k++) if (mdSplitTop(b.slice(at[k] + sepLen), ' / ').length >= 2) { best = at[k]; break; }
     if (best < 0) return null;
     var q = b.slice(0, best).trim(), opts = mdSplitTop(b.slice(best + sepLen), ' / ').map(function(x){ return x.trim(); }).filter(Boolean);
     if (opts.length < 2 || opts.length > 6) return null;
     var note = '', last = opts[opts.length - 1];
-    var nm = /^(.*?)\s*[(（]([^()（）]*(?:[(（][^()（）]*[)）][^()（）]*)*)[)）]\s*$/.exec(last);
-    if (nm && nm[1].trim()) { note = nm[2].trim(); last = nm[1].trim(); }
+    var nm = mdTail(last);
+    if (nm && nm[0]) { note = nm[1]; last = nm[0]; }
     var ask = /\s*(중\s*(?:무엇으로|어느\s*쪽으로?|무엇을|어떤\s*것으로)\s*(?:할지|정할지|고를지)?)$/.exec(last);
     if (ask) { last = last.slice(0, ask.index).trim(); q += ' - ' + ask[1]; }
     opts[opts.length - 1] = last;
@@ -54,7 +66,8 @@
   }
   /* 이름 붙은 고를 값(2026-12-04 J1091): 「질문: 1-A 값 / 1-B 값」처럼 값 앞에 「번호-글자」를 붙여 한 줄로 쓴 질문 → 질문 번호는 그 번호(Q1), 값은 「1-A 값」 그대로 */
   function mdQAB(body){
-    var b = String(body), m = /(^|[\s:：(（])(\d{1,2})-A\s+/.exec(b); if (!m) return null;
+    var b = String(body); if (b.length > MAX_Q) return null;
+    var m = /(^|[\s:：(（])(\d{1,2})-A\s+/.exec(b); if (!m) return null;
     var n = m[2], at = m.index + m[1].length, q = b.slice(0, at).replace(/[\s:：(（]+$/, '').trim();
     var parts = b.slice(at).split(new RegExp('\\s*/\\s*(?=' + n + '-[A-Z]\\s)')).map(function(x){ return x.trim(); }).filter(Boolean);
     if (!q || parts.length < 2 || parts.length > 6 || !parts.every(function(p){ return new RegExp('^' + n + '-[A-Z]\\s').test(p); })) return null;
@@ -124,7 +137,8 @@
   }
   function mdView(src){
     qSec = false;
-    var L = String(src || '').replace(/\r/g, '').split('\n'), html = '', para = [], lists = [], i = 0;
+    // 줄 안의 아주 긴 빈칸은 줄인다(화면에는 어차피 한 칸): 아래 정규식들이 빈칸 수의 제곱으로 느려지지 않게(보안 점검 8번 F23 · F25 · F31)
+    var L = String(src || '').replace(/\r/g, '').split('\n').map(function(l){ return l.length < 60 ? l : l.replace(/\s{60,}/g, function(w){ return w.slice(0, 59); }); }), html = '', para = [], lists = [], i = 0;
     function endPara(){ if (para.length) { html += para.map(mdLine).join(''); para = []; } }
     function endLists(d){ while (lists.length > d) { html += '</li></' + lists.pop().t + '>'; } }
     function endAll(){ endPara(); endLists(0); }

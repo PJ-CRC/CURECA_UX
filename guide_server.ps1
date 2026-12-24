@@ -514,6 +514,18 @@ function Can-Write([string[]]$keys) {
   $u = Current-User; if (-not $u) { return $false }
   $w = @(User-Writes $u); foreach ($k in $keys) { if ($w -contains $k) { return $true } }; return $false
 }
+# 쓰기 권한이 하나라도 있는지(감시 켜고 끄기 · 서버 끄기, node/server/core.js anyWrite와 같다)
+function Any-Write {
+  if (-not $isBrowser -or -not (Auth-Required)) { return $true }
+  $u = Current-User; return ([bool]$u -and @(User-Writes $u).Count -gt 0)
+}
+# 등록할 팀: 본문에 팀이 있으면 그 팀(없는 팀 · 화면에서 소속 아닌 팀은 거절), 없으면 지금 팀(보안 점검 8번 F26)
+function Team-In($t) {
+  $t = [string]$t; if (-not $t) { return $script:Team }
+  if (@(Team-Ids) -notcontains $t) { throw ('팀을 찾지 못했습니다: ' + $t) }
+  if ($isBrowser -and (Auth-Required) -and (@(My-Teams) -notcontains $t)) { throw '소속된 팀에만 등록할 수 있습니다.' }
+  return $t
+}
 # ── 팀 (v0.13.0~): 같은 회사 안의 업무 구분. 일정/작업 · UX 문서 · 변경 이력 · 사용량 통계를 팀 단위로 쓴다(메뉴마다 단계별로 옮김)
 #  팀 목록 = .history/config/teams.json {items:[{id, name, legacy, createdAt, by}]} (깃으로 모든 PC 공유, 웹으로 내보내지 않음). 최고관리자만 바꾼다
 #   파일이 없으면 CURECA 하나로 본다(최고관리자가 처음 바꿀 때 만든다. PC마다 따로 만들어 깃에서 부딪히지 않게)
@@ -997,6 +1009,7 @@ while ($l.IsListening) {
     if ($path -notlike '/api/*' -and ($path -match '[~:\x00]' -or $path -match '[. ](/|$)')) { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
     if ($path -match '^/(\.git|\.claude|\.update|\.release|node_modules|figma_plugin)(/|$)') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
     if ($path -match '^/\.history(/|$)' -and $path -notmatch '^/\.history/(teams/[^/]+/)?(guides|minutes|prototypes|attach|shots)/') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }
+    if ($path -match '^/workbench(/|$)' -and $path -notmatch '^/workbench/(\.(update|plan_usage)\.json|\.launch_progress\.js|(req_images|job_files)/.+)$') { Send $c 404 'text/plain' $Utf8.GetBytes('not found'); continue }   # 보안 점검 8번 F16
     # Origin 'null'은 아무 웹 페이지의 샌드박스 iframe도 보낼 수 있다. 이 예비 서버에는 플러그인 연결 키가 없으니 받지 않는다(F17 - 플러그인은 Node 서버에서만)
     if ([string]$req.Headers['Origin'] -eq 'null' -and $path -like '/api/*') { SendJson $c 403 @{ error = '예비 서버에서는 Figma 플러그인을 쓸 수 없습니다.' }; continue }
     # 다른 사이트의 링크 · 그림으로 API를 부르지 못하게(GET은 Origin이 오지 않는다, 보안 점검 6번 F6)
@@ -1048,7 +1061,7 @@ while ($l.IsListening) {
     if (($isBrowser -or $path -like '/api/accounts*' -or $path -eq '/api/me/password') -and (Auth-Required)) {
       $rel0 = $path.TrimStart('/'); if ($rel0 -eq '') { $rel0 = 'Common_UX_Guide.html' }
       # 계정 정보를 아직 못 받은 새 PC: 로그인 화면의 [깃허브 연결](/api/setup/launch)은 로그인 없이 된다
-      $open = ($rel0 -in 'Login.html', 'appnav.css', 'appnav.js', 'VERSION') -or ($path -in '/api/alive', '/api/bye') -or ($path -eq '/api/setup/launch' -and (Need-Sync)) -or ($rel0 -match '\.(css|js|png|jpe?g|svg|ico|woff2?)$' -and $rel0 -notlike 'prototypes/*')
+      $open = ($rel0 -in 'Login.html', 'appnav.css', 'appnav.js', 'VERSION') -or ($path -in '/api/alive', '/api/bye') -or ($path -eq '/api/setup/launch' -and (Need-Sync)) -or ($rel0 -match '\.(css|js|png|jpe?g|svg|ico|woff2?)$' -and $rel0 -notmatch '^(\.history/)?prototypes/')
       if (-not $open) {
         $u = Current-User
         if (-not $u) {
@@ -1056,7 +1069,7 @@ while ($l.IsListening) {
           $c.Response.Redirect('/Login.html?next=' + [Uri]::EscapeDataString($req.Url.PathAndQuery)); $c.Response.Close(); continue
         }
         $allowed = @(User-Menus $u); $need = $null
-        foreach ($m in $Menus) { if ($m.pages -contains $rel0 -or ($m.key -eq 'proto' -and $rel0 -like 'prototypes/*')) { $need = $m.key; break } }
+        foreach ($m in $Menus) { if ($m.pages -contains ($rel0 -replace '^pages/', '') -or ($m.key -eq 'proto' -and $rel0 -match '^(\.history/)?prototypes/')) { $need = $m.key; break } }
         $api = @{ '/api/usage' = 'usage'; '/api/prototypes' = 'proto'; '/api/accounts' = 'accounts'; '/api/sheet' = 'plan'; '/api/sheet/data' = 'plan'; '/api/minutes' = 'plan'; '/api/plan/files' = 'plan'; '/api/guides/gitlog' = 'guide'; '/api/guides/gitfile' = 'guide' }
         if ($api.ContainsKey($path)) { $need = $api[$path] }
         if ($need -and $allowed -notcontains $need) {
@@ -1172,6 +1185,7 @@ while ($l.IsListening) {
     if ($path -eq '/api/shutdown' -and $req.HttpMethod -eq 'POST') {
       $origin = $req.Headers['Origin']
       if ($origin -and $origin -ne "http://localhost:$Port") { throw '허용되지 않은 요청입니다.' }
+      if (-not (Any-Write)) { throw '읽기 권한만 있는 계정은 서버를 끌 수 없습니다.' }
       SendJson $c 200 @{ ok = $true }; Stop-Server '종료 요청으로 서버를 껐습니다.'
     }
 
@@ -1191,6 +1205,7 @@ while ($l.IsListening) {
       $body = (New-Object IO.StreamReader($req.InputStream, $Utf8)).ReadToEnd() | ConvertFrom-Json
       if ($path -eq '/api/setup') {
         $s = Read-Setup
+        if ([string]$body.figmaUrl -and [string]$s.figmaUrl -and [string]$body.figmaUrl -ne [string]$s.figmaUrl -and -not (Can-Write @('workbench'))) { throw ((Ro-Msg 'workbench') + ' (작업 링크 바꾸기)') }
         foreach ($k in 'done', 'user', 'figmaUrl', 'autoAt', 'autoWatch') { if ($null -ne $body.$k) { $s | Add-Member -NotePropertyName $k -NotePropertyValue $body.$k -Force } }
         if ($body.checks) { $s | Add-Member -NotePropertyName checks -NotePropertyValue $body.checks -Force }
         # Claude Code 경로 직접 지정(7단계): where claude 결과(여러 줄이면 첫 줄). 빈 값이면 자동으로 찾기
@@ -1250,8 +1265,8 @@ while ($l.IsListening) {
           }
           # Claude Code(터미널)를 이 폴더에서 띄우고 바로 요청 감시를 시작한다 (이 PC에 로그인된 Claude 계정)
           'claude-cli' { Open-ClaudeCli }
-          'agent-start' { Start-Agent }
-          'agent-stop' { Stop-Agent }
+          'agent-start' { if (-not (Any-Write)) { throw '읽기 권한만 있는 계정은 감시를 켜고 끌 수 없습니다.' }; Start-Agent }
+          'agent-stop' { if (-not (Any-Write)) { throw '읽기 권한만 있는 계정은 감시를 켜고 끌 수 없습니다.' }; Stop-Agent }
           default { throw "알 수 없는 앱: $($body.app)" }
         }
         SendJson $c 200 @{ ok = $true }; continue
@@ -1647,7 +1662,7 @@ while ($l.IsListening) {
             if ($kind -eq 'prototype-sync') { $hit = $items | Where-Object { $_.kind -eq $kind -and $_.proto -eq [string]$body.proto -and $_.status -eq '대기' } | Select-Object -First 1 }
             if (-not $hit) {
               $n = 1; foreach ($i in $items) { $v = [int]([string]$i.id -replace '\D', ''); if ($v -ge $n) { $n = $v + 1 } }
-              $hit = [pscustomobject]@{ id = ('J{0:000}' -f $n); kind = $kind; team = $(if ([string]$body.team) { [string]$body.team } else { $script:Team }); fileKey = $key; nodeId = $nid; name = ([string]$body.name).Trim(); link = [string]$body.link; text = ([string]$body.text).Trim(); guide = $(if ($kind -in 'guide-check', 'guide-edit') { [string]$body.guide } else { '' }); revFrom = [string]$body.revFrom; revTo = [string]$body.revTo; items = $(if ($kind -eq 'text') { , @($body.items) } else { , @() }); status = '대기'; note = ''; by = [string]$body.by; takenBy = ''; createdAt = $now; updatedAt = $now }
+              $hit = [pscustomobject]@{ id = ('J{0:000}' -f $n); kind = $kind; team = $(Team-In $body.team); fileKey = $key; nodeId = $nid; name = ([string]$body.name).Trim(); link = [string]$body.link; text = ([string]$body.text).Trim(); guide = $(if ($kind -in 'guide-check', 'guide-edit') { [string]$body.guide } else { '' }); revFrom = [string]$body.revFrom; revTo = [string]$body.revTo; items = $(if ($kind -eq 'text') { , @($body.items) } else { , @() }); status = '대기'; note = ''; by = [string]$body.by; takenBy = ''; createdAt = $now; updatedAt = $now }
               # guide-check 범위: '' = 가이드(작업 기준 파일의 화면만), 'spec' = 정의서(화면 · 다른 문서 · 프로토타입)
               if ($kind -eq 'guide-check') { $hit | Add-Member -NotePropertyName scope -NotePropertyValue $(if ([string]$body.scope -eq 'spec') { 'spec' } else { '' }) }
               # 파일형 문서의 수정 요청: 고칠 파일(meta.files의 이름, 보기 화면이 고른 항목의 파일)
@@ -1713,7 +1728,7 @@ while ($l.IsListening) {
           if (-not $title -and -not $text) { throw '작업 내용을 입력해 주세요.' }
           $name = $PcSlug + '_' + (Get-Date).ToString('yyyyMMdd-HHmmss')
           Save-HistEntry $name ([ordered]@{
-            id = $name; kind = 'work'; team = $(if ([string]$body.team) { [string]$body.team } else { $script:Team }); at = (Now); by = [string]$body.by; doneBy = [string]$body.doneBy; pc = $PcName
+            id = $name; kind = 'work'; team = $(Team-In $body.team); at = (Now); by = [string]$body.by; doneBy = [string]$body.doneBy; pc = $PcName
             reqId = ''; fileKey = [string]$body.fileKey; fileName = [string]$body.fileName; page = [string]$body.page; frame = [string]$body.frame; nodeId = [string]$body.nodeId
             type = [string]$body.type; text = $(if ($title) { $title } else { $text }); note = $(if ($title) { $text } else { '' }); shot = (Copy-HistShot $body.fileKey $body.nodeId $name)
           })
@@ -1898,7 +1913,7 @@ while ($l.IsListening) {
           $n = 1; foreach ($i in $items) { $v = [int]([string]$i.id -replace '\D', ''); if ($v -ge $n) { $n = $v + 1 } }
           $rid = 'R{0:000}' -f $n
           $imgs = Save-Attach $rid $body.images
-          $items = @([pscustomobject]@{ id = $rid; team = $(if ([string]$body.team) { [string]$body.team } else { $script:Team }); nodeId = [string]$body.nodeId; frame = [string]$body.frame; page = [string]$body.page; fileKey = [string]$body.fileKey; fileName = [string]$body.fileName; editable = [bool]$body.editable; type = [string]$body.type; priority = [string]$body.priority; layout = [string]$body.layout; text = $txt; status = '대기'; note = ''; author = [string]$body.by; updatedBy = [string]$body.by; createdAt = $now; updatedAt = $now }) + $items
+          $items = @([pscustomobject]@{ id = $rid; team = $(Team-In $body.team); nodeId = [string]$body.nodeId; frame = [string]$body.frame; page = [string]$body.page; fileKey = [string]$body.fileKey; fileName = [string]$body.fileName; editable = [bool]$body.editable; type = [string]$body.type; priority = [string]$body.priority; layout = [string]$body.layout; text = $txt; status = '대기'; note = ''; author = [string]$body.by; updatedBy = [string]$body.by; createdAt = $now; updatedAt = $now }) + $items
           if ($imgs.Count) { $items[0] | Add-Member -NotePropertyName images -NotePropertyValue $imgs }
           # 화면설계서 작업대기에서 만든 요청: 반영할 반영 대기 줄 [{doc:'screens'|'screen-fixes', file, n}] — 완료되면 Claude가 그 줄을 「반영 완료 (날짜)」로
           if ($body.fixRows) { $items[0] | Add-Member -NotePropertyName fixRows -NotePropertyValue @($body.fixRows | Select-Object -First 200 | ForEach-Object { [ordered]@{ doc = [string]$_.doc; file = [string]$_.file; n = [string]$_.n; cid = [string]$_.cid } }) }

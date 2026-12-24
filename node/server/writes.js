@@ -1984,7 +1984,7 @@ module.exports = function register(on, h) {
     let items = core.readTeamProjects(tid), groups = core.readTeamGroups(tid); const cu = core.currentUser();
     const k = nn(b.key), i = items.findIndex((x) => x.key === k);
     if (act === 'add') {
-      const link = nn(b.link).trim(), key = h.keyOf(link);
+      const link = core.cleanFig(nn(b.link).trim()), key = h.keyOf(link);
       if (!h.testKey(key)) throw new Error('Figma 파일 링크가 아닙니다.');
       if (items.some((x) => x.key === key)) throw new Error('이미 이 팀 프로젝트에 있는 파일입니다.');
       if (items.length >= 20) throw new Error('팀 프로젝트는 20개까지 둘 수 있습니다.');
@@ -1994,7 +1994,7 @@ module.exports = function register(on, h) {
       if (b.name != null) items[i].name = nn(b.name).trim().slice(0, 60);
       // 링크 바꾸기(2026-11-19): 같은 파일의 다른 페이지 링크든 다른 파일이든 바꿀 수 있다. 다른 파일이면 프로젝트 키도 바뀐다(이 팀에 이미 있는 파일이면 거절)
       if (b.link != null) {
-        const link = nn(b.link).trim(), nk = h.keyOf(link);
+        const link = core.cleanFig(nn(b.link).trim()), nk = h.keyOf(link);
         if (!h.testKey(nk)) throw new Error('Figma 파일 링크(figma.com/design/…)를 넣어 주세요.');
         if (nk !== k && items.some((x, j) => j !== i && x.key === nk)) throw new Error('이 팀에 이미 있는 Figma 파일입니다.');
         items[i].link = link; items[i].key = nk;
@@ -2113,7 +2113,9 @@ module.exports = function register(on, h) {
   }, { readSafe: true });
   // ── POST /api/usage — 요청 없이 한 작업의 토큰 사용량 기록(2026-11-16, 예전 usage.ps1 -From … 대신. 윈도우 · 맥 같음) ──
   //  {from(「진행 중」으로 바꾼 시각, 필수), to?, by, title, team, frame?, nodeId?, fileKey?, fileName?, page?} 또는 {reqId}
-  on('POST', '/api/usage', async ({ body }) => {
+  on('POST', '/api/usage', async ({ body, browser }) => {
+    // 사용량은 서버 · Claude만 남긴다. 화면에는 쓰는 곳이 없어 받지 않는다(2026-12-24, 보안 점검 8번 F29: 보기 권한만으로 다른 팀 · 다른 사람 기록을 넣을 수 있었다)
+    if (browser) throw new Error('사용량은 화면에서 넣을 수 없습니다.');
     const b = await body(), s = (v) => (v == null ? '' : String(v));
     const out = await usage.record({ reqId: s(b.reqId), from: s(b.from), to: s(b.to), by: s(b.by), title: s(b.title), team: s(b.team), frame: s(b.frame), nodeId: s(b.nodeId), fileKey: s(b.fileKey), fileName: s(b.fileName), page: s(b.page) });
     return { ok: /^(USAGE|NOUSAGE)/.test(out), out };
@@ -2205,6 +2207,7 @@ module.exports = function register(on, h) {
       // 이미 정한 작업 링크를 바꾸면 작업 페이지가 바뀐다 - Workbench 쓰기 권한이 있어야(2026-12-08 점검: Workbench의 「작업 페이지로」는 막는데 여기는 열려 있었다). 처음 정하기는 그대로
       // 비우기(시작 안내 [처음부터 다시])는 작업 페이지를 바꾸지 않으니 막지 않는다(2026-12-14)
       if (b.figmaUrl != null && nn(b.figmaUrl) && nn(s.figmaUrl) && nn(b.figmaUrl) !== nn(s.figmaUrl) && !core.canWrite(req, ['workbench'])) throw new Error(core.roMsg('workbench') + ' (작업 링크 바꾸기)');
+      if (b.figmaUrl != null) b.figmaUrl = core.cleanFig(nn(b.figmaUrl));
       for (const k of ['done', 'user', 'figmaUrl', 'autoAt', 'autoWatch']) if (b[k] != null) s[k] = b[k];
       // 시작 안내에서 고른 방법(2026-11-13): Figma 연결 = plugin | token, Claude 연결 = app | cli
       if (['plugin', 'token'].includes(nn(b.figmaWay))) s.figmaWay = nn(b.figmaWay);

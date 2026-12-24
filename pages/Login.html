@@ -78,8 +78,11 @@ button:disabled{background:var(--dis-bg);color:var(--dis-ink);cursor:not-allowed
   alive(); setInterval(alive, 20000);
   window.addEventListener('pagehide', function(){ try { navigator.sendBeacon('/api/bye', JSON.stringify({ id: pageId })); } catch(x){} });
   var next = new URLSearchParams(location.search).get('next') || '';
-  /* 같은 서버 안의 주소로만 돌아간다 */
-  if (!/^\/[^\/\\]/.test(next) || /Login\.html/.test(next)) next = '';
+  /* 같은 서버 안의 주소로만 돌아간다. 탭 · 줄바꿈은 브라우저가 주소에서 빼 버려 「/(탭)/다른사이트」가 다른 사이트 주소가 됐다(2026-12-24, 보안 점검 8번 F6 · F7) → 브라우저가 읽은 결과로 확인 */
+  try {
+    var nu = new URL(next, location.origin);
+    next = /^\/[^\/\\]/.test(next) && !/[\u0000-\u001f\\]/.test(next) && nu.origin === location.origin && !/^\/\//.test(nu.pathname) && !/Login\.html/i.test(nu.pathname) ? nu.pathname + nu.search + nu.hash : '';
+  } catch(x) { next = ''; }
   /* 로그인 상태 확인. 새 PC(계정 정보를 아직 못 받음)면 깃허브 연결부터, 받으면 로그인 칸으로 */
   var needSync = false, timer = null;
   function check(){

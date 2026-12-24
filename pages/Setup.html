@@ -527,7 +527,8 @@ a{color:var(--accent)}
     $('agentStart').hidden = !!ag.alive; $('agentStop').hidden = !ag.alive;
     setMsg('watchEnv', ag.alive ? null : ws != null && ws < 90 ? ['ok', '✓ Claude 창이 요청을 감시하고 있습니다. (' + (e.watcherHost || '') + ', ' + ago(ws) + ')'] : null);
 
-    var url = S.state.figmaUrl || '(3단계에 넣은 작업 링크)';
+    /* Claude에게 보낼 문장에는 링크를 새로 만들어 넣는다(2026-12-24, 보안 점검 8번 F32): 링크 뒤에 붙은 다른 글이 지시로 딸려 가지 않게 */
+    var pf = parseFig(S.state.figmaUrl), url = pf ? 'https://www.figma.com/design/' + pf.key + (pf.node ? '?node-id=' + pf.node.replace(':', '-') : '') : '(3단계에 넣은 작업 링크)';
     $('promptCheck').textContent = 'Figma 연결 확인해줘. 작업 파일: ' + url;
     $('promptWatch').textContent = '워크벤치 요청 감시 시작해줘. 작업 파일: ' + url;
     renderFig();

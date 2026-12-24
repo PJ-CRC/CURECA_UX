@@ -9,13 +9,14 @@
   'use strict';
   function colNum(s){ var n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + s.charCodeAt(i) - 64; return n - 1; }
   function colName(i){ var s = ''; i++; while (i > 0) { var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
+  var MAX_F = 8192, MAX_T = 32767, MAX_AREA = 200000, MAX_READ = 1e8;   // 수식 글자 수 · 글 결과 길이(엑셀과 같음) · 시트 밖까지 그대로 읽을 범위 · 한 번 그릴 때 읽는 칸 수(2026-12-24, 보안 점검 8번 F8 · F19 · F20)
   function err(e){ return { err: e }; }
   function isErr(v){ return v && typeof v === 'object' && v.err; }
 
   /* ── 상대 참조 옮기기: 문자열("…") 밖의 칸 참조만 ── */
   var REF_RE = /((?:'(?:[^']|'')+'|[A-Za-z_\u0080-￿][\w.\u0080-￿]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(!])/g;
   function shift(f, dr, dc){
-    if (!dr && !dc) return f;
+    if (!dr && !dc || String(f).length > MAX_F) return f;
     return String(f).split(/("(?:[^"]|"")*")/).map(function(seg, i){
       if (i % 2) return seg;
       return seg.replace(REF_RE, function(m, sh, ca, col, ra, row, off, all){
@@ -31,12 +32,16 @@
 
   /* ── 낱말 나누기 ── */
   function lex(f){
-    var t = [], i = 0, s = String(f), m;
+    var t = [], i = 0, s = String(f), m, run = 0;   // run: 이 자리까지는 시트 이름(이름!)이 없다고 본 곳 - 같은 글자를 낱말마다 다시 훑지 않게
+    if (s.length > MAX_F) throw 0;
     while (i < s.length) {
       var ch = s[i], rest = s.slice(i);
       if (/\s/.test(ch)) { i++; continue; }
       if (ch === '"') { var j = i + 1, v = ''; while (j < s.length) { if (s[j] === '"') { if (s[j + 1] === '"') { v += '"'; j += 2; continue; } break; } v += s[j++]; } if (j >= s.length) throw 0; t.push({ k: 'str', v: v }); i = j + 1; continue; }
-      if ((m = /^(?:'((?:[^']|'')+)'|([A-Za-z_\u0080-￿][\w.\u0080-￿]*))!/.exec(rest))) { t.push({ k: 'sheet', v: m[1] != null ? m[1].replace(/''/g, "'") : m[2] }); i += m[0].length; continue; }
+      m = null;
+      if (ch === "'") m = /^(?:'((?:[^']|'')+)'|(?!))!/.exec(rest);
+      else if (i >= run && /[A-Za-z_\u0080-￿]/.test(ch)) { var w = /^[\w.\u0080-￿]+/.exec(rest)[0]; if (rest.charAt(w.length) === '!') m = [w + '!', null, w]; else run = i + w.length; }
+      if (m) { t.push({ k: 'sheet', v: m[1] != null ? m[1].replace(/''/g, "'") : m[2] }); i += m[0].length; continue; }
       if ((m = /^\$?([A-Z]{1,3})\$?(\d+)(?![\w(])/.exec(rest))) { t.push({ k: 'cell', c: colNum(m[1]), r: +m[2] - 1 }); i += m[0].length; continue; }
       if ((m = /^\$?([A-Z]{1,3})\s*:\s*\$?([A-Z]{1,3})(?![\w(\d])/.exec(rest))) { t.push({ k: 'cols', c1: colNum(m[1]), c2: colNum(m[2]) }); i += m[0].length; continue; }
       if ((m = /^(\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest))) { t.push({ k: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue; }
@@ -102,11 +107,23 @@
     var s = txt(a).toLowerCase(), u = txt(b).toLowerCase(); return s < u ? -1 : s > u ? 1 : 0;
   }
   /* COUNTIF 조건: ">10" · "<>x" · "=a" · "글*" (와일드카드 * ?) · 값 */
+  // 와일드카드 맞추기: 정규식(.*가 여럿이면 글자 수의 거듭제곱으로 느려짐) 대신 마지막 * 자리로만 돌아가 한 번에 훑는다
+  function wild(p, s){
+    var i = 0, j = 0, st = -1, mk = 0;
+    while (i < s.length) {
+      if (j < p.length && p[j] === '*') { st = j++; mk = i; }
+      else if (j < p.length && (p[j] === '?' || p[j] === s[i])) { i++; j++; }
+      else if (st >= 0) { j = st + 1; i = ++mk; }
+      else return false;
+    }
+    while (p[j] === '*') j++;
+    return j === p.length;
+  }
   function crit(c){
     var s = txt(c), m = /^(<=|>=|<>|=|<|>)?([\s\S]*)$/.exec(s), op = m[1] || '=', val = m[2];
-    var re = /[*?]/.test(val) && (op === '=' || op === '<>') ? new RegExp('^' + val.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i') : null;
+    var re = /[*?]/.test(val) && (op === '=' || op === '<>') ? val.toLowerCase() : null;
     return function(x){
-      if (re) { var hit = re.test(txt(x)); return op === '=' ? hit : !hit; }
+      if (re) { var hit = wild(re, txt(x).toLowerCase()); return op === '=' ? hit : !hit; }
       var d = (val === '' && op === '=') ? (txt(x) === '' ? 0 : 1) : cmpv(x, val);
       return op === '=' ? d === 0 : op === '<>' ? d !== 0 : op === '<' ? d < 0 : op === '>' ? d > 0 : op === '<=' ? d <= 0 : d >= 0;
     };
@@ -120,8 +137,8 @@
   var FN = {
     SUM: function(a){ var n = nums(a); return isErr(n) ? n : n.reduce(function(x, y){ return x + y; }, 0); },
     AVERAGE: function(a){ var n = nums(a); return isErr(n) ? n : n.length ? n.reduce(function(x, y){ return x + y; }, 0) / n.length : err('#DIV/0!'); },
-    MIN: function(a){ var n = nums(a); return isErr(n) ? n : n.length ? Math.min.apply(null, n) : 0; },
-    MAX: function(a){ var n = nums(a); return isErr(n) ? n : n.length ? Math.max.apply(null, n) : 0; },
+    MIN: function(a){ var n = nums(a); return isErr(n) ? n : n.length ? n.reduce(function(x, y){ return y < x ? y : x; }) : 0; },
+    MAX: function(a){ var n = nums(a); return isErr(n) ? n : n.length ? n.reduce(function(x, y){ return y > x ? y : x; }) : 0; },
     ROUND: function(a){ var x = num(a[0]), d = a.length > 1 ? num(a[1]) : 0; if (isErr(x)) return x; if (isErr(d)) return d; var k = Math.pow(10, d); return Math.round(x * k + (x >= 0 ? 1e-9 : -1e-9)) / k; },
     COUNT: function(a){ var c = 0; a.forEach(function(v){ flat(v).forEach(function(x){ if (isNumLike(x)) c++; }); }); return c; },
     COUNTA: function(a){ var c = 0; a.forEach(function(v){ flat(v).forEach(function(x){ if (txt(x) !== '') c++; }); }); return c; },
@@ -141,7 +158,7 @@
       for (var i = 0; i < keys.length; i++) if (txt(keys[i]) !== '' && cmpv(keys[i], a[0]) === 0) return vals[i] == null ? '' : vals[i];
       return a.length > 3 ? a[3] : err('#N/A');
     },
-    CONCAT: function(a){ var s = ''; for (var i = 0; i < a.length; i++) { var f = flat(a[i]); for (var j = 0; j < f.length; j++) { if (isErr(f[j])) return f[j]; s += txt(f[j]); } } return s; },
+    CONCAT: function(a){ var s = ''; for (var i = 0; i < a.length; i++) { var f = flat(a[i]); for (var j = 0; j < f.length; j++) { if (isErr(f[j])) return f[j]; s += txt(f[j]); if (s.length > MAX_T) return err('#VALUE!'); } } return s; },
     LEN: function(a){ var v = a[0]; return isErr(v) ? v : txt(v).length; },
     TODAY: function(){ var d = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
   };
@@ -155,15 +172,17 @@
       case 'ref': { var s = n.s == null ? si : ctx.sheet(n.s); if (s < 0) return err('#REF!'); return ctx.val(s, n.r, n.c); }
       case 'rng': {
         var s2 = n.s == null ? si : ctx.sheet(n.s); if (s2 < 0) return err('#REF!');
-        var r2 = n.r2 < 0 ? ctx.size(s2)[0] - 1 : n.r2, out = [];
-        for (var r = n.r1; r <= r2; r++) { var row = []; for (var c = n.c1; c <= n.c2; c++) row.push(ctx.val(s2, r, c)); out.push(row); }
+        var sz = ctx.size(s2), r2 = n.r2 < 0 ? sz[0] - 1 : n.r2, c2 = n.c2, out = [];
+        if ((r2 - n.r1 + 1) * (c2 - n.c1 + 1) > MAX_AREA) { r2 = Math.min(r2, sz[0] - 1); c2 = Math.min(c2, sz[1] - 1); }   // 아주 큰 범위(A1:XFD1048576 등)는 시트에 있는 칸까지만
+        ctx.read = (ctx.read || 0) + Math.max(0, r2 - n.r1 + 1) * Math.max(0, c2 - n.c1 + 1); if (ctx.read > MAX_READ) return err('#NUM!');
+        for (var r = n.r1; r <= r2; r++) { var row = []; for (var c = n.c1; c <= c2; c++) row.push(ctx.val(s2, r, c)); out.push(row); }
         return { rng: out };
       }
       case 'neg': { var x = num(one(ev(n.a, ctx, si))); return isErr(x) ? x : -x; }
       case 'pct': { var y = num(one(ev(n.a, ctx, si))); return isErr(y) ? y : y / 100; }
       case 'bin': {
         var a = one(ev(n.a, ctx, si)), b = one(ev(n.b, ctx, si));
-        if (n.o === '&') { if (isErr(a)) return a; if (isErr(b)) return b; return txt(a) + txt(b); }
+        if (n.o === '&') { if (isErr(a)) return a; if (isErr(b)) return b; var ab = txt(a) + txt(b); return ab.length > MAX_T ? err('#VALUE!') : ab; }
         if (['=', '<>', '<', '>', '<=', '>='].indexOf(n.o) >= 0) { if (isErr(a)) return a; if (isErr(b)) return b; var d = cmpv(a, b); return n.o === '=' ? d === 0 : n.o === '<>' ? d !== 0 : n.o === '<' ? d < 0 : n.o === '>' ? d > 0 : n.o === '<=' ? d <= 0 : d >= 0; }
         var p = num(a), q = num(b); if (isErr(p)) return p; if (isErr(q)) return q;
         return n.o === '+' ? p + q : n.o === '-' ? p - q : n.o === '*' ? p * q : n.o === '^' ? Math.pow(p, q) : q === 0 ? err('#DIV/0!') : p / q;
@@ -178,11 +197,11 @@
     return err('#ERROR!');
   }
   function one(v){ return v && v.rng ? (v.rng[0] && v.rng[0].length ? v.rng[0][0] : '') : v; }
-  var cache = {};
+  var cache = Object.create(null);
   function calc(f, ctx, si){
     var ast = cache[f]; if (ast === undefined) { try { ast = parse(f); } catch (e) { ast = null; } cache[f] = ast; }
     if (!ast) return err('#ERROR!');
-    return one(ev(ast, ctx, si));
+    try { return one(ev(ast, ctx, si)); } catch (e) { return err('#ERROR!'); }   // 인수 없는 IF() · 너무 깊은 참조 등: 그 칸만 오류로(예전에는 문서 전체가 안 열렸다)
   }
   var api = { calc: calc, shift: shift, text: txt, isErr: isErr, colName: colName, colNum: colNum, functions: Object.keys(FN).concat(Object.keys(LAZY)).sort() };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WBCalc = api;
