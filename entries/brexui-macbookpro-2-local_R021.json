@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R021",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-24T10:25:29+09:00",
+  "status": "완료",
+  "at": "2026-12-24T10:25:39+09:00",
   "createdAt": "2026-12-24T10:19:38+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,9 +18,15 @@
   "type": "요청",
   "layout": "",
   "text": "2번방 잘못된 위치로 이동 시킨거 같은데?",
-  "note": "Claude가 처리를 시작했습니다 - 규칙 문서 읽는 중\n\n작업 기준: basis 2026-12-24 10:25 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — 답(새 화면만 지우고 그대로 둠)대로 이 요청을 닫습니다. 지울 화면이 2번방 파일에 있어 이 요청(작업방 파일)에서는 Figma를 고치지 않았습니다.\n\n**[다음에 할 일]**\n- 2번방 프로젝트(2. STAgora - Seegene Viewer premium(기획작업)) 탭 → 작업 페이지 🎯 SB&DE에서 아래 요청을 보내 주세요. 또는 Figma에서 직접 지워도 됩니다.\n  - 「새로 옮겨 온 LR-PRT-01-P(4409:30280, x 18793 · y 2867) 삭제 - 옛 LR-PRT-01-P(2190:28285)는 그대로」\n- 지울 때 이름이 같은 다른 둘(화면설계서 2190:28285, 디자인 315:136532)은 남겨야 하니 노드 ID로 구분해 주세요.\n\n[참고]\n- 다음에 LR-PRT-01-P를 다시 옮길 때도 같은 이름 화면이 둘이라 또 새 화면으로 놓입니다. 디자인 화면 이름을 다르게(예: `LR-PRT-01-P_Design`) 하면 제자리에서 바꿔 끼워집니다.\n\n작업 기준: basis 2026-12-24 10:25 · 작업규칙 STAgora 작업규칙 (작업규칙_STAgora-작업규칙) @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R021.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R021.jpg",
+      "nodeId": "72:4029",
+      "frame": "LR-PRT-01-P"
+    }
+  ],
   "images": [],
   "frames": [],
   "marks": [],
