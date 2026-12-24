@@ -303,3 +303,5 @@
 {"at":"2026-12-24T08:17:55.535Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Agents","tab":"","from":"Work","fromTab":"backlog","via":"nav"}
 {"at":"2026-12-24T08:17:58.705Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Agents","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
 {"at":"2026-12-24T08:17:58.738Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-24T08:19:11.099Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Projects","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T08:19:11.149Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Projects","fromTab":"","via":"nav"}
