@@ -194,3 +194,6 @@
 {"at":"2026-12-24T08:23:36.501Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T08:23:36.504Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
 {"at":"2026-12-24T08:23:38.897Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:23:42.097Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:23:42.098Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"backlog","via":"tab"}
+{"at":"2026-12-24T08:23:46.438Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · MS 소모품 트롤리 화면 리뷰작성자 - 하승현 외 #명정책 변경, MS 소모품 t","key":"","el":"button","area":"main","to":""}
