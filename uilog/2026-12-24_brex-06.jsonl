@@ -254,3 +254,4 @@
 {"at":"2026-12-24T08:07:32.645Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Usage_Stats","tab":"","label":"프로토타입","key":"","el":"a","area":"nav","to":"Prototypes"}
 {"at":"2026-12-24T08:07:32.680Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Prototypes","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
 {"at":"2026-12-24T08:07:34.851Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
+{"at":"2026-12-24T08:07:34.887Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
