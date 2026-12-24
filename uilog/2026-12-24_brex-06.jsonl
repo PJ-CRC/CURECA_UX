@@ -1,0 +1,4 @@
+{"at":"2026-12-24T00:04:00.517Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-24T00:04:05.792Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T00:04:06.963Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:08.432Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
