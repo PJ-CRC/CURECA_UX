@@ -26,7 +26,6 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 논의 중 |
 | [DS-0080](DS-0080.md) | 소모품 구성이 있는 검체 Trolley를 고칠 때 — 수정 불가 · 리셋 Confirm(12-15 회의)과 다시 계산(12-17 개선안) 중 무엇으로 할지 | 내부 | POL-MAT-007, POL-MAT-006 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-03-02, LI-TSS-DXI-01, LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 논의 중 |
 
 ## 4. 결정 · 작업 중
@@ -55,6 +54,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 종료 |
 | [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
+| [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
 | [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
