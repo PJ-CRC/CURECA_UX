@@ -322,3 +322,4 @@
 {"at":"2026-12-24T08:27:43.096Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"minutes","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T08:27:43.098Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
 {"at":"2026-12-24T08:38:42.016Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"decisions","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
+{"at":"2026-12-24T08:38:42.671Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"nav"}
