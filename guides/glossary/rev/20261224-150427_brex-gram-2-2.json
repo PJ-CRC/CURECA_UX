@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-150427_brex-gram-2-2",
+  "by": "하승현",
+  "at": "2026-12-24T15:04:27+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 항목 이력",
+  "base": "20261224-145913_brex-gram-2-2",
+  "pc": "BREX_GRAM_2",
+  "req": "",
+  "jobId": "",
+  "file": "../alert/popup-language-history.md",
+  "orig": true,
+  "auto": true,
+  "chat": true
+}
