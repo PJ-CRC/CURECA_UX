@@ -330,9 +330,10 @@
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
 | LCR-01-03 | 다른 차례(같은 검체 Trolley의 다른 차례 포함) 몫 소모품 Tray 스캔 | MS_Confirm_026. 이전 차례가 Ready이고 필요 수량이 모자라면 Preparing으로 변경. 리셋으로 연결이 끊긴 Tray, MS_Confirm_032 · 033으로 연결한 Trolley의 Tray는 026 미노출 |
 | LCR-01-03 | 잔여 항목이 적재된 Tray 스캔 | 적재된 만큼 slot 점유 & 선택한 Trolley 몫으로 카운팅 |
+| LCR-01-03 | 저장한 Tray가 5개인 차례에서 다른 Tray 스캔 | MS_Alert_043. 다른 팝업과 함께 해당되면 MS_Alert_043만 노출 |
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
 | LCR-01-04 | [Add new] | LCR-01-03으로 이동만 함 (저장 안 함). [Save]를 누르기 전이거나 (저장 후 변경한 경우 포함) 5번째 Tray를 구성하고 [Save]를 누른 뒤에는 비활성화. Trolley당 Tray는 최대 5개 |
-| LCR-01-04 | [Save] | 저장하지 않은 변경 사항이 있으면 활성화. Tray & 하위 데이터 저장, 필요 수량 차감, 현재 화면 유지 |
+| LCR-01-04 | [Save] | 저장하지 않은 변경 사항이 있으면 활성화. Tray & 하위 데이터 저장, 필요 수량 차감, 현재 화면 유지 & MS_Toast_006 |
 | LCR-01-04 | [Next] | 필요 수량을 모두 채우면 활성화. 저장 & 차감 뒤 LCR-01-05로 이동 |
 | LCR-01-05 | Tray 스캔 | LCR-01-03에서 스캔한 Tray만 적재 가능 (이전에 [Save]로 저장한 해당 차례의 Tray 포함). 소모품/시약이 적재된 그 외 Tray는 MS_Alert_001. 빈 Tray는 1F에 적재 가능 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
@@ -370,6 +371,7 @@
 | MS_Alert_040 | 필요 항목 외 소모품/시약 스캔 | LCR-01-04 · 01-04-01, PKI-03, LPR-03 |
 | MS_Alert_041 | In use 소모품 Trolley를 다른 차례 또는 검체 적재 화면에서 스캔 | LCR-01-02, SAM-03-01 · 03-03 |
 | MS_Alert_042 | 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley 스캔 | LCR-01-02 |
+| MS_Alert_043 | 저장한 Tray가 5개인 차례에서 다른 Tray 스캔 | LCR-01-03 |
 
 - 도킹 불가 · 부족 · 교체 알림은 장비가 만드는 Event (UX에서 문구를 정하지 않음)
 
@@ -414,7 +416,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Save] · [Next]도 저장 ([Save] 뒤 나가면 Preparing). LCR-01-04 버튼은 [Add new](이동만) · [Save] · [Next]이고 Trolley당 Tray는 최대 5개 |
+| 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Save] · [Next]도 저장 ([Save] 뒤 나가면 Preparing). LCR-01-04 버튼은 [Add new](이동만) · [Save] · [Next]이고 Trolley당 Tray는 최대 5개 (초과 스캔은 MS_Alert_043) |
 | 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing. 같은 검체 Trolley의 다른 차례 Tray도 026 |
 | 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | LCR-01-04 [Save]와 [Next]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
@@ -438,7 +440,7 @@
 
 ### 10-5. 정책서와 함께 바꿀 것
 
-- 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 042 추가, MS_Confirm_027 사용 안 함
+- 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 043 추가, MS_Confirm_027 사용 안 함
 - Common UX 가이드 Confirm: 버튼 3개인 경우 추가 (MS_Confirm_032는 [Continue] · [Reset] · [X])
 
 ### 10-6. 아직 정하지 않은 것
