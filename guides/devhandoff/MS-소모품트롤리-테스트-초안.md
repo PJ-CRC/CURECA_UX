@@ -152,7 +152,7 @@
 - **Batch ID가 있으면 검체 수정 불가** (X-0)
   - Run Start를 누르면 Batch ID가 생김. 앞 작업 때문에 대기 중이어도 같음
   - Sample Storage가 Paused면 검체 Trolley를 빼낼 수 있지만, Batch ID가 있어 수정 불가
-- 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결
+- 리셋 범위: 소모품 Trolley에 적재된 것 모두(소모품 · PK/IC · PCR의 검체 Trolley 몫), 모든 차례, 차례와 Trolley Name 연결(In use는 연결 유지)
   - 유지: PK/IC Tube ↔ Socket, PCR Box ↔ Socket, Standard Tube · Tub 관계. 다시 구성할 때 Socket을 스캔하면 새 몫으로 카운팅 (Tube · Box는 다시 스캔하지 않음)
   - Completed 잔여를 실어 구성한 소모품 Trolley도 똑같이 리셋
 - 「구성 있음」 = 그 검체 Trolley · STAT Storage에 연결된 소모품 Trolley가 있음 (Preparing 포함)
@@ -206,7 +206,7 @@
 ### 5-3. 리셋 뒤
 
 - 리셋된 소모품 Trolley는 상태 없음(빈 Trolley)으로 돌아감. 단, 이미 도킹된 Trolley는 **In use를 유지**하고 내용만 비워짐
-  - 검체 Trolley · STAT Storage와의 연결, Trolley Name 표시가 사라짐
+  - 검체 Trolley · STAT Storage와의 연결, Trolley Name 표시가 사라짐 (In use는 유지)
   - 실물(소모품 · PK/IC · PCR)은 실려 있어도 데이터는 비어 있음
 - 사용자는 검체 항목을 선택해 소모품 Trolley 상태값으로 리셋을 확인
 - Select 팝업에서 다시 고르면 새 계획으로 차례가 새로 생김 (괄호 없이 차례만)
