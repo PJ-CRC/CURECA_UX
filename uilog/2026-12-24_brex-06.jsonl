@@ -306,3 +306,5 @@
 {"at":"2026-12-24T08:19:11.099Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Projects","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
 {"at":"2026-12-24T08:19:11.149Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Projects","fromTab":"","via":"nav"}
 {"at":"2026-12-24T08:20:04.950Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"원본 열기","key":"","el":"a","area":"main","to":"external"}
+{"at":"2026-12-24T08:20:00.890Z","pc":"brex-06","team":"cureca","sid":"my1ajwu2htvc","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-24T08:20:00.906Z","pc":"brex-06","team":"cureca","sid":"my1ajwuij75v","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"direct"}
