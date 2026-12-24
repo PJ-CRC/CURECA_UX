@@ -24,7 +24,7 @@ replaced_by:
 
 1. Policy Setting은 T-IOS에서만 설정·변경함. L-IOS는 같은 항목을 조회만 함.
 2. Cost Setting은 T-IOS에만 보임.
-3. 장비 통합 상태가 Not Initialized 또는 Ready일 때만 Policy Setting의 기능 버튼이 활성화됨. 그 밖의 상태에서는 화면 위 안내 배너를 보여 주고 기능 버튼을 비활성화함.
+3. 장비 통합 상태가 Not Initialized 또는 Ready일 때만 Policy Setting의 기능 버튼과 입력 컨트롤(Switch · Radio · Dropdown · 입력칸)이 활성화됨. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 화면 위 안내 배너를 보여 주고 모두 비활성화함 (DS-0069).
 4. User Type이 Service일 때만 NC/PC Dispensing Order와 Sample Dispensing Options 영역을 보여 줌. Admin은 그 두 영역을 뺀 모든 항목을 봄 (POL-ACC-001).
 5. NC/PC Dispensing Order 기본값은 NC-PC, Sample Dispensing Options 기본값은 96-DWP임.
 6. 바꾼 값은 [Save]를 눌러 Confirm_010을 거쳐 저장함.
@@ -55,3 +55,4 @@ replaced_by:
 | | 2026-12-24 | 규칙 8 (Allow Protocol Changes Before Test) 없앰 | DS-0077 (회의록 m20261223-d60a4d) |
 | | 2026-12-24 | 저장(적용) 전 L-IOS 가능 여부 조회와 불가 사유 3가지 (규칙 9 추가) | DS-0071 (회의록 m20261224-019de6) |
 | | 2026-12-24 | Preparing · Ready · In use 소모품 Trolley가 있으면 저장 · 적용 불가, 신규 얼럿 (규칙 10 추가, Cost Setting 해당 없음) | DS-0070 (회의록 m20261224-019de6, 서보경) |
+| | 2026-12-24 | 규칙 3: 비활성화 대상에 입력 컨트롤(Switch · Radio · Dropdown · 입력칸)을 더하고 그 밖의 상태 여섯을 이름으로 적음 (배너는 그대로) | DS-0069 (회의록 m20261224-019de6, 서보경 J541) |
