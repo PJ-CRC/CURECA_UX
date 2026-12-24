@@ -87,3 +87,4 @@
 {"at":"2026-12-24T02:04:48.388Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"tab","page":"Common_UX_Guide","tab":"rule","from":"Common_UX_Guide","fromTab":"policy","via":"tab"}
 {"at":"2026-12-24T02:07:36.039Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Common_UX_Guide","tab":"rule","label":"감시 상태#","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-24T02:07:36.097Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Agents","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"nav"}
+{"at":"2026-12-24T02:16:27.189Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"view","page":"Agents","tab":"","from":"Common_UX_Guide","fromTab":"rule","via":"reload"}
