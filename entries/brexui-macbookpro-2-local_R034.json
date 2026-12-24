@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R034",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-24T16:04:16+09:00",
+  "status": "완료",
+  "at": "2026-12-24T16:05:22+09:00",
   "createdAt": "2026-12-24T15:59:04+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,40 @@
   "type": "요청",
   "layout": "",
   "text": "C2 Revision History 요청자 : 임지원, 컨펌 요청 : 다음주 월요일 날짜로 해줘",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 중 - R033 C2(컨펌 요청 필요) Revision History 8행의 요청인 · 컨펌 요청 칸 고치는 중",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - R033 확인 항목 C2(컨펌 요청 필요)의 Revision History 8행에서 요청인을 임지원으로, 컨펌 요청을 다음 주 월요일(2026-12-28)로 바꿨습니다.\n\n**고친 곳 (Revision History · R033 때 넣은 v3.2 · v5.0 · v0.3 행)**\n- CL-QSE 표 v3.2 (CL-QSE · CL-QSE/Case7 · CL-QSE/Case9~10 · CL-QSE/Case11): 요청인 유병규 → 임지원, 컨펌 요청 - → 26/12/28\n- CM-LOG 표 v5.0 (CM-LOG · CM-LOG Case1): 요청인 유병규 → 임지원, 컨펌 요청 - → 26/12/28\n- CL-UI 표 v0.3 (CL-UI-01-LP · CL-UI-01-LP-02): 요청인 유병규 → 임지원, 컨펌 요청 - → 12/28\n\n**[확인 필요]**\n- C1 날짜 표기: 정책(10-13-1)은 `YYYY-MM-DD`지만, 15장 「사람이 고친 방식을 다른 줄에도 맞춤」에 따라 표마다 예전 행 표기를 따랐습니다(CL-QSE · CM-LOG는 `26/12/21`처럼 YY/MM/DD, CL-UI는 `10/27`처럼 MM/DD). `2026-12-28`로 통일해야 하면 알려 주세요\n- C2 컨펌 요청은 Claude가 할 수 없어 날짜만 적었습니다. 12/28에 실제 컨펌 요청을 해 주세요(날짜가 바뀌면 칸도 고쳐 주세요). 통합 공유 칸은 `-` 그대로입니다\n\n[참고]\n- Revision History 칸만 바꿨고 버전 · 라벨 · 디스크립션 · 헤더는 그대로입니다. 언어셋 · 디자이너 전달은 필요 없습니다\n- Figma 토큰이 없어 Revision History 프레임 3개는 Claude가 캡처해 올렸습니다\n\n규칙 점검: 10-13-1 Revision History(요청인 · 컨펌 요청 칸, 빈 값 `-`) · 15장(사람이 고친 방식 따름 · 컨펌 요청은 사람이 함)",
+  "shot": "shots/brexui-macbookpro-2-local_R034.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034.jpg",
+      "nodeId": "40017900:175300",
+      "frame": "Revision history"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034-2.jpg",
+      "nodeId": "40019501:171497",
+      "frame": "Revision history"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034-3.jpg",
+      "nodeId": "40017163:156061",
+      "frame": "Revision history"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "40017900:175300",
+      "name": "Revision history"
+    },
+    {
+      "nodeId": "40019501:171497",
+      "name": "Revision history"
+    },
+    {
+      "nodeId": "40017163:156061",
+      "name": "Revision history"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [],
