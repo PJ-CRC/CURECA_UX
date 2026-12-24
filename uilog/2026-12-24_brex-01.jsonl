@@ -76,3 +76,5 @@
 {"at":"2026-12-24T06:20:09.407Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 #가지로 나","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:20:35.236Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"반영 정리안","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:20:48.992Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:20:58.592Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 Trolley 목록(LCR-#-#)에 [Reset]을 둠 — Ready · Preparing만 Res","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:21:04.705Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storag","key":"","el":"button","area":"main","to":""}
