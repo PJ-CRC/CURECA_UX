@@ -212,3 +212,4 @@
 {"at":"2026-12-24T07:21:56.195Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Usage_Stats","tab":"","from":"Change_History","fromTab":"","via":"nav"}
 {"at":"2026-12-24T07:22:04.300Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Usage_Stats","tab":"","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-24T07:22:04.824Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Usage_Stats","fromTab":"","via":"nav"}
+{"at":"2026-12-24T07:37:34.302Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Home","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
