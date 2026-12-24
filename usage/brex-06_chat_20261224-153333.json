@@ -1,0 +1,30 @@
+{
+  "id": "brex-06_chat_20261224-153333",
+  "kind": "work",
+  "chat": "doc",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T15:33:33+09:00",
+  "from": "2026-12-24T15:11:07+09:00",
+  "by": "최고관리자",
+  "doneBy": "Claude",
+  "pc": "BREX_06",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "* 장비 통합 상태가 Not Initialized 또는 Ready인 경우에만 저장 가능하도록 디스크립션 추가 * 장비 통합 상태가 Not Ini…",
+  "turns": 2,
+  "models": {
+    "claude-opus-5-6": 30
+  },
+  "calls": 30,
+  "input": 70,
+  "cacheWrite": 292017,
+  "cacheRead": 8375553,
+  "output": 33389,
+  "total": 8701029,
+  "usd": 4.6793
+}

@@ -156,3 +156,12 @@
 {"at":"2026-12-24T06:48:10.269Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
 {"at":"2026-12-24T06:48:12.390Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Instruments(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:48:15.285Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"Setting(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:49:51.468Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"backlog","label":"#-최고관리자-assay-pack-status-lock","key":"","el":"a","area":"main","to":""}
+{"at":"2026-12-24T06:49:51.544Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"worklogs","from":"Work","fromTab":"backlog","via":"direct"}
+{"at":"2026-12-24T06:50:01.420Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"Samples(LI-SPT-#) Export Popup 서브 문구 끝에 마침표서보경 · Samples (Sa","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:50:02.125Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"장비 통합 상태가 Not Initialized · Ready일 때만 설정 저장 허용 (디스크립션 보완)#.","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:50:09.970Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:50:11.312Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T06:50:12.236Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"확인","key":"","el":"button","area":"dialog","to":""}
+{"at":"2026-12-24T06:50:13.406Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:50:18.319Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
