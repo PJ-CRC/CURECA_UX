@@ -172,7 +172,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 | MLLP | 화면 2 · 디스크립션 2 | LID-STN-202 |
 | HTTP | 화면 2 · 디스크립션 2 | LID-STN-203 |
 | Order Reception Mode | 화면 3 · 케이스 Case 1-1 · 1-2 | LID-STN-264 |
-| Query Mode | 화면 3 · 디스크립션 3 · 케이스 Case 1-1 | LID-STN-265 |
+| Query Mode | 화면 3 · 디스크립션 3 · 케이스 Case 1-1 · 1-2 | LID-STN-265 |
 | Push Mode | 디스크립션 3 · 케이스 Case 1-1 · 1-2 | LID-STN-266 |
 | T-IOS Network | 화면 4 · 케이스 Case 1-2 | LID-STN-204 |
 | Push Mode Only | 화면 4 (타이틀 아래 보조 문구) · 케이스 Case 1-2 | LID-STN-267 |
