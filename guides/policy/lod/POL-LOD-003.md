@@ -1,7 +1,7 @@
 ---
 id: POL-LOD-003
 title: STAT Storage
-summary: STAT Storage는 Sample Socket만 받으며, 사용자 접근 공간 4칸과 Buffer 공간 8칸으로 나뉘고, Run 중에 STAT Storage에 넣은 Sample은 지금 돌고 있는 Consumable Trolley까지 마친 뒤 남은 Consumable Trolley보다 먼저 검사하고(STAT용 Consumable Trolley는 따로 구성), 쓴 Sample은 사용자 접근 공간으로만 돌아옴
+summary: STAT Storage는 Sample Socket만 받으며, 사용자 접근 공간 4칸과 Buffer 공간 8칸으로 나뉘고, Run 중에 STAT Storage에 넣은 Sample은 Sample Trolley의 Sample 검사를 모두 마친 뒤 검사하고(순서는 POL-SMP-008, STAT용 Consumable Trolley는 따로 구성), 쓴 Sample은 사용자 접근 공간으로만 돌아옴
 domain: LOD
 menus: [Material Setup, Run]
 cids: [LI-TSS-DXI-01, LI-RUN-01]
@@ -24,7 +24,7 @@ replaced_by:
 ## 규칙
 
 1. STAT Storage에는 Sample Socket만 넣음. Consumable·Reagent, PK Tube, IC는 넣지 않음 (Trolley로 넣음). Load Materials에서 Sample이 없는 Socket은 MS_Alert_015, Reagent Socket은 MS_Alert_001을 보여 줌.
-2. Run 중에 STAT Storage에 Sample을 넣으면 지금 돌고 있는 Consumable Trolley까지 마친 뒤, 남은 Consumable Trolley보다 먼저 검사함. 처리 순서는 POL-SMP-008을 따름. Sample을 넣은 뒤 사용자가 화면에서 [Run]을 눌러야 검사가 시작됨. STAT Storage Sample에 필요한 Consumable·Reagent는 Sample Trolley와 같은 방식의 DWP 배치 계획으로 STAT용 Consumable Trolley(STAT용 PK/IC 포함)를 따로 구성함 (POL-MAT-007 규칙 2, DS-0068).
+2. Run 중에 STAT Storage에 Sample을 넣으면 Sample Trolley의 Sample 검사를 모두 마친 뒤 검사함(이어서 Run Start한 새 Sample Trolley보다는 먼저). 처리 순서는 POL-SMP-008을 따름. Sample을 넣은 뒤 사용자가 화면에서 [Run]을 눌러야 검사가 시작됨. STAT Storage Sample에 필요한 Consumable·Reagent는 Sample Trolley와 같은 방식의 DWP 배치 계획으로 STAT용 Consumable Trolley(STAT용 PK/IC 포함)를 따로 구성함 (POL-MAT-007 규칙 2, DS-0068).
 3. 쓴 Sample은 Buffer 공간(8칸)이 아닌 사용자 접근 공간으로만 돌아옴.
 4. Sample Rack(Socket 포함)을 넣은 칸은 그 Rack이 돌아올 자리이므로, 돌아올 때까지 다른 Rack을 넣을 수 없음 (Teams 글 T13).
 5. 제조사가 달라도 Load Materials 화면(LI-TSS-DXI-01)은 같음. 넣을 수 있는 칸 수를 세는 영역만 3 또는 4로 보여 줌 (2026-11-06 사용자 확인, 디스크립션에 반영됨).
