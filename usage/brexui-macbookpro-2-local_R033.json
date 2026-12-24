@@ -4,7 +4,7 @@
   "reqId": "R033",
   "reqType": "요청",
   "team": "stagora",
-  "at": "2026-12-24T15:41:56+09:00",
+  "at": "2026-12-24T15:56:17+09:00",
   "from": "2026-12-24T15:18:02+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -16,21 +16,22 @@
   "nodeId": "",
   "text": "이제 임상의에도 Seegene Viewer premium 와 동일 하게  날짜 및 숫자 기본 정책이 들어올꺼야\n  날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>\n  이걸 넣고 기존 디스크립션에 중복 내용 삭제 해야 할곳들 리스트 업 해줘",
   "models": {
-    "claude-opus-5-5": 48
+    "claude-opus-5-5": 78
   },
-  "calls": 48,
-  "input": 92,
-  "cacheWrite": 198583,
-  "cacheRead": 5866912,
-  "output": 56835,
-  "total": 6122422,
-  "usd": 3.8991,
-  "status": "보류",
-  "workMin": 12.8,
+  "calls": 78,
+  "input": 154,
+  "cacheWrite": 292371,
+  "cacheRead": 13721467,
+  "output": 117413,
+  "total": 14131405,
+  "usd": 7.4321,
+  "status": "완료",
+  "workMin": 25.2,
   "stats": {
     "sessions": 1,
     "sizeCloses": 0,
     "limits": 0,
     "errors": 0
-  }
+  },
+  "screens": 12
 }
