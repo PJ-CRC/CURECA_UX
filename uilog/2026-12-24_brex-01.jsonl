@@ -57,3 +57,6 @@
 {"at":"2026-12-24T06:03:57.969Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"minutes","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T06:03:57.972Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
 {"at":"2026-12-24T06:04:02.468Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:04:17.440Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"마지막 Service 계정의 User Type은 바꿀 수 없음DS-# · 내부 · #-#-#종료후속 확인","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:04:22.731Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"계정 만들기에서 고를 수 있는 User Type — Service는 Service · Admin · User","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:04:24.971Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는","key":"","el":"button","area":"main","to":""}
