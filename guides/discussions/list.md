@@ -10,6 +10,11 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 결정 |
 | [DS-0072](DS-0072.md) | 소모품 Trolley 목록(LCR-01-01)에 [Reset]을 둠 — Ready · Preparing만 Reset, Completed · In use는 Undocking 뒤, 상태 없으면 버튼 없음 | 내부 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0073](DS-0073.md) | 소모품 Trolley를 도킹하면 Ready → In use가 되고 Completed 전까지 In use를 유지하며, In use에서는 Undocking할 수 없음 | 고객 | POL-LOD-001, POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0074](DS-0074.md) | In use 소모품 Trolley에 필요 수량이 추가되면(부족 예상 · 부족 Event 알림이 뜬 때) Warning · Error 아이콘을 보여 줌 | 고객 | POL-MAT-007, POL-INV-003 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0075](DS-0075.md) | 소모품 Trolley 상태값 Loading을 Preparing으로 바꿈 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
+| [DS-0076](DS-0076.md) | Required quantity 노출 수량 정의 — LCR-01-01은 적재되지 않은 항목 · 수량만, LCR-01-04는 In use면 추가된 필요 수량만 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
+| [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 결정 |
 
 ## 2. 논의 중 · 고객
 
