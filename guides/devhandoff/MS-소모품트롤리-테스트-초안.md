@@ -100,6 +100,7 @@
 
 **차례 선택 (LCR-01-01)**
 
+- 각 Trolley 목록의 **[Set up]** 버튼으로 선택해 LCR-01-02로 이동 (목록 영역 선택으로는 이동하지 않음). 선택할 수 없는 차례는 [Set up] 미노출
 - Completed: 선택 불가
 - 도킹되지 않은 Ready · Preparing · 상태 없음: 늘 선택 가능 (Run 중 다음 차례 채우기 포함)
 - 도킹된 차례(In use): 소모품 Trolley 모듈(Consumable Storage) 상태로 가름
@@ -247,7 +248,7 @@
 
 ### 5-6. 소모품 Trolley 개별 리셋 (LCR-01-01 [Reset])
 
-- 각 Trolley 목록 우측의 [Reset] → MS_Confirm_034 → 바로 리셋. 리셋 범위는 검체 항목 변경 때와 같음 (5-1)
+- 각 Trolley 목록의 [Reset] ([Set up] 좌측) → MS_Confirm_034 → 바로 리셋. 리셋 범위는 검체 항목 변경 때와 같음 (5-1)
 
 | 상태 | [Reset] | 리셋 뒤 |
 |---|---|---|
@@ -317,6 +318,7 @@
 | LCR-01-01 | Trolley 차례 Dropdown | All(디폴트) · 1st Trolley · 2nd Trolley … |
 | LCR-01-01 | Choose the trolley to load | 차례를 투입 순서대로 노출. LCR-01-05 [Done] 뒤 Trolley Name + 상태 배지 |
 | LCR-01-01 | [Reset] | MS_Confirm_034 (5-6) |
+| LCR-01-01 | [Set up] | 선택한 차례의 LCR-01-02로 이동 (4-2) |
 | LCR-01-02 | 검체 적재 trolley 스캔 | 구성 없음: MS_Confirm_012 / 구성 있음: MS_Confirm_031 |
 | LCR-01-02 | 다른 차례의 소모품 Trolley 스캔 | 4-2 표 |
 | LCR-01-03 | 검체 적재 tray 스캔 | 구성 없음: MS_Confirm_009 / 구성 있음: MS_Confirm_031 |
@@ -388,7 +390,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 소모품 Trolley는 Run 중 언제든 빼고 새로 도킹 | Run Start 뒤에는 Completed 전까지 undocking 불가. Run Start 전 undocking은 가능 |
+| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 소모품 Trolley는 Run 중 언제든 빼고 새로 도킹 | Run Start 뒤에는 Completed 전까지 undocking 불가. Run Start 전 undocking은 가능하고, 필요 수량을 모두 채운 경우 Ready, 모자라면 Preparing으로 변경 |
 | 9 | POL-MAT-007 규칙 10 | 품목이 모자라 Run 중 Trolley를 바꿀 때를 대비해 1F에 빈 Tray | 모자라면 In use Trolley에 추가 적재. 1F 빈 Tray는 그대로 두고 이유만 반환 자리로 정리 |
 | 10 | POL-LOD-001 규칙 11 | [Unlock]하면 장비가 도킹을 풂 | Unlock과 Undocking은 다름. Unlock해도 도킹 유지 |
 | 11 | POL-LOD-001 정의, `glossary/status-values.csv` 저장 장치 도킹 상태 | Docked = 닫힘, Undocked = 열림 | 소모품 Trolley는 Door를 열어도 도킹 유지로 나눔 |
@@ -417,7 +419,7 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제, LCR-01-01 [Reset] 선택 시 개별 리셋(MS_Confirm_034, Preparing · Ready만) 추가 |
+| 24 | POL-MAT-010 요약 · 규칙 5 | 품목이 모두 소진된 때만 리셋 | Run Start 전 검체 항목이 바뀌면 리셋(MS_Confirm_031. 도킹된 In use도 예외로 리셋하되 In use는 유지하고 적재 데이터만 비움), 다른 차례의 Completed Trolley는 MS_Confirm_032 [Reset]으로 위치값 삭제, LCR-01-01 [Reset] 선택 시 개별 리셋(MS_Confirm_034, Preparing · Ready만) 추가 |
 | 25 | POL-MAT-010 규칙 4 | 품목이 남으면 「사용 중인 Trolley」 | 「품목이 남은 Trolley」로 바꿈 (In use와 구분) |
 | 26 | POL-MAT-009 규칙 4 | Lot을 구성한 PCR Box는 MS_Confirm_030으로 재구성 | 구성품이 모두 미사용일 때만. 1개라도 썼으면 MS_Alert_039로 막음 |
 | 27 | POL-MAT-009 규칙 1, POL-INV-007 규칙 1 | 다른 박스와 섞어 쓰지 않음 | 사용자가 지킬 원칙이고 시스템이 걸러내지 못함을 명시 |
