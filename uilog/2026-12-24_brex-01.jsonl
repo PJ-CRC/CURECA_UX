@@ -220,3 +220,4 @@
 {"at":"2026-12-24T08:52:29.157Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Figma_Workbench","tab":"","label":"보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T08:52:34.773Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T09:03:50.288Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T09:08:20.625Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Figma_Workbench","tab":"","label":"요청 등록","key":"add","el":"button","area":"main","to":""}
