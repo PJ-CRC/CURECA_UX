@@ -338,6 +338,7 @@
 | LCR-01-04 | [Next] | 필요 수량을 모두 채우면 활성화. 추가, 제거 등 수정하면 [Save]를 눌러야 활성화 (이미 저장된 차례에 다시 들어와 수정하지 않았으면 바로 활성화). LCR-01-05로 이동만 함 (저장 안 함) |
 | LCR-01-05 | Tray 스캔 | LCR-01-03에서 스캔한 Tray만 적재 가능 (이전에 [Save]로 저장한 해당 차례의 Tray 포함). 소모품/시약이 적재된 그 외 Tray는 MS_Alert_001. 빈 Tray는 1F에 적재 가능 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
+| LCR-01-05 | 이어서 쓰는 Trolley | 이미 적재된 2F~6F Tray는 최대 5개에 포함, 1F Tray는 미포함. 1F에 소모품/시약이 적재된 Tray(반환된 Tray)가 있으면 빈 Tray로 교체해야 Ready (1F 스캔 시 MS_Confirm_008). 교체하지 않고 [Done]하면 Preparing. 뺀 Tray는 2F~6F에 적재할 수 있고, 이때 5개에 포함 |
 | LCR-01-05 | [Remove] | 적재된 Trolley floor 수가 1개 이상이면 활성화 |
 | LCR-01-05 | [Done] | Tray를 1개 이상 적재하면 활성화 (필요 수량을 floor에 모두 적재하지 않아도 가능). 저장 뒤 상태는 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재했으면 Ready, 하나라도 모자라면 Preparing, 도킹된 Trolley는 In use 유지. LCR-01-01로 이동하고 새로 Ready가 된 경우만 MS_Toast_008 |
 | PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
@@ -426,7 +427,7 @@
 | 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
 | 22 | POL-LOD-002 | 해당 규칙 없음 | MS_Alert_037(STAT Storage 스캔) · 038(이미 쓴 항목 스캔) 추가 |
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
-| 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 Tray를 1개 이상 적재하면 활성화. 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재해야 Ready, 하나라도 모자라면 Preparing (도킹된 Trolley는 In use 유지). LCR-01-05에는 LCR-01-03에서 스캔한 Tray와 빈 Tray만 적재 가능 |
+| 30 | POL-MAT-007 규칙 10 · 11 | 1F에 반드시 빈 Tray를 넣음 ([Done] 조건 없음) | LCR-01-05 [Done]은 Tray를 1개 이상 적재하면 활성화. 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재해야 Ready, 하나라도 모자라면 Preparing (도킹된 Trolley는 In use 유지). LCR-01-05에는 LCR-01-03에서 스캔한 Tray와 빈 Tray만 적재 가능. 이어서 쓰는 Trolley는 2F~6F Tray를 최대 5개에 포함하고, 1F의 반환된 Tray는 빈 Tray로 교체해야 Ready |
 | 32 | POL-MAT-007 규칙 6 · 7 | Step 1 guide Popup | Loading Guide로 이름 변경 (Basic Guide · Standard Tube · Tub 탭) |
 
 ### 10-4. 리셋 · Lot · Protocol
