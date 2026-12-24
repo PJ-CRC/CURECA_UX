@@ -189,7 +189,13 @@
     "q": "Q1 ~ Q8에 답해 주세요"
   },
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-24T11:17:03+09:00",
+      "text": "R057은 「보류」로 두었습니다. 요청대로 대조 결과를 먼저 보고했고, 언어셋 DB(원본 · 이력)는 아직 고치지 않았습니다.\n\n**대조 결과 (UX 화면설계서 기준, UI 디자인은 차이 확인에만 사용)**\n- **화면 번호 대응**: 옛 01-01 → 01-01, 02-01 → 01-02, 01-02 → 01-03, 01-03 → 01-04, 01-03-01 → 01-04-01(Loading Guide 팝업), 02-02 → 01-05입니다. 옛 01-04(Confirm the tray)와 02-03(Confirm the trolley) 화면은 없어졌습니다. 옛 번호와 새 번호가 겹치므로 LCR 줄의 화면 칸은 모두 다시 써야 합니다.\n- **추가할 줄**: `Scan the trolley and tray`, `Choose the trolley to load`, 차례 이름(1st Trolley …), 상태 배지(In use · Preparing 등), `Tray Status`, `Consumable and reagent`, `Loaded Qty/Required Qty`, `Loading Guide`, `Basic Guide`\n- **삭제로 바꿀 줄 (LCR 화면에서만 쓰던 것)**: LID-MAS-099 · 100 · 106 · 107 · 114\n- **재사용 줄 삭제 (원래 줄은 다른 화면이 써서 남김)**: 옛 Step 이름 4개, 옛 하위 메뉴 · 제목 2개, 없어진 확인 화면 2개의 글자 등\n- **화면 번호만 바꿀 줄**: 나머지 약 40줄. 예를 들어 적재 순서 안내 5줄은 Load materials 화면에서 Loading Guide 팝업의 「Basic Guide」 탭으로 옮겨졌습니다.\n\n**Workbench에 답을 받으려고 남긴 질문 8개**\n1. 보고 내용대로 반영할지\n2. 상태 배지 글자: UX는 Completed · Preparing, UI 디자인은 Returned · Loading\n3. 가이드 팝업 버튼: 새 UX는 OK인데, 12-04에 언어셋 DB에서 Remove로 바꿔 두었음\n4. 차례 이름(1st Trolley …)을 담는 방식\n5. Step 3 이름: 새 화면은 `Load materials`, 지금 재사용하는 메뉴 이름은 `Load Materials`\n6. 버튼 표기: 새 화면은 `Add new`, 다른 화면 10여 곳은 `Add New`\n7. Skip 경우 세부정의가 아직 옛 화면 모양이라 `Number of filled slots in the tray`를 새 화면에 둘지\n8. 옛 하위 메뉴 화면(LI-TSS-PSI-LCR)을 없어진 것으로 볼지\n\n답을 받으면 언어셋 문서 「고치는 법」대로 Material Setup 원본과 변경 이력 파일(db/history.md)을 함께 고칩니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,
