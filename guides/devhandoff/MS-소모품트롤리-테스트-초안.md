@@ -420,7 +420,7 @@
 | 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing. 같은 검체 Trolley의 다른 차례 Tray도 026 |
 | 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | LCR-01-04 [Save]와 [Next]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
-| 20 | POL-MAT-006 · 007 · 008 | 스캔 화면 [Next] | 삭제 (PKI-01 · LPR-01 안내 화면 [Next]는 유지) |
+| 20 | POL-MAT-006 · 007 · 008 | 스캔 화면 [Next] | 삭제 (PKI-01 · LPR-01 안내 화면 [Next]는 유지, LCR-01-04는 [Done]을 [Next]로 변경) |
 | 21 | POL-MAT-003 Confirm 표 | LCR-01-02 새 Confirm 없음 | MS_Confirm_032 · 033 추가. 소모품 Trolley 구성이 있는 검체 항목이면 기존 Confirm 대신 MS_Confirm_031만 노출 |
 | 22 | POL-LOD-002 | 해당 규칙 없음 | MS_Alert_037(STAT Storage 스캔) · 038(이미 쓴 항목 스캔) 추가 |
 | 23 | POL-MAT-002 ~ 005 · 007, POL-LOD-001의 화면 ID | 옛 LCR-01-0x · 02-0x | LCR-01-01 ~ 01-05, 01-04-01 |
