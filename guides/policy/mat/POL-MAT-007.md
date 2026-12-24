@@ -1,14 +1,14 @@
 ---
 id: POL-MAT-007
 title: Consumable·Reagent 적재 (Tray, Trolley)
-summary: Consumable Tray를 구성할 때 Sample Trolley를 골라 필요한 Consumable·Reagent 개수를 안내받을 수 있고, 빈 Socket·Frame은 Step 1 guide로 담는 과정을 안내하며, Consumable Trolley는 1F에 반드시 빈 Tray를 두고 2F ~ 6F에 적재함
+summary: Consumable Tray를 구성할 때 Sample Trolley 또는 STAT Storage를 골라 장비 제어 시스템의 DWP 배치 계획 기준으로 Consumable Trolley 대수 · 투입 순서와 차례별 필요한 Consumable·Reagent 개수를 안내받을 수 있고, 빈 Socket·Frame은 Step 1 guide로 담는 과정을 안내하며, Consumable Trolley는 1F에 반드시 빈 Tray를 두고 2F ~ 6F에 적재함
 domain: MAT
 menus: [Material Setup]
 cids: [LI-TSS-PSI-LCR, LI-TSS-PSI-01, LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-02, LI-TSS-PSI-LCR-01-03, LI-TSS-PSI-LCR-01-03-01, LI-TSS-PSI-LCR-01-04, LI-TSS-PSI-LCR-02-01, LI-TSS-PSI-LCR-02-02, LI-TSS-PSI-LCR-02-03]
 status: 확정
 version:
 date: 2026-11-03
-sources: [MS 적재 정책서 (20261102) > consumables-tray·consumables-trolley·common-loading-policy 2.3-1, LI-TSS-PSI-01·LCR-01-01 ~ 02-03 디스크립션, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS1, MS1-a, MS2, MS10), DS-0041]
+sources: [MS 적재 정책서 (20261102) > consumables-tray·consumables-trolley·common-loading-policy 2.3-1, LI-TSS-PSI-01·LCR-01-01 ~ 02-03 디스크립션, alert/alert-catalog-ms.csv, 2026-11-03 사용자 답변 (MS1, MS1-a, MS2, MS10), DS-0041, DS-0068]
 provisional: []
 alerts: [MS_Alert_001, MS_Alert_003, MS_Alert_004, MS_Alert_016, MS_Alert_019, MS_Alert_021, MS_Alert_022, MS_Alert_023, MS_Confirm_007, MS_Confirm_008, MS_Confirm_009, MS_Confirm_010, MS_Confirm_011, MS_Confirm_012, MS_Confirm_026, MS_Confirm_027]
 data: [glossary/consumables.csv]
