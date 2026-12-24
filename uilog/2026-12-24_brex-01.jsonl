@@ -160,3 +160,5 @@
 {"at":"2026-12-24T07:43:54.990Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-24T07:43:57.515Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Run(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:44:01.916Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Login(화면 #개)대기 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:45:14.331Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:45:23.697Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"R# 완료","key":"","el":"a","area":"main","to":"Figma_Workbench"}
