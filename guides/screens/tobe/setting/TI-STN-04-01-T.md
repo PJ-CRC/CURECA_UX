@@ -5,19 +5,19 @@ tl_relation: 단독
 title: Interface Configuration
 path: Setting > LIS Setting > Interface Configuration tab
 type: Tab
-version: 2.1.01
+version: 2.1.22
 date: 2026.12.24
 author: 서보경
 client_mode: []
 user_type: [Service, Admin]
 policies: [POL-SYS-001, POL-COM-005]
-basis: 2026-11-27 14:45 · history 31f20afa
+basis: 2026-12-24 18:05 · history 59da6bc52c
 basis_versions:
-  rules: CURECA 작업규칙 @2026-11-27 11:34
-  policy: 정책서 @2026-11-25 21:21
-  glossary: 기준데이터 @2026-11-25 21:21
-  screens: 화면 정의서 @2026-11-26 03:39
-  common_ux: Common UX (common-ux/comm-index.md) @2026-11-26 16:53
+  rules: CURECA 작업규칙 @2026-12-15 14:18
+  policy: 정책서 @2026-12-24 16:46
+  glossary: 기준데이터 @2026-12-24 17:45
+  screens: 화면 정의서 @2026-12-24 17:57
+  common_ux: Common UX (common-ux/comm-index.md) @2026-12-14 10:08
 source: tobe
 figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=3893-18
 ---
