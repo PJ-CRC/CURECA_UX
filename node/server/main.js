@@ -73,6 +73,8 @@ function serveStatic(res, rel) {
   // 한 번 더: 실제로 열 파일의 위치로 숨김 데이터인지 본다(대소문자 무시)
   const relN = path.relative(C.root, path.resolve(f)).replace(/\\/g, '/').toLowerCase();
   if (/^(\.git|\.claude|node_modules|figma_plugin)(\/|$)/.test(relN) || /^\.history\/(config|accounts|\.git)(\/|$)/.test(relN) || /^\.history\/teams\/[^/]+\/config(\/|$)/.test(relN)) return send(res, 404, 'text/plain', 'not found');
+  // workbench는 화면이 읽는 것만(2026-12-24, 보안 점검 8번 F16): 다른 팀 일정 사본(.sheet_cache) · 감시 기록(.agent.log) · 작업 목록이 메뉴 · 팀 권한 없이 열렸다
+  if (/^workbench(\/|$)/.test(relN) && !/^workbench\/(\.(update|plan_usage)\.json|\.launch_progress\.js|(req_images|job_files)\/.+)$/.test(relN)) return send(res, 404, 'text/plain', 'not found');
   // .history는 화면이 바로 읽는 폴더만 내보낸다(2026-12-22 보안 점검 5번 F16 · F50): 사용량 · 메시지 · 메모 · 변경 이력 등은 권한을 보는 API로만 준다.
   //  충돌 사본(conflicts/kept)에는 계정 · 시트 연결 파일의 사본도 들어갈 수 있다
   if (/^\.history(\/|$)/.test(relN) && !/^\.history\/(teams\/[^/]+\/)?(guides|minutes|prototypes|attach|shots)\//.test(relN)) return send(res, 404, 'text/plain', 'not found');
@@ -125,6 +127,13 @@ const API_MENU = { '/api/usage': 'usage', '/api/prototypes': 'proto', '/api/acco
 const API_WRITE = { '/api/requests': ['workbench', 'history', 'guide', 'plan'], '/api/answers': ['workbench', 'history'], '/api/attach': ['workbench'], '/api/projects': ['workbench'], '/api/catalog': ['workbench'],
   '/api/shots': ['workbench'], '/api/figma': ['workbench'], '/api/upload': ['guide'], '/api/prototypes': ['proto'], '/api/sheet': ['plan'], '/api/minutes': ['plan'], '/api/worklogs': ['plan'], '/api/transfer': ['workbench'] };
 
+// 본문에 팀을 적어 보내는 등록(작업 · 요청 · 변경 이력): 없는 팀은 누구든, 화면에서는 소속 팀이 아니면 받지 않는다(2026-12-24, 보안 점검 8번 F26)
+function teamOk(p, browser, b) {
+  const t = b && typeof b.team === 'string' ? b.team : ''; if (!t || !/^\/api\/(jobs|requests|history)$/.test(p)) return b;
+  if (!core.teamIds().includes(t)) throw new Error('팀을 찾지 못했습니다: ' + t);
+  if (browser && core.authRequired() && !core.myTeams().map(String).includes(t)) throw new Error('소속된 팀에만 등록할 수 있습니다.');
+  return b;
+}
 async function handle(req, res) {
   if (!(await peer.mine(req.socket))) return send(res, 403, 'text/plain; charset=utf-8', '이 PC의 다른 계정에서 온 요청은 받지 않습니다.');
   let u; try { u = new URL(req.url, 'http://localhost'); } catch (e) { return send(res, 400, 'text/plain', 'bad url'); }
@@ -221,13 +230,15 @@ async function handle(req, res) {
   }
   if ((browser || p.startsWith('/api/accounts') || p === '/api/me/password') && core.authRequired()) {
     const rel0 = p.replace(/^\/+/, '') || 'Common_UX_Guide.html';
+    // 윈도우 · 맥은 파일 이름의 대소문자를 가리지 않는다 → 소문자로, pages/를 떼고 견준다(보안 점검 8번 F17: /Prototypes/…가 메뉴 권한을 비켜 갔다)
+    const relL = rel0.toLowerCase().replace(/^pages\//, ''), isProto = /^(\.history\/)?prototypes\//.test(relL);
     const open = ['Login.html', 'appnav.css', 'appnav.js', 'VERSION'].includes(rel0) || ['/api/alive', '/api/bye'].includes(p) || (p === '/api/setup/launch' && core.needSync()) ||
-      (/\.(css|js|png|jpe?g|svg|ico|woff2?)$/i.test(rel0) && !rel0.startsWith('prototypes/') && !rel0.startsWith('.history/prototypes/'));   // 팀에 공유한 프로토타입도 프로토타입 메뉴 권한으로(2026-11-30)
+      (/\.(css|js|png|jpe?g|svg|ico|woff2?)$/i.test(rel0) && !isProto);   // 팀에 공유한 프로토타입도 프로토타입 메뉴 권한으로(2026-11-30)
     if (!open) {
       const usr = core.currentUser();
       if (!usr) { if (p.startsWith('/api/')) return sendJson(res, 401, { error: '로그인이 필요합니다.', login: true }); return redirect(res, '/Login.html?next=' + encodeURIComponent(u.pathname + u.search)); }
       const allowed = core.userMenus(usr); let need = null;
-      for (const mm of core.MENUS) { if (mm.pages.includes(rel0) || (mm.key === 'proto' && (rel0.startsWith('prototypes/') || rel0.startsWith('.history/prototypes/')))) { need = mm.key; break; } }
+      for (const mm of core.MENUS) { if (mm.pages.some((x) => x.toLowerCase() === relL) || (mm.key === 'proto' && isProto)) { need = mm.key; break; } }
       if (API_MENU[p]) need = API_MENU[p];
       if (need && !allowed.includes(need)) { if (p.startsWith('/api/')) return sendJson(res, 403, { error: '이 메뉴를 쓸 권한이 없습니다.' }); return redirect(res, '/' + core.meInfo().first); }
       if (M === 'POST' && browser && API_WRITE[p] && !core.canWrite(req, API_WRITE[p])) return sendJson(res, 403, { error: core.roMsg(API_WRITE[p][0]) });
@@ -254,7 +265,7 @@ async function handle(req, res) {
     const h = apis.find(p, M);
     if (!h) return sendJson(res, 501, { error: '아직 Node 서버로 옮기지 않은 기능입니다: ' + M + ' ' + p });
     if (M === 'POST' && C.readonly && !h.readSafe) return sendJson(res, 403, { error: '읽기 전용 PC(--readonly)라 바꾸는 요청은 받지 않습니다.' });
-    try { const out = await h.fn({ req, res, q, T, body: M === 'POST' ? () => bodyJson(req) : null, raw: (max) => readRaw(req, max), browser, qTeam, send, sendJson });
+    try { const out = await h.fn({ req, res, q, T, body: M === 'POST' ? async () => teamOk(p, browser, await bodyJson(req)) : null, raw: (max) => readRaw(req, max), browser, qTeam, send, sendJson });
       if (out !== undefined && !res.headersSent) sendJson(res, 200, out); }
     catch (e) { if (!res.headersSent) sendJson(res, 400, { error: e.message }); }
     return;

@@ -36,6 +36,8 @@ function snapshot(req, h) {
   const teams = core.readTeams(), tname = (id) => { const t = teams.find((x) => String(x.id) === String(id)); return t ? String(t.name || id) : String(id || 'cureca'); };
   const mine = admin ? teams.map((t) => String(t.id)) : core.myTeams().map(String);
   const today = new Date(); today.setHours(0, 0, 0, 0);
+  // 메뉴 권한이 없는 자료는 넣지 않는다(2026-12-24, 보안 점검 8번 F15): 일정 메뉴가 없는 사람도 채팅으로 일정을 볼 수 있었다
+  const see = (...k) => core.canSee(req, k), sPlan = see('plan'), sHist = see('history'), sReq = see('history', 'workbench'), sProj = see('projects');
   L.push('오늘: ' + day(today) + ' · 사용자: ' + (u ? String(u.name || u.id) : '알 수 없음') + (admin ? ' (최고관리자)' : '') + ' · 볼 수 있는 팀: ' + mine.map(tname).join(', '));
   let ps = null; try { ps = h.projSum ? h.projSum(req) : null; } catch (e) {}
   const sum = {}; core.arr(ps && ps.items).forEach((p) => { sum[p.team] = p; });
@@ -45,11 +47,11 @@ function snapshot(req, h) {
     const p = sum[tid];
     if (p) {
       const pr = p.progress, w = p.week;
-      if (pr) L.push('진척도(관리 화면): ' + pr.pct + '% = 일정 ' + pr.total + '건 중 ' + pr.done + '건 완료 (업무 범위 제외 ' + pr.out + '건 빼고), 마감 지남 ' + pr.late + '건, 일정 사본 ' + day(pr.at));
-      L.push('이번 주(' + ps.from + ' ~ ' + ps.to + ', 관리 화면과 같음): 새로 들어온 요청 ' + w.req + '건 · 끝낸 요청 ' + w.doneN + '건(지난주 끝낸 요청 ' + w.prevDone + '건) · 채팅으로 바로 고친 작업 ' + w.work + '건 · 지금 보류 ' + p.hold + '건 · 대기/진행 중 ' + p.wait + '건');
-      core.arr(p.recent).forEach((r) => L.push('- 최근: ' + day(r.at) + ' ' + (r.uid || r.kind) + ' [' + r.status + '] ' + cut(r.project, 30) + ' · ' + cut(r.text, 60) + (r.by ? ' (' + r.by + ')' : '')));
+      if (pr && (sPlan || sProj)) L.push('진척도(관리 화면): ' + pr.pct + '% = 일정 ' + pr.total + '건 중 ' + pr.done + '건 완료 (업무 범위 제외 ' + pr.out + '건 빼고), 마감 지남 ' + pr.late + '건, 일정 사본 ' + day(pr.at));
+      if (sReq || sProj) L.push('이번 주(' + ps.from + ' ~ ' + ps.to + ', 관리 화면과 같음): 새로 들어온 요청 ' + w.req + '건 · 끝낸 요청 ' + w.doneN + '건(지난주 끝낸 요청 ' + w.prevDone + '건) · 채팅으로 바로 고친 작업 ' + w.work + '건 · 지금 보류 ' + p.hold + '건 · 대기/진행 중 ' + p.wait + '건');
+      if (sReq || sProj) core.arr(p.recent).forEach((r) => L.push('- 최근: ' + day(r.at) + ' ' + (r.uid || r.kind) + ' [' + r.status + '] ' + cut(r.project, 30) + ' · ' + cut(r.text, 60) + (r.by ? ' (' + r.by + ')' : '')));
     }
-    let sc = null; try { sc = h.teamSchedule ? h.teamSchedule(tid) : null; } catch (e) {}
+    let sc = null; try { sc = sPlan && h.teamSchedule ? h.teamSchedule(tid) : null; } catch (e) {}
     if (sc) {
       const isLate = (r) => !!day(r.end) && new Date(r.end).getTime() < today.getTime();
       const open = sc.items.filter((r) => r.cat !== 'done' && !OUT.test(String(r.status || '')))
@@ -58,13 +60,14 @@ function snapshot(req, h) {
       L.push('일정 미완료 ' + open.length + '건 = 마감 지남 ' + nLate + '건 + 마감 전 ' + (open.length - nLate - nNoEnd) + '건 + 마감 없음 ' + nNoEnd + '건 (일정/작업 화면 기준, 마감 지난 것부터 ' + Math.min(25, open.length) + '줄):');
       open.slice(0, 25).forEach((r) => { const late = isLate(r); L.push('- ' + cut(r.task, 70) + (r.menu ? ' (' + cut(r.menu, 30) + ')' : '') + ' · ' + (r.status || '-') + ' · 마감 ' + (day(r.end) || '-') + (late ? ' (지남)' : '') + ' · ' + cut(r.owner || r.uxOwner, 30)); });
       if (open.length > 25) L.push('- …외 ' + (open.length - 25) + '건');
-    } else L.push('일정: 연결된 일정이 없거나 아직 받지 않음');
+    } else L.push(sPlan ? '일정: 연결된 일정이 없거나 아직 받지 않음' : '일정: 이 사용자는 「일정/작업」 메뉴 권한이 없어 보여 줄 수 없음');
   }
   /* 달별 변경 이력(2026-12-18): 변경 이력 화면 · 빠른 찾기와 같은 기준(그 팀 기록 전체 = 요청 + 채팅 작업). 이번 달 · 지난달, 사람별 수 */
   const allE = core.listJson(C.histEntries).map((n) => core.readJson(path.join(C.histEntries, n))).filter((e) => e && !core.preReset(e) && (e.kind === 'request' || e.kind === 'work'));
   const ym = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), m0 = ym(today), m1 = ym(new Date(today.getFullYear(), today.getMonth() - 1, 1));
   L.push('', '## 달별 변경 이력 (변경 이력 화면 · 빠른 찾기와 같은 기준: 그 팀 기록 = 요청 + 채팅 작업, 기록 시각 기준)');
-  for (const tid of mine) for (const mo of [m0, m1]) {
+  if (!sHist) L.push('- 이 사용자는 「변경 이력」 메뉴 권한이 없어 보여 줄 수 없음');
+  if (sHist) for (const tid of mine) for (const mo of [m0, m1]) {
     const es = allE.filter((e) => String(core.itemTeam(e)) === tid && String(e.at || '').slice(0, 7) === mo);
     if (!es.length) { L.push('- ' + tname(tid) + ' ' + mo + ': 0건'); continue; }
     const rq = es.filter((e) => e.kind === 'request'), who = {};
@@ -72,7 +75,7 @@ function snapshot(req, h) {
     L.push('- ' + tname(tid) + ' ' + mo + ': ' + es.length + '건 (요청 ' + rq.length + ' · 채팅 작업 ' + (es.length - rq.length) + ') · 사람별: ' + Object.keys(who).sort((a, b) => who[b] - who[a]).map((k) => k + ' ' + who[k]).join(', '));
   }
   // 요청은 공유 변경 이력(.history/entries, 모든 PC)에서 - 이 PC의 요청 파일은 이 PC 것만 있다
-  const reqs = core.listJson(C.histEntries).map((n) => core.readJson(path.join(C.histEntries, n))).filter((r) => r && r.kind === 'request' && !core.preReset(r) && mine.includes(String(core.itemTeam(r))));
+  const reqs = core.listJson(C.histEntries).map((n) => core.readJson(path.join(C.histEntries, n))).filter((r) => r && sReq && r.kind === 'request' && !core.preReset(r) && mine.includes(String(core.itemTeam(r))));
   const cnt = {}; reqs.forEach((r) => { cnt[r.status] = (cnt[r.status] || 0) + 1; });
   L.push('', '## Workbench 요청 (상태별 수: ' + Object.keys(cnt).map((k) => k + ' ' + cnt[k]).join(', ') + ')');
   const openR = reqs.filter((r) => r.status !== '완료').sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));

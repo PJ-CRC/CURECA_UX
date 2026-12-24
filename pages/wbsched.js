@@ -61,13 +61,13 @@
     ['share', '개발사 공유일', [/공유/]], ['start', '시작일', [/시작/]], ['end', '완료일(마감)', [/완료\s*일|마감|종료|작업\s*완료/]], ['period', '기간', [/기간|일정/]]
   ];
   function guessCols(labels, saved){
-    var used = {}, cols = {};
+    var used = {}, cols = {}, short = labels.map(function(x){ return String(x == null ? '' : x).slice(0, 200); });   // 아주 긴 머리말로 멈추지 않게(보안 점검 8번 F22)
     if (saved) Object.keys(saved).forEach(function(f){ var i = labels.indexOf(saved[f]); if (saved[f] === '') cols[f] = -1; else if (i >= 0) { cols[f] = i; used[i] = 1; } });
     FIELDS.forEach(function(f){
       if (cols[f[0]] !== undefined) return;
       cols[f[0]] = -1;
       f[2].some(function(re){
-        for (var i = 0; i < labels.length; i++) if (!used[i] && labels[i] && re.test(labels[i])) { cols[f[0]] = i; used[i] = 1; return true; }
+        for (var i = 0; i < labels.length; i++) if (!used[i] && short[i] && re.test(short[i])) { cols[f[0]] = i; used[i] = 1; return true; }
       });
     });
     return cols;

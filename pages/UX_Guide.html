@@ -858,6 +858,9 @@ html.doc-ro [data-staleok]{display:none}
     var p = csvPath(); if (!p) return;
     var t = RAW[p]; if (t == null) { WB.alert('이 표의 내용을 아직 불러오지 못했습니다.\n잠시 뒤 다시 눌러 주세요.'); return; }
     t = String(t).replace(/^﻿/, '');
+    /* 엑셀에서 수식으로 읽히는 칸(= + - @ 로 시작, 숫자 · 「-」만 있는 칸은 빼고)은 앞에 '를 붙여 글로 둔다(2026-12-24, 보안 점검 8번 F30). 저장된 파일은 그대로 */
+    var cr = sheetRows(t.replace(/\r\n/g, '\n')), risk = function(v){ return /^[=+\-@\t\r]/.test(v) && !/^[+\-]?[\d.,]+%?$/.test(v) && !/^[+\-]+$/.test(v); };
+    if (cr.some(function(r){ return r.some(risk); })) t = csvOut(cr.map(function(r){ return r.map(function(v){ return risk(v) ? "'" + v : v; }); }));
     var d = new Date(), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
     var nm = p.split('/').pop().replace(/\.csv$/i, '').replace(/[-\s]+/g, '_') + '_' + ymd + '.csv';
     var url = URL.createObjectURL(new Blob(['﻿' + t], { type: 'text/csv;charset=utf-8' }));
@@ -1354,15 +1357,17 @@ html.doc-ro [data-staleok]{display:none}
     if (d.font) d.font = { name: /^[0-9A-Za-z\u00C0-\u024F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7A3 ._-]{1,60}$/.test(String(d.font.name || '')) ? String(d.font.name) : '', size: +d.font.size || 0 };
     d.sheets.forEach(function(s){
       s.fm = s.rows.map(function(){ return []; });
+      /* 칸 주소는 엑셀 범위 안만(2026-12-24, 보안 점검 8번 F18): 수식 칸은 표 크기에서 크게 벗어나면 뺀다 - 주소 하나로 수억 줄 · 열을 만들어 화면이 멈췄다 */
+      var maxR = s.rows.length + 2000, maxC = s.rows.reduce(function(a, r){ return Math.max(a, r.length); }, 0) + 500;
       Object.keys(s.f || {}).forEach(function(a1){
         var m = /^([A-Z]+)(\d+)$/.exec(a1); if (!m || !CALC) return;
-        var r = +m[2] - 1, c = CALC.colNum(m[1]); while (s.rows.length <= r) { s.rows.push([]); s.fm.push([]); }
+        var r = +m[2] - 1, c = CALC.colNum(m[1]); if (r < 0 || r >= maxR || c >= maxC) return; while (s.rows.length <= r) { s.rows.push([]); s.fm.push([]); }
         s.fm[r][c] = { f: String(s.f[a1]).replace(/^=/, ''), r0: r };
       });
       /* 칸 서식: s.sp = 서식 목록, s.st[줄][칸] = 서식 번호(줄과 함께 움직인다) */
       s.sp = (s.sty && Array.isArray(s.sty.p) ? s.sty.p : []).map(styClean);
       s.widths = Array.isArray(s.widths) ? s.widths.map(function(x){ x = x == null ? null : +x; return x === null || !isFinite(x) || x < 0 ? undefined : Math.min(x, 4000); }) : null; s.st = s.rows.map(function(){ return []; });
-      Object.keys((s.sty && s.sty.c) || {}).forEach(function(a1){ var m = /^([A-Z]+)(\d+)$/.exec(a1); if (!m || !CALC) return; var r = +m[2] - 1; if (r >= s.rows.length) return; s.st[r][CALC.colNum(m[1])] = s.sty.c[a1]; });
+      Object.keys((s.sty && s.sty.c) || {}).forEach(function(a1){ var m = /^([A-Z]+)(\d+)$/.exec(a1); if (!m || !CALC) return; var r = +m[2] - 1; if (r < 0 || r >= s.rows.length || CALC.colNum(m[1]) > 16383) return; s.st[r][CALC.colNum(m[1])] = s.sty.c[a1]; });
       /* 필터(엑셀 autoFilter): 머리 줄 · 열 범위. 고른 값은 s.fsel[열] = {값: true} */
       var fm0 = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(s.filter || '');
       s.flt = fm0 && CALC ? { r: +fm0[2] - 1, c1: CALC.colNum(fm0[1]), c2: CALC.colNum(fm0[3]) } : null; s.fsel = {};
@@ -1375,7 +1380,7 @@ html.doc-ro [data-staleok]{display:none}
       s.hr = {}; (s.hrows || []).forEach(function(r){ s.hr[+r - 1] = 1; });
       /* 그림(2026-12-07, meta.books.images): 왼쪽 위가 걸린 칸(엑셀 줄 · 열) + 칸 안 위치 · 크기(px). 그린 뒤 wbImgs가 표 위에 얹는다 */
       s.imgs = picsOf(s.imgs);
-      s.im = s.imgs.map(function(o){ var a = /^([A-Z]+)(\d+)$/.exec(o.at || ''); return a && CALC && o.url ? { o: +a[2] - 1, c: CALC.colNum(a[1]), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, url: o.url } : null; }).filter(function(x){ return x && x.w && x.h; });
+      s.im = s.imgs.map(function(o){ var a = /^([A-Z]{1,3})(\d{1,7})$/.exec(o.at || ''); return a && CALC && o.url && CALC.colNum(a[1]) <= 16383 && +a[2] <= 1048576 ? { o: +a[2] - 1, c: CALC.colNum(a[1]), dx: +o.dx || 0, dy: +o.dy || 0, w: +o.w || 0, h: +o.h || 0, url: o.url } : null; }).filter(function(x){ return x && x.w && x.h; });
     });
     d.cur = 0; d.sel = -1;
     w.dataset.wbid = WBOOKS.push(d) - 1; w.innerHTML = wbHtml(d);
@@ -1443,11 +1448,11 @@ html.doc-ro [data-staleok]{display:none}
   function wbOf(el){ var w = el && el.closest && el.closest('.wbook'); return w && w.dataset.wbid != null ? { w: w, d: WBOOKS[+w.dataset.wbid] } : null; }
   /* 계산: 시트 이름으로 찾고, 수식 칸은 그때 계산(같은 그리기 안에서는 한 번만, 서로 참조하면 #CIRC!) */
   function wbCtx(d){
-    var memo = {}, byName = {};
+    var memo = Object.create(null), byName = Object.create(null);
     d.sheets.forEach(function(s, i){ byName[s.name] = i; });
     var ctx = {
       sheet: function(n){ return n in byName ? byName[n] : -1; },
-      size: function(i){ var s = d.sheets[i]; return [s.rows.length, s.rows.reduce(function(a, r){ return Math.max(a, r.length); }, 0)]; },
+      size: function(i){ var s = d.sheets[i]; if (!s) return [0, 0]; return [s.rows.length, s.rows.reduce(function(a, r){ return Math.max(a, r.length); }, 0)]; },
       val: function(i, r, c){
         var s = d.sheets[i]; if (!s) return { err: '#REF!' };
         var e = (s.fm[r] || [])[c];

@@ -200,6 +200,10 @@ function canWrite(req, keys) {
   const w = userWrites(u); return arr(keys).some((k) => w.includes(k));
 }
 // 쓰기 권한이 하나라도 있는지(메뉴와 상관없는 동작: 작업 집기 · 감시 순서 고르기 · 서버 끄기). Claude · 플러그인 · 로그인 안 쓰는 PC는 늘 참
+// 이 메뉴 가운데 하나라도 볼 수 있는지(2026-12-24): 여러 메뉴의 자료를 모아 주는 API(채팅 도우미 · 메시지에 붙일 것)가 메뉴 권한을 비켜 가지 않게
+function canSee(req, keys) { if (!isBrowser(req) || !authRequired()) return true; const u = currentUser(); if (!u) return false; const m = userMenus(u); return arr(keys).some((k) => m.includes(k)); }
+// Figma 링크만 남긴다: 링크 뒤에 붙은 빈칸 · 다른 글은 뺀다(보안 점검 8번 F32). 링크가 아니면 그대로
+function cleanFig(u) { const m = /^\s*((?:https?:\/\/)?(?:www\.)?figma\.com\/(?:design|file|proto)\/[A-Za-z0-9]+[^\s"'<>`\u0000-\u001f]*)/i.exec(String(u == null ? '' : u)); return m ? m[1] : u; }
 function anyWrite(req) { if (!isBrowser(req) || !authRequired()) return true; const u = currentUser(); return !!u && userWrites(u).length > 0; }
 function canApprove(req, key) {
   if (!isBrowser(req) || !authRequired()) return true;
@@ -260,7 +264,7 @@ function teamProjFile(tid) { return path.join(teamCtx(tid).hist, 'config', 'proj
 /* 구분(2026-12-23): 항목의 group(예: 제품 · 서비스 이름, 없으면 구분 없음). 같은 구분끼리 모아 돌려주고, 작업 순서 번호(step)는 구분마다 1부터 센다 - 다음 단계로 옮기기 · 비교도 같은 구분 안에서만 */
 function projGroup(x) { return String((x && x.group) || '').trim(); }
 function readTeamProjects(tid) {
-  const d = readJson(teamProjFile(tid)), items = arr(d && d.items).filter((x) => x && x.key), gs = [...new Set(items.map(projGroup))];
+  const d = readJson(teamProjFile(tid)), items = arr(d && d.items).filter((x) => x && x.key).map((x) => Object.assign(x, x.link ? { link: cleanFig(x.link) } : {})), gs = [...new Set(items.map(projGroup))];
   return gs.flatMap((g) => items.filter((x) => projGroup(x) === g));
 }
 function projSteps(items) { const n = {}; return arr(items).map((x) => { const g = projGroup(x); n['g:' + g] = (n['g:' + g] || 0) + 1; return n['g:' + g]; }); }
@@ -409,7 +413,7 @@ function tocSig(m) {
   m = m || {}; const pick = {}; for (const k of ['files', 'titles', 'tocGroups', 'fileGroups', 'bookGroups', 'layout']) pick[k] = m[k] === undefined ? null : m[k];
   return crypto.createHash('sha1').update(JSON.stringify(pick)).digest('hex').slice(0, 16);
 }
-module.exports = { C, init, inHist, plainIn, okWebapp, okClaudePath, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
+module.exports = { canSee, cleanFig, C, init, inHist, plainIn, okWebapp, okClaudePath, tocSig, readText, resetInfo, resetAt, preReset, resetFile, pcCode, pcCodes, reqUid, readJson, exists, listJson, now, arr, writeText, writeJson, rmGlob, syncWant, writeLogin, setPw, saveAccount, saveTeams, setMyTeam, meName, readSetup, readAccounts, readAccount, pwHash, testPw, hasAccounts, histReady,
   authRequired, needSync, currentUser, MENUS, MENU_KEYS, ALWAYS_KEYS, WRITE_KEYS, TEAM_MENUS, APPROVALS, APPROVE_KEYS, userWrites, userApproves, userMenus,
   isBrowser, canWrite, anyWrite, canApprove, roMsg, readTeams, fillTeamColors, teamIds, userTeams, myTeams, currentTeam, teamList, teamCtx, itemTeam, meInfo,
   MANAGES, MANAGE_KEYS, userManages, canManage, isAdmin, readTeamProjects, projGroup, projSteps, saveTeamProjects, readTeamGroups, groupViewers, seesAllTeamProjects, visibleTeamProjects, managedProjects, managedTeams, askCheck, askMd, askInNote, syncTeamProjName };

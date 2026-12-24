@@ -89,9 +89,10 @@
     sheets.forEach(function(s, si){
       var rows = s.rows || [], fo = s.f || {}, st = s.sty || null, pal = (st && st.p) || [], sc = (st && st.c) || {};
       var nr = rows.length, nc = rows.reduce(function(a, r){ return Math.max(a, r.length); }, 0);
-      // 서식만 있는 칸 · 수식만 있는 칸까지 범위에 넣는다
+      // 서식만 있는 칸 · 수식만 있는 칸까지 범위에 넣는다(표에서 크게 벗어난 주소는 뺀다 - 주소 하나로 멈추지 않게)
+      var nr0 = nr, nc0 = nc;
       var refs = Object.keys(sc).concat(Object.keys(fo));
-      refs.forEach(function(k){ var m = /^([A-Z]+)(\d+)$/.exec(k); if (!m) return; var r = +m[2], c = 0; for (var i = 0; i < m[1].length; i++) c = c * 26 + m[1].charCodeAt(i) - 64; if (r > nr) nr = r; if (c > nc) nc = c; });
+      refs.forEach(function(k){ var m = /^([A-Z]+)(\d+)$/.exec(k); if (!m) return; var r = +m[2], c = 0; for (var i = 0; i < m[1].length; i++) c = c * 26 + m[1].charCodeAt(i) - 64; if (r > nr0 + 5000 || c > nc0 + 1000) return; if (r > nr) nr = r; if (c > nc) nc = c; });
       var byRow = {}; refs.forEach(function(k){ var m = /^([A-Z]+)(\d+)$/.exec(k); if (m) (byRow[m[2]] = byRow[m[2]] || 1); });
       // 행 높이(px → pt) · 숨긴 행: 엑셀 줄 번호(1부터) 기준
       var hts = s.heights || {}, hid = {}; (s.hrows || []).forEach(function(r){ hid[r] = 1; });

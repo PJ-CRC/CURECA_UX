@@ -192,7 +192,7 @@ sub requests_post {
     my $txt = trim($b->{text}); die "수정 내용을 입력해 주세요.\n" unless length $txt;
     my $n = 1; for my $i (@items) { (my $v = str($i->{id})) =~ s/\D//g; $v = $v eq '' ? 0 : $v + 0; $n = $v + 1 if $v >= $n; }
     my $rid = sprintf('R%03d', $n); my $imgs = save_attach($rid, $b->{images});
-    unshift @items, { id => $rid, team => (str($b->{team}) ne '' ? str($b->{team}) : $TEAM), nodeId => str($b->{nodeId}), frame => str($b->{frame}), page => str($b->{page}),
+    unshift @items, { id => $rid, team => team_in($b->{team}), nodeId => str($b->{nodeId}), frame => str($b->{frame}), page => str($b->{page}),
       fileKey => str($b->{fileKey}), fileName => str($b->{fileName}), editable => ($b->{editable} ? JSON::PP::true : JSON::PP::false), type => str($b->{type}),
       priority => str($b->{priority}), layout => str($b->{layout}), text => $txt, status => '대기', note => '', author => str($b->{by}), updatedBy => str($b->{by}), createdAt => $now, updatedAt => $now };
     $items[0]{images} = $imgs if @$imgs;
@@ -698,6 +698,15 @@ sub can_write {
   my $u = current_user() or return 0; my %w = map { $_ => 1 } user_writes($u);
   return (grep { $w{$_} } @keys) ? 1 : 0;
 }
+# 쓰기 권한이 하나라도 있는지(감시 켜고 끄기 · 서버 끄기)
+sub any_write { return 1 if !$IS_BROWSER || !auth_required(); my $u = current_user() or return 0; my @w = user_writes($u); return @w ? 1 : 0; }
+# 등록할 팀: 본문에 팀이 있으면 그 팀(없는 팀 · 화면에서 소속 아닌 팀은 거절), 없으면 지금 팀(보안 점검 8번 F26)
+sub team_in {
+  my $t = str($_[0]); return $TEAM if $t eq '';
+  die "팀을 찾지 못했습니다: $t\n" unless grep { $_ eq $t } team_ids();
+  die "소속된 팀에만 등록할 수 있습니다.\n" if $IS_BROWSER && auth_required() && !grep { $_ eq $t } my_teams();
+  return $t;
+}
 sub ro_msg { my ($k) = @_; my ($m) = grep { $_->{key} eq $k } @MENUS; my $l = $m ? $m->{label} : $k; return "「$l」 메뉴는 읽기 권한만 있습니다(보기만 가능). 최고관리자에게 「$l · 쓰기」 권한을 요청하세요.\n"; }
 # 작업 대기열 종류 → 메뉴(쓰기 권한 확인용)
 sub job_menu { my ($k) = @_; return 'guide' if $k =~ /^guide(-edit|-check)?$/; return 'plan' if $k eq 'minutes' || $k eq 'plan'; return 'proto' if $k =~ /^prototype/; return 'workbench'; }
@@ -855,7 +864,7 @@ sub hist_post {
     my ($title, $text) = (trim($b->{title}), trim($b->{text}));
     die "작업 내용을 입력해 주세요.\n" unless length($title) || length($text);
     my $name = $PC_SLUG . '_' . strftime('%Y%m%d-%H%M%S', localtime);
-    save_hist_entry($name, { id => $name, kind => 'work', team => (str($b->{team}) ne '' ? str($b->{team}) : $TEAM), at => now_iso(), by => str($b->{by}), doneBy => str($b->{doneBy}), pc => $PC_NAME,
+    save_hist_entry($name, { id => $name, kind => 'work', team => team_in($b->{team}), at => now_iso(), by => str($b->{by}), doneBy => str($b->{doneBy}), pc => $PC_NAME,
       reqId => '', fileKey => str($b->{fileKey}), fileName => str($b->{fileName}), page => str($b->{page}), frame => str($b->{frame}), nodeId => str($b->{nodeId}),
       type => str($b->{type}), text => (length $title ? $title : $text), note => (length $title ? $text : ''), shot => copy_hist_shot($b->{fileKey}, $b->{nodeId}, $name) });
   } elsif ($act eq 'sync') { $sync_want = 1; sync_tick(); select(undef, undef, undef, 0.7); }
@@ -1064,7 +1073,7 @@ sub jobs_post {
     ($hit) = grep { $_->{kind} eq $kind && str($_->{proto}) eq str($b->{proto}) && $_->{status} eq '대기' } @items if $kind eq 'prototype-sync';
     unless ($hit) {
       my $n = 1; for my $i (@items) { (my $v = str($i->{id})) =~ s/\D//g; $v = $v eq '' ? 0 : $v + 0; $n = $v + 1 if $v >= $n; }
-      $hit = { id => sprintf('J%03d', $n), kind => $kind, team => (str($b->{team}) ne '' ? str($b->{team}) : $TEAM), fileKey => $key, nodeId => $nid, name => trim($b->{name}), link => str($b->{link}), text => trim($b->{text}),
+      $hit = { id => sprintf('J%03d', $n), kind => $kind, team => team_in($b->{team}), fileKey => $key, nodeId => $nid, name => trim($b->{name}), link => str($b->{link}), text => trim($b->{text}),
         guide => ($kind eq 'guide-check' || $kind eq 'guide-edit' ? str($b->{guide}) : ''), revFrom => str($b->{revFrom}), revTo => str($b->{revTo}), items => ($kind eq 'text' ? $b->{items} : []),
         status => '대기', note => '', by => str($b->{by}), takenBy => '', createdAt => $now, updatedAt => $now };
       # guide-check 범위: '' = 가이드(작업 기준 파일의 화면만), 'spec' = 정의서(화면 · 다른 문서 · 프로토타입)
@@ -1188,6 +1197,7 @@ sub setup_post {
   die "허용되지 않은 요청입니다.\n" if defined $origin && $origin ne '' && $origin ne "http://localhost:$PORT";
   if ($path eq '/api/setup') {
     my $s = read_setup();
+    die ro_msg('workbench') if str($b->{figmaUrl}) ne '' && str($s->{figmaUrl}) ne '' && str($b->{figmaUrl}) ne str($s->{figmaUrl}) && !can_write('workbench');   # 작업 링크 바꾸기
     for my $k (qw(done user figmaUrl autoAt autoWatch)) { $s->{$k} = $b->{$k} if exists $b->{$k} && defined $b->{$k}; }
     # Claude Code 경로 직접 지정(7단계): `which claude` 결과 · 별칭 줄을 붙여 넣어도 경로만 쓴다. 빈 값이면 자동으로 찾기
     if (exists $b->{claudePath}) {
@@ -1236,8 +1246,10 @@ sub setup_post {
     # Claude Code(터미널)를 이 폴더에서 띄운다: 처음 로그인 · Figma 연결, 직접 작업
     elsif ($app eq 'claude-cli') { open_claude_cli(); }
     # 백그라운드 감시 시작 · 중지
-    elsif ($app eq 'agent-start') { start_agent(); }
-    elsif ($app eq 'agent-stop') { stop_agent(); }
+    elsif ($app eq 'agent-start' || $app eq 'agent-stop') {
+      die "읽기 권한만 있는 계정은 감시를 켜고 끌 수 없습니다.\n" unless any_write();
+      if ($app eq 'agent-start') { start_agent(); } else { stop_agent(); }
+    }
     else { die "알 수 없는 앱: $app\n"; }
     return { ok => JSON::PP::true };
   }
@@ -1329,6 +1341,7 @@ sub handle {
   return respond($sock, 404, 'text/plain', 'not found') if $path !~ m{^/api/} && $path =~ m{(^|/)\.\.(/|$)|\0};
   return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/(?:\.git|\.claude|\.update|\.release|node_modules|figma_plugin)(?:/|$)}i;
   return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/\.history(?:/|$)}i && $path !~ m{^/\.history/(?:teams/[^/]+/)?(?:guides|minutes|prototypes|attach|shots)/};
+  return respond($sock, 404, 'text/plain', 'not found') if $path =~ m{^/workbench(?:/|$)}i && $path !~ m{^/workbench/(?:\.(?:update|plan_usage)\.json|\.launch_progress\.js|(?:req_images|job_files)/.+)$}i;   # 보안 점검 8번 F16
   # 화면 파일(pages · js · css)은 비밀이 아니라 빼고, 자료 · API만 본다(lsof가 요청마다 돌면 화면이 느려진다)
   return respond($sock, 403, 'text/plain; charset=utf-8', encode('UTF-8', '이 맥의 다른 계정에서 온 요청은 받지 않습니다.')) if $path =~ m{\A/(?:api|\.history|projects|prototypes|workbench)(?:/|\z)}i && !peer_mine($sock);
   # 다른 사이트의 링크 · 그림으로 API를 부르지 못하게(보안 점검 6번 F6)
@@ -1381,7 +1394,7 @@ sub handle {
   if (($is_browser || $path =~ m{^/api/accounts} || $path eq '/api/me/password') && auth_required()) {
     (my $rel0 = $path) =~ s{^/+}{}; $rel0 = 'Common_UX_Guide.html' if $rel0 eq '';
     # 계정 정보를 아직 못 받은 새 PC: 로그인 화면의 [깃허브 연결](/api/setup/launch)은 로그인 없이 된다
-    my $open = (grep { $rel0 eq $_ } qw(Login.html appnav.css appnav.js VERSION)) || $path eq '/api/alive' || $path eq '/api/bye' || ($path eq '/api/setup/launch' && need_sync()) || ($rel0 =~ /\.(css|js|png|jpe?g|svg|ico|woff2?)$/i && $rel0 !~ m{^prototypes/});
+    my $open = (grep { $rel0 eq $_ } qw(Login.html appnav.css appnav.js VERSION)) || $path eq '/api/alive' || $path eq '/api/bye' || ($path eq '/api/setup/launch' && need_sync()) || ($rel0 =~ /\.(css|js|png|jpe?g|svg|ico|woff2?)$/i && $rel0 !~ m{^(?:\.history/)?prototypes/}i);
     unless ($open) {
       my $u = current_user();
       unless ($u) {
@@ -1390,7 +1403,8 @@ sub handle {
         return respond($sock, 302, 'text/plain', '', "Location: /Login.html?next=" . $next . "\r\n");
       }
       my %al = map { $_ => 1 } user_menus($u); my $need;
-      for my $m (@MENUS) { if ((grep { $_ eq $rel0 } @{ $m->{pages} }) || ($m->{key} eq 'proto' && $rel0 =~ m{^prototypes/})) { $need = $m->{key}; last; } }
+      (my $rell = lc $rel0) =~ s{^pages/}{};   # 맥 기본 디스크도 대소문자를 가리지 않는다(보안 점검 8번 F17)
+      for my $m (@MENUS) { if ((grep { lc($_) eq $rell } @{ $m->{pages} }) || ($m->{key} eq 'proto' && $rell =~ m{^(?:\.history/)?prototypes/})) { $need = $m->{key}; last; } }
       my %api = ('/api/usage' => 'usage', '/api/prototypes' => 'proto', '/api/accounts' => 'accounts', '/api/sheet' => 'plan', '/api/sheet/data' => 'plan', '/api/minutes' => 'plan', '/api/plan/files' => 'plan', '/api/guides/gitlog' => 'guide', '/api/guides/gitfile' => 'guide'); $need = $api{$path} if $api{$path};
       if ($need && !$al{$need}) {
         return respond_json($sock, 403, { error => '이 메뉴를 쓸 권한이 없습니다.' }) if $path =~ m{^/api/};
@@ -1427,6 +1441,7 @@ sub handle {
   # 서버 종료 (맥 앱은 창이 없어서 페이지 상단 [서버 종료]로 끈다). 이 서버에서 연 페이지만 허용
   if ($path eq '/api/shutdown' && $method eq 'POST') {
     die "허용되지 않은 요청입니다.\n" if defined $origin && $origin ne '' && $origin ne "http://localhost:$PORT";
+    die "읽기 권한만 있는 계정은 서버를 끌 수 없습니다.\n" unless any_write();
     respond_json($sock, 200, { ok => JSON::PP::true }); close $sock;
     print "\n  [서버 종료] 버튼으로 서버를 껐습니다.\n"; exit 0;
   }

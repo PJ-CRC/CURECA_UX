@@ -1081,9 +1081,10 @@ on('GET', '/api/notices/sent', () => ({ items: require('./notices').sent() })); 
 on('GET', '/api/notices/threads', () => ({ items: require('./notices').threads() }));
 on('GET', '/api/notices/thread', ({ q, res, sendJson }) => { const t = require('./notices').thread(q.get('id')); return t || sendJson(res, 404, { error: '메시지를 찾지 못했습니다(지난 30일 것만 남습니다).' }); });
 /* 메시지 「관련」 고르기(2026-12-21): 지금 팀의 요청 · 화면 · 문서 · 일정 가운데 q가 든 것(각 최대 12개). link는 이 사이트 페이지 */
-on('GET', '/api/notices/refs', ({ q, T }) => {
+on('GET', '/api/notices/refs', ({ q, T, req }) => {
+  const SEE = { req: ['history', 'workbench'], screen: ['workbench'], doc: ['guide'], sched: ['plan'] }, see = {}; for (const t in SEE) see[t] = core.canSee(req, SEE[t]);   // 볼 수 있는 메뉴의 것만(보안 점검 8번 F15)
   const k = String(q.get('q') || '').trim().toLowerCase(), hit = (t) => !k || String(t).toLowerCase().includes(k), out = [], MAX = 12;
-  const push = (t, label, link) => { if (out.filter((x) => x.t === t).length < MAX && label && hit(label)) out.push({ t, label: String(label).slice(0, 80), link }); };
+  const push = (t, label, link) => { if (see[t] && out.filter((x) => x.t === t).length < MAX && label && hit(label)) out.push({ t, label: String(label).slice(0, 80), link }); };
   // 요청: 이 PC 요청 목록(새것이 위)
   const reqs = core.arr((core.readJson(C.reqFile) || {}).items).filter((r) => !r.team || String(r.team).toLowerCase() === String(T.team).toLowerCase());
   for (const r of reqs.slice().sort((a, b) => String(b.id).localeCompare(String(a.id), 'en', { numeric: true }))) push('req', r.id + ' ' + (r.frame || String(r.text || '').split('\n')[0]).trim(), 'Change_History.html?entry=' + encodeURIComponent(r.uid || r.id));
