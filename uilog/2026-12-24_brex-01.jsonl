@@ -73,3 +73,4 @@
 {"at":"2026-12-24T06:10:45.657Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"다시 답하기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:13:04.051Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"Claude에게 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:17:52.813Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인 · 반영","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:20:09.407Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 #가지로 나","key":"","el":"button","area":"main","to":""}
