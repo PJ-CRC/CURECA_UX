@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R021",
+  "kind": "request",
+  "reqId": "R021",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:21:35+09:00",
+  "from": "2026-12-24T10:19:39+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-01-P",
+  "nodeId": "72:4029",
+  "text": "2번방 잘못된 위치로 이동 시킨거 같은데?",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 36,
+  "cacheWrite": 112859,
+  "cacheRead": 1248748,
+  "output": 9654,
+  "total": 1371297,
+  "usd": 1.3458,
+  "status": "보류",
+  "workMin": 1.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
