@@ -15,6 +15,7 @@
 | [DS-0075](DS-0075.md) | 소모품 Trolley 상태값 Loading을 Preparing으로 바꿈 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 | [DS-0076](DS-0076.md) | Required quantity 노출 수량 정의 — LCR-01-01은 적재되지 않은 항목 · 수량만, LCR-01-04는 In use면 추가된 필요 수량만 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 | [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 결정 |
+| [DS-0078](DS-0078.md) | MS 소모품 Trolley 리뉴얼 화면 피드백 — Trolley name 체계, Guide는 팝업 하나로, Tray 5개 뒤 Add new 불가, STEP 4 [Done] | 고객 | POL-MAT-007, POL-MAT-002 | LI-TSS-PSI-LCR-01-03, LI-TSS-PSI-LCR-01-03-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 
 ## 2. 논의 중 · 고객
 
@@ -28,6 +29,7 @@
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 논의 중 |
+| [DS-0080](DS-0080.md) | 소모품 구성이 있는 검체 Trolley를 고칠 때 — 수정 불가 · 리셋 Confirm(12-15 회의)과 다시 계산(12-17 개선안) 중 무엇으로 할지 | 내부 | POL-MAT-007, POL-MAT-006 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-03-02, LI-TSS-DXI-01, LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
@@ -37,7 +39,9 @@
 
 ## 5. 보류
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0079](DS-0079.md) | 적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버전에 소모품 · DX 함께 | 고객 | POL-MAT-007, POL-LOD-002 | LI-TSS-PSI-LCR-01-03, LI-TSS-DXI | 2026-12-24 | 보류 |
 
 ## 6. 후속 확인 필요
 
