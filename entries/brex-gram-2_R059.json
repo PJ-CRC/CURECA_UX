@@ -26,7 +26,13 @@
   "marks": [],
   "ask": null,
   "replies": [],
-  "raws": [],
+  "raws": [
+    {
+      "at": "2026-12-24T13:04:24+09:00",
+      "text": "R059를 처리하고 「완료」로 바꿨습니다. Figma는 고치지 않았고 언어셋 원본만 고쳤습니다.\n\n**\"기존으로 변경\"을 이렇게 해석했습니다**\nR057에서 새로 만든 14줄 가운데, 대소문자만 다른 기존 줄이 있는 것은 Step 3 명칭 한 줄뿐이었습니다. 그래서 이 줄을 기존 줄로 되돌렸습니다.\n- 새로 만든 `Load materials`(LID-MAS-494)는 「삭제」로 바꿨습니다.\n- R057에서 삭제했던 `Load Materials`(재사용 줄 LID-MAS-147, LNB 메뉴와 같은 글자)는 다시 「사용」으로 바꾸고, 화면을 LI-TSS-PSI-LCR-01-01 ~ 01-05로 이었습니다.\n- `Add New` 버튼은 이미 기존 줄(LID-MAS-018)을 쓰고 있어 그대로 뒀습니다. 화면 글자가 `Add new`여도 고쳐 달라는 이전 요청(R057 · R058의 C1)은 거둬들인다고 note에 적었습니다.\n\n**C2 상태 배지**\n언어셋에는 이미 `Completed`(LID-MAS-497)와 `Preparing`(LID-MAS-500)으로 들어가 있어 바꾸지 않았습니다. UI 디자인에 남은 `Returned` · `Loading`만 UI 쪽에서 맞추면 됩니다.\n\n**고친 파일**\n- `language-set/db/material-setup.md`: 위 두 줄의 상태 · 비고 · 화면 칸과 머리말 이력을 고쳤습니다. 행 수는 그대로입니다(450행, 사용 397 · 삭제 53).\n- `language-set/db/history.md`: 항목 이력 2줄을 더했습니다(LID-MAS-147 `추가`, LID-MAS-494 `삭제`).\n\nR057 · R058 때처럼 언어셋만 고치는 요청이라 Figma 파일 열림 확인은 하지 않았고, 이 내용은 note에 적어 뒀습니다. 고친 Figma 프레임이 없어서 완료 때 보낼 프레임 · 캡처와 프로토타입 맞추기도 없습니다.",
+      "cut": false
+    }
+  ],
   "work": "",
   "handoff": null,
   "prevNote": null,

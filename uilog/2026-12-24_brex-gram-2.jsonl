@@ -4,3 +4,7 @@
 {"at":"2026-12-24T02:11:27.948Z","pc":"brex-gram-2","team":"cureca","sid":"my0xdydophjg","t":"click","page":"Figma_Workbench","tab":"","label":"요청 등록","key":"add","el":"button","area":"main","to":""}
 {"at":"2026-12-24T02:21:17.638Z","pc":"brex-gram-2","team":"cureca","sid":"my0xdydophjg","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T04:04:11.658Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T04:04:12.321Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T04:04:13.390Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"schedule","label":"회의록","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T04:04:13.391Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T04:04:15.500Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
