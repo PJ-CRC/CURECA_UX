@@ -323,3 +323,9 @@
 {"at":"2026-12-24T08:27:43.098Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"minutes","via":"tab"}
 {"at":"2026-12-24T08:38:42.016Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"decisions","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-24T08:38:42.671Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"nav"}
+{"at":"2026-12-24T08:46:58.272Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Home","tab":"","from":"Work","fromTab":"decisions","via":"reload"}
+{"at":"2026-12-24T08:47:01.852Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Home","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T08:47:01.901Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Work","tab":"schedule","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T08:47:04.145Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Work","tab":"schedule","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T08:47:04.319Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"schedule","via":"nav"}
+{"at":"2026-12-24T08:47:07.401Z","pc":"brex-06","team":"cureca","sid":"my13ge2qn44v","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
