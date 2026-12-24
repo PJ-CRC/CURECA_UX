@@ -363,7 +363,7 @@
 | ID | 쓰는 때 | 쓰는 화면 |
 |---|---|---|
 | MS_Confirm_031 | 소모품 Trolley가 구성된 검체 항목을 추가 · 제거 · 이동할 때. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | SAM-01-01 ~ 04 · 02-02 · 03-02, LCR-01-02 · 01-03, DXI-01 |
-| MS_Confirm_032 | 다른 차례에서 Completed된 소모품 Trolley 스캔. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | LCR-01-02 |
+| MS_Confirm_032 | 사용 완료(Completed)된 소모품 Trolley 스캔. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | LCR-01-02 |
 | MS_Confirm_033 | 다른 차례의 Preparing · Ready 소모품 Trolley 스캔. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | LCR-01-02 |
 | MS_Confirm_034 | 소모품 Trolley 목록의 [Reset] 선택 | LCR-01-01 |
 | MS_Alert_036 | Run Start(Batch ID 생성)한 검체 Trolley의 Tube · Socket · Tray · Trolley 스캔 | SAM-01-01 ~ 03-03 |
@@ -371,7 +371,7 @@
 | MS_Alert_038 | 신규만 넣는 품목에 이미 쓴 항목 스캔 | DXI-02 · 05 |
 | MS_Alert_039 | 이미 쓴 구성품이 있는 PCR Box의 Lot 재구성 | LTG-02-01 · 02-03 |
 | MS_Alert_040 | 필요 항목 외 소모품/시약 스캔 | LCR-01-04 · 01-04-01, PKI-03, LPR-03 |
-| MS_Alert_041 | In use 소모품 Trolley를 다른 차례 또는 검체 적재 화면에서 스캔 | LCR-01-02, SAM-03-01 · 03-03 |
+| MS_Alert_041 | 사용 중(In use)인 소모품 Trolley를 다른 차례에 구성하거나 검체 Trolley로 쓰려고 스캔 | LCR-01-02, SAM-03-01 · 03-03 |
 | MS_Alert_042 | 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley 스캔 | LCR-01-02 |
 | MS_Alert_043 | 저장한 Tray가 5개인 차례에서 다른 Tray 스캔 | LCR-01-03 |
 
