@@ -100,15 +100,15 @@
 
 **차례 선택 (LCR-01-01)**
 
-- 각 Trolley 목록의 **[Set up]** 버튼으로 선택해 LCR-01-02로 이동 (목록 영역 선택으로는 이동하지 않음). 선택할 수 없는 차례는 [Set up] 미노출
-- Completed: 선택 불가
-- 도킹되지 않은 Ready · Preparing · 상태 없음: 늘 선택 가능 (Run 중 다음 차례 채우기 포함)
+- 각 Trolley 목록의 **[Set up]** 버튼으로 선택해 LCR-01-02로 이동 (목록 영역 선택으로는 이동하지 않음).
+- Completed: [Set up] 미노출
+- 도킹되지 않은 Ready · Preparing · 상태 없음: 항상 활성화 (Run 중 다음 차례 채우기 포함)
 - 도킹된 차례(In use): 소모품 Trolley 모듈(Consumable Storage) 상태로 가름
 
-| 모듈 상태 | 선택 |
+| 모듈 상태 | [Set up] |
 |---|---|
-| Running · Pausing · Initializing · Stopping | 불가 (움직이는 중) |
-| Not Initialized · Ready · Paused · Error | 가능. 고장 Error, 연결 끊김 · 시스템 오류도 Error로 봄 |
+| Running · Pausing · Initializing · Stopping | 비활성화 (움직이는 중, 목록 회색) |
+| Not Initialized · Ready · Paused · Error | 활성화. 고장 Error, 연결 끊김 · 시스템 오류도 Error로 봄 |
 
 **필요 수량 (Required Quantity)**
 
@@ -252,8 +252,9 @@
 
 | 상태 | [Reset] | 리셋 뒤 |
 |---|---|---|
-| (없음) · Completed · In use | 리셋 불가 | - |
-| Preparing · Ready | 리셋 가능 | Trolley Name · Status 미노출, 해당 차례의 필요 수량 업데이트 |
+| (없음) · Completed | 미노출 | - |
+| In use | 비활성화 | - |
+| Preparing · Ready | 활성화 | Trolley Name · Status 미노출, 해당 차례의 필요 수량 업데이트 |
 
 - 장비 통합 상태와 관계없이 Trolley 상태로만 정함
 - In use Trolley를 리셋하려면 Run Start 전에 undocking해 Ready · Preparing으로 바꿔야 함. Run Start 뒤에는 undocking할 수 없어 리셋 불가
