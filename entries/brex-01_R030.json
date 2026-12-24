@@ -2,8 +2,8 @@
   "id": "brex-01_R030",
   "kind": "request",
   "team": "cureca",
-  "status": "진행 중",
-  "at": "2026-12-24T18:04:13+09:00",
+  "status": "완료",
+  "at": "2026-12-24T18:07:54+09:00",
   "createdAt": "2026-12-24T17:28:19+09:00",
   "by": "서보경",
   "doneBy": "Claude",
@@ -18,11 +18,31 @@
   "type": "화면설계 작업 · 1단계 시작",
   "layout": "",
   "text": "화면설계서 작업대기 · Setting · TI-STN-04-01-T 외 1화면의 반영 대기 2항목을 반영하는 화면설계 작업입니다. 1단계에서 이 항목들을 「이번에 반영」으로 골라 주세요.\n\nTI-STN-04-01-T Interface Configuration\n- TI-STN-04-01-T-R05 [논의 결정] 변경 전: 2 Transport Protocol · 3 Order Reception Mode · 4 T-IOS Network · 6 LIS Network 입력 컨트롤과 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 2 · 3 · 4 · 6 입력 컨트롤과 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 설정 변경 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 그 입력 컨트롤 · [Save] 버튼 비활성화 (Disabled)」 (4 Port의 Push Mode 조건 · 5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-001, 기준 TI-STN-08-P 6)\n\nTI-STN-04-02-T Code Mapping\n- TI-STN-04-02-T-R04 [논의 결정] 변경 전: 4 [Edit] · 5 [Save] (장비 통합 상태 조건 없음) → 변경 후: 디스크립션에 넣음: 4 [Edit] · 5 [Save] 활성화 조건에 두 줄씩 「장비 통합 상태가 Not Initialized 또는 Ready일 때만 수정 · 저장 가능」 · 「그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save] 버튼 비활성화 (Disabled)」 (5의 수정 내역 조건은 그대로 두고 더함) (근거: DS-0069, POL-SYS-002, 기준 TI-STN-08-P 6)",
-  "note": "4단계 절차 3 답(UX 확정 · 넘기지 않음 · Ver 2.1.22) 반영 시작\n\n작업 기준: basis 2026-12-24 17:30 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
-  "shot": "",
-  "shots": [],
+  "note": "케이스 1 · 4 ~ 5단계 · 20261224-서보경-lis-setting-status-lock — 답대로 UX 확정(내부 검토 반영) · Ver 2.1.22를 기입하고 작업을 끝냈습니다.\n\n**고친 곳**\n- Interface Configuration (TI-STN-04-01-T): 패널 Ver 2.1.01 → 2.1.22, 업데이트 메모 `v2.1.22 update` 추가 (입력 컨트롤 · [Save] 장비 통합 상태 조건)\n- Code Mapping (TI-STN-04-02-T): 패널 Ver 2.1.12 → 2.1.22, 업데이트 메모 `v2.1.22 update` 추가 ([Edit] · [Save] 장비 통합 상태 조건)\n- LIS Setting 페이지: 기획 진행 표시 검토 중 → 검토 완료 (2026.12.24), `CID-복제본` 둘 지우고 섹션 · 메뉴 보드 높이 맞춤\n\n**한 일**\n- 4단계: UX 확정 (2026-12-24) · 내부 검토 반영, UI 작업 줄 대상 아님 확정, 화면 MD 두 개 version · basis 기입, 언어셋 해당 없음(화면 표기 글자 바뀜 없음, DB와 어긋남 없음), UI 확정 해당 없음\n- 5단계: 반영 대기 TI-STN-04-01-T-R05 · TI-STN-04-02-T-R04 반영 완료 → closed.md, 화면 변경 이력 2.1.22 두 줄, IA · User Type · 정책 · 언어셋 · Alert 해당 없음, 작업 기록 status 끝남\n\n규칙 점검: 4단계 절차 3 ~ 6 · 5단계 절차 1 ~ 3 마침 점검 지킴 (화면 나눠 그리기 해당 없음 - 화면 2개, 글 · 메모만 고침)\n작업 기준: basis 2026-12-24 18:05 · 작업규칙 CURECA 작업규칙 (rules) @원본 · 정책서 policy · UX가이드 Common UX 가이드 (UX가이드_Common-UX-가이드) · 기준데이터 glossary · 화면 정의서 screens",
+  "shot": "shots/brex-01_R030.jpg",
+  "shots": [
+    {
+      "file": "shots/brex-01_R030.jpg",
+      "nodeId": "3893:19",
+      "frame": "TI-STN-04-01-T"
+    },
+    {
+      "file": "shots/brex-01_R030-2.jpg",
+      "nodeId": "3893:21",
+      "frame": "TI-STN-04-02-T"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "3893:19",
+      "name": "TI-STN-04-01-T"
+    },
+    {
+      "nodeId": "3893:21",
+      "name": "TI-STN-04-02-T"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
