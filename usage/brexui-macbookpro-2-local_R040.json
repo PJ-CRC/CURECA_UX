@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R040",
+  "kind": "request",
+  "reqId": "R040",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T18:35:55+09:00",
+  "from": "2026-12-24T18:32:54+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "검사 시행일: YYYY-MM-DD\n통계 기간: YYYY-MM-DD ~ YYYY-MM-DD\n이런식으로는 표시 해야 할거 같아 \nYYYY-MM-DD, YYYY-MM-DD ~ YYYY-MM-DD 다시 살려줘\n그리고\n검출률(%) 표기: 소수점 첫째 자리까지 노출\n증감률(%) 표기: 소수점 첫째 자리까지 노출|\n이런건\n검출률(%) 표기: N.N%\n이렇게 나와야 할거 같아\n너의 의견은?",
+  "models": {
+    "claude-opus-5-5": 15
+  },
+  "calls": 15,
+  "input": 30,
+  "cacheWrite": 94635,
+  "cacheRead": 913386,
+  "output": 15402,
+  "total": 1023453,
+  "usd": 1.2479,
+  "status": "보류",
+  "workMin": 3,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
