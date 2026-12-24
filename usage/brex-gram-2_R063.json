@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R063",
+  "kind": "request",
+  "reqId": "R063",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T16:47:33+09:00",
+  "from": "2026-12-24T16:46:26+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "C1) 어떻게 해야 하는데?",
+  "models": {
+    "claude-opus-5-5": 12
+  },
+  "calls": 12,
+  "input": 23,
+  "cacheWrite": 67700,
+  "cacheRead": 548568,
+  "output": 5786,
+  "total": 622077,
+  "usd": 0.7671,
+  "status": "완료",
+  "workMin": 1.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
