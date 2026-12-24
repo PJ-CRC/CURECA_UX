@@ -387,19 +387,19 @@
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 1 | POL-SMP-008 요약 · 규칙 1 · 5 | Run 중 넣은 STAT을 처리 중이던 Socket 다음에 먼저 검사 | 기존 검체 Trolley 순번이 다 끝난 뒤 마지막 순번에 진행. 이어서 Run Start한 새 검체 Trolley보다는 STAT이 먼저. 함께 Run Start하면 STAT 먼저 |
-| 2 | POL-LOD-003 요약 · 규칙 2 | Run 중 넣은 STAT을 Trolley 검체보다 먼저 검사 | 1번과 같음 |
-| 3 | `modules/sample-pretreatment.md` 규칙 2 · 3 | STAT 먼저 처리, 넣은 칸은 돌아올 때까지 비워 둠 | 1번 · 4번과 같음 |
+| 1 | POL-SMP-008 요약 · 규칙 1 | 지금 돌고 있는 소모품 Trolley까지 마친 뒤 STAT, 그다음 남은 순번 (예: 1 → 2 → STAT → 3 → 4) | 기존 검체 Trolley 순번이 다 끝난 뒤 마지막 순번에 진행. 이어서 Run Start한 새 검체 Trolley보다는 STAT이 먼저. 함께 Run Start하면 STAT 먼저 |
+| 2 | POL-LOD-003 요약 · 규칙 2 | 지금 돌고 있는 소모품 Trolley까지 마친 뒤 STAT, 그다음 남은 순번 (예: 1 → 2 → STAT → 3 → 4) | 1번과 같음 |
+| 3 | `modules/sample-pretreatment.md` 규칙 2 · 3 | 지금 돌고 있는 소모품 Trolley까지 마친 뒤 STAT, 그다음 남은 순번 (예: 1 → 2 → STAT → 3 → 4). 넣은 칸은 돌아올 때까지 비워 둠 | 1번 · 4번과 같음 |
 | 4 | POL-LOD-003 규칙 4 · 질문 2 · 3 | Rack을 넣은 칸은 돌아올 때까지 다른 Rack을 넣을 수 없음 | 삭제 (논리적 점유). DXI-01에서 MS_Alert_028도 뺌 |
 | 5 | POL-MAT-006 규칙 10 | Setup Date/Time은 검체 Trolley [Done] 시각 | STAT Storage는 DXI-01 [Done] 시각(Storage를 닫은 것 포함) 추가 |
 | 6 | POL-MAT-003 규칙 12, POL-LOD-002 규칙 5 | Load Materials는 Confirm을 쓰지 않음 | STAT Storage(DXI-01)는 예외로 MS_Confirm_004 · 031을 씀 |
-| 7 | DS-0068 5) | 1 → 2 → STAT → 3 | 1번 내용으로 변경 |
+| 7 | DS-0068 5) · 2026-12-24 결정 | 12-23 「맨 마지막 순번」을 거두고 1 → 2 → STAT → 3 → 4 | 1번 내용으로 변경 |
 
 ### 10-2. 도킹 · 상태
 
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
-| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 소모품 Trolley는 Run 중 언제든 빼고 새로 도킹 | Run Start 뒤에는 Completed 전까지 undocking 불가. Run Start 전 undocking은 가능하고, 필요 수량을 모두 채운 경우 Ready, 모자라면 Preparing으로 변경 |
+| 8 | POL-LOD-001 요약 · 규칙 4, `modules/consumable-storage.md` 규칙 2 | 배정된 DWP가 끝나면 반환 · 교체 알림. undocking 가능 조건 없음 | Run Start 뒤에는 Completed 전까지 undocking 불가. Run Start 전 undocking은 가능하고, 필요 수량을 모두 채운 경우 Ready, 모자라면 Preparing으로 변경 |
 | 9 | POL-MAT-007 규칙 10 | 품목이 모자라 Run 중 Trolley를 바꿀 때를 대비해 1F에 빈 Tray | 모자라면 In use Trolley에 추가 적재. 1F 빈 Tray는 그대로 두고 이유만 반환 자리로 정리 |
 | 10 | POL-LOD-001 규칙 11 | [Unlock]하면 장비가 도킹을 풂 | Unlock과 Undocking은 다름. Unlock해도 도킹 유지 |
 | 11 | POL-LOD-001 정의, `glossary/status-values.csv` 저장 장치 도킹 상태 | Docked = 닫힘, Undocked = 열림 | 소모품 Trolley는 Door를 열어도 도킹 유지로 나눔 |
@@ -414,8 +414,6 @@
 | No | 정책서 | 지금 정책서 | 바꿀 내용 |
 |---|---|---|---|
 | 14 | POL-MAT-002 규칙 1 | [Done]을 누를 때 한꺼번에 저장 | LCR-01-04 [Add new]도 저장 (Preparing) |
-| 15 | POL-MAT-007 규칙 1 | Select 목록은 검체 Trolley만 | STAT 탭 추가, STAT Storage 한 행 |
-| 16 | POL-MAT-007 규칙 2 | 고르기는 안내용, 데이터 연결 없음 | 소모품 Trolley가 검체 Trolley · STAT의 차례로 연결됨 |
 | 17 | POL-MAT-007 규칙 3 | 필요 항목 외 스캔은 MS_Confirm_027 뒤 적재 | MS_Alert_040으로 막음. 리셋된 Tray는 026 없이 카운팅. 026으로 옮겨 이전 차례가 모자라면 Preparing |
 | 18 | POL-MAT-007 규칙 4 · 5 | [Done] 기준으로 저장 · 셈 | [Add new]와 [Done]에서 차감, 화면 · 상태별 노출 (4-2) |
 | 19 | POL-MAT-007 규칙 1 ~ 5 · 7, POL-MAT-008 정의 · 규칙 11 | [Skip], MS_Confirm_027 | [Skip] 삭제, MS_Confirm_027 → MS_Alert_040 |
