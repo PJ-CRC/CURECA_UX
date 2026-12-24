@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-152114_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T15:21:14+09:00",
+  "note": "직접 수정(자동 기록): 요약 · 규칙 1: 「Inbound Trolley에서 가져와 처리하던 Socket까지만 처리하고 STAT」 → 「지금 투입된 Consumable Trolley에 배정된 DWP까지 마치고 STAT, 그다음 남은 Consumable Trolley」, 처리 순서 3가지를 더함. 규칙 2 · 4 · 5는 그대로",
+  "base": "20261209-165708_daye-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "smp/POL-SMP-008.md",
+  "orig": true,
+  "auto": true,
+  "work": "J532"
+}

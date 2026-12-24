@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-152040_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T15:20:40+09:00",
+  "note": "직접 수정(자동 기록): 정의 필요 수량 · 규칙 1 · 2 · 4 · 요약: 필요 수량을 L-IOS가 Sample 기준으로 계산 → 장비 제어 시스템 DWP 배치 계획의 차례(Consumable Trolley)별 수량으로. 고르는 순간 계획을 계산 · 저장, Consumable Trolley 대수 · 투입 순서 안내, 「고르기는 안내용, 데이터 연결 없음」을 지우고 배정 DWP와 연결, STAT 탭에서 STAT Storage도 고름(STAT용 Consumable Trolley 따로)",
+  "base": "20261223-175905_brex-01-8",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "mat/POL-MAT-007.md",
+  "orig": true,
+  "auto": true,
+  "work": "J532"
+}
