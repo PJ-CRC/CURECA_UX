@@ -12,3 +12,11 @@
 {"at":"2026-12-24T00:04:23.718Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
 {"at":"2026-12-24T00:04:23.766Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"nav"}
 {"at":"2026-12-24T00:04:41.014Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
+{"at":"2026-12-24T00:04:43.433Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Accounts","tab":"","from":"Agents","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:46.152Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Accounts","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
+{"at":"2026-12-24T00:04:46.539Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Accounts","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:54.378Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Common_UX_Guide","tab":"rule","label":"정책서","key":"tab-policy","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T00:04:54.379Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"tab","page":"Common_UX_Guide","tab":"policy","from":"Common_UX_Guide","fromTab":"rule","via":"tab"}
+{"at":"2026-12-24T00:04:58.497Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Common_UX_Guide","tab":"policy","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T00:04:58.556Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Figma_Workbench","tab":"","from":"Common_UX_Guide","fromTab":"policy","via":"nav"}
+{"at":"2026-12-24T00:05:02.255Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Figma_Workbench","tab":"","label":"변경 이력","key":"","el":"a","area":"nav","to":"Change_History"}
