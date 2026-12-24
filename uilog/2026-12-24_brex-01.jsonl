@@ -90,3 +90,4 @@
 {"at":"2026-12-24T06:46:39.942Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"확인 · 반영","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:48:29.639Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"In use 소모품 Trolley에 필요 수량이 추가되면(부족 예상 · 부족 Event 알림이 뜬 때) Wa","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:48:46.080Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:48:58.627Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"decisions","label":"답변하기","key":"","el":"button","area":"main","to":""}
