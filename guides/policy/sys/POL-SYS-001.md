@@ -7,7 +7,7 @@ menus: [Setting]
 cids: [TI-STN-04-01-T]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-24
 sources: [정책서_2026.08.28 > Event, System, 사용자 및 권한 > LIS, TI-STN-04-01-T 디스크립션 (Ver 2.1.01)]
 provisional: []
 alerts: [Confirm_010, Confirm_016]
@@ -31,6 +31,7 @@ replaced_by:
 6. 검사 결과를 보낼 LIS 서버의 Host Address(IP)와 Port는 LIS Network에 입력하며 기본값은 비어 있음.
 7. LIS 설정은 CURECA마다 따로 두며, T-IOS 상단에서 고른 CURECA의 설정을 보여 주고 바꿈 (POL-COM-005).
 8. 설정은 User Type이 Service 또는 Admin일 때 바꿀 수 있음 (`policy/permission-matrix.csv` Setting).
+9. Interface Configuration은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 Transport Protocol(Radio) · Order Reception Mode(Dropdown) · T-IOS Network · LIS Network 입력칸과 [Save]를 비활성화함 (DS-0069).
 
 ## 예외
 
@@ -46,3 +47,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 (이전 ID: 팀원 POL-SYS-02) | |
+| | 2026-12-24 | 규칙 9 추가: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿈, 그 밖의 상태에서는 입력 컨트롤과 [Save] 비활성화 | DS-0069 (회의록 m20261224-019de6, 서보경 J541) |

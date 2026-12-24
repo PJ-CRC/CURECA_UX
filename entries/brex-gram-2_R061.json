@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R061",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-24T14:08:51+09:00",
+  "createdAt": "2026-12-24T14:07:34+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R061",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "C1) 맞아.\nC2) 이거 무슨 말인데? CID 말하는 거가? 그거 최초 나온 행을 참조하기로 했는데?",
+  "note": "R060 확인 항목 답을 확인했습니다. C2는 이미 말씀하신 대로(최초 나온 행 참조) 넣어 두어서 고칠 것이 없습니다.\n\n**[C1 Set up 번역]**\n- 「Trolley 구성」 뜻이 맞다고 하셔서 `LID-MAS-507` Set up(한국어 「구성」, 검증 상태 AI 번역)을 그대로 둡니다.\n\n**[C2 무슨 말이었나]**\n- CID(화면 ID)가 아니라 **Language ID** 이야기였습니다. 나중에 LI-TSS-PSI-LCR-01-01 화면 설계서의 「화면 표기 글자」 표를 채울 때 두 버튼에 쓸 Language ID를 알려 드린 것입니다.\n  - [Reset] → `LID-EVT-022`\n  - [Set up] → `LID-MAS-507`\n- [Reset]은 R060 때 이미 **최초 나온 행을 참조**하도록 넣었습니다. 「Reset」이 처음 나온 행이 Event History의 `LID-EVT-022`라서, Material Setup에는 새 번호를 만들지 않고 `ref: LID-EVT-022` 줄로 넣었습니다(`db/material-setup.md`, 번역도 그 행 그대로 · 법인 검토 완료).\n- 반영 대기 `LI-TSS-PSI-LCR-01-01-R10`에도 같은 ID가 적혀 있습니다. 화면 설계서 · 디자인에 두 버튼을 넣을 때 이 ID를 씁니다.\n\n이번 차례에는 언어셋 DB · 화면 설계서 · Figma를 고치지 않았습니다.\n\n규칙 점검: 언어셋 README 「고치는 법」(같은 글자는 ref) 기준으로 R060 줄 확인만 함\n작업 기준: basis 2026-12-24 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T14:08:55+09:00",
+      "text": "R061을 「완료」로 닫았습니다. R060에서 남긴 확인 질문 C1·C2에 대한 답이었고, 바꿀 것이 없어 언어셋 DB·화면 설계서·Figma 모두 손대지 않았습니다.\n\n- **C1 (「맞아」)**: Set up 버튼의 한국어 번역 「구성」(`LID-MAS-507`)을 그대로 둡니다. 「Trolley 구성」이라는 뜻이 맞다는 확인입니다.\n- **C2 (「CID 말하는 거가?」)**: CID(화면 ID)가 아니라 Language ID 이야기였다고 답했습니다. 나중에 화면 설계서에 두 버튼을 넣을 때 쓸 ID를 알려 드린 것입니다.\n  - [Reset]은 R060 때 이미 말씀하신 대로 「Reset」이 처음 나온 행(Event History의 `LID-EVT-022`)을 참조하게 넣어 두었습니다. `db/material-setup.md`에서 그 줄을 다시 확인했습니다.\n\n처리 전 규칙대로 Figma 파일이 열리는지 확인했고, 작업 페이지 「Protocol Setting」이 열렸습니다. 고친 프레임이 없어서 「완료」에 프레임 목록은 넣지 않았습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R061",
+  "case": "",
+  "takeover": null
+}

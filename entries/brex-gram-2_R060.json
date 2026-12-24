@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R060",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-24T13:39:32+09:00",
+  "createdAt": "2026-12-24T13:37:02+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R060",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "아 언어셋 DB에 LCR-01-01 화면에서 Reset 버튼과 Set up 버튼이 추가 됐으니, 이것도 추가해줘.\n화면 설계서랑 디자인에는 아직 반영 안됐으니 참고하고",
+  "note": "LCR-01-01 화면의 Reset · Set up 버튼을 언어셋 DB(Material Setup)에 넣었습니다. Figma · 화면 설계서는 고치지 않았습니다.\n- 언어셋 `db/material-setup.md`: [Reset] → 기존 글자 재사용(ref `LID-EVT-022`, 공통 `LID-COM-BTN-001`, 법인 검토 완료), CID `LI-TSS-PSI-LCR-01-01`\n- 언어셋 `db/material-setup.md`: [Set up] → 새 줄 `LID-MAS-507`(btn, AI 번역). 한국어 「구성」, 번역은 DB의 기존 Trolley 구성 표현(LID-MAS-087 · 088)을 따름: Einrichten / Configurar / Configurar / Configura / Configurer\n- `db/history.md` 항목 이력 두 줄(재사용 추가 · 추가, 근거 요청 R060)\n- 반영 대기 `pending/open.md`: `LI-TSS-PSI-LCR-01-01-R10` 대기(확인 필요) — 화면 설계서 · 디자인에 두 버튼을 넣어야 함\n\n[확인 필요]\nC1 Set up 버튼의 동작이 정해지지 않아 번역은 「Trolley 구성」 뜻으로 넣었습니다. 뜻이 다르면(예: 설정) 알려 주세요.\nC2 화면 설계서에 반영할 때 화면 표기 글자 표에 `LID-EVT-022` · `LID-MAS-507`을 쓰면 됩니다.\n\n규칙 점검: 언어셋 README 「고치는 법」(같은 글자는 ref, 새 글자는 다음 번호 · 항목 이력)대로. 화면설계 흐름이 아닌 언어셋 직접 요청이라 작업 기록은 만들지 않음(R059와 같은 방식)\n작업 기준: basis 2026-12-24 · 작업규칙 CURECA 작업규칙 @수정본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T13:39:41+09:00",
+      "text": "R060을 처리해 「완료」로 바꿨습니다. LCR-01-01 화면의 Reset · Set up 버튼을 언어셋 DB(Material Setup)에 넣었고, 요청대로 Figma와 화면 설계서는 고치지 않았습니다.\n\n- **Reset**: DB에 이미 있는 글자라 새로 만들지 않고 기존 줄 `LID-EVT-022`를 재사용(ref)하는 줄로 LCR-01-01 화면에 붙였습니다. 이 글자는 법인 검토를 마친 상태입니다.\n- **Set up**: DB에 없는 글자라 새 줄 `LID-MAS-507`을 만들었습니다. 한국어는 「구성」으로 넣었고, 다른 언어 번역도 DB의 기존 「Trolley 구성」 표현을 따랐습니다. 상태는 「AI 번역」(법인 검토 전)입니다.\n- **언어셋 이력**: `db/history.md`에 두 줄을 남겼습니다.\n- **반영 대기**: 화면 설계서와 디자인에 아직 두 버튼이 없어서 `pending/open.md`에 `LI-TSS-PSI-LCR-01-01-R10`을 「대기 (확인 필요)」로 남겼습니다.\n\n확인할 것이 하나 있습니다. Set up 버튼이 무슨 동작을 하는지는 문서 어디에도 정해져 있지 않아서, 번역을 「Trolley 구성」이라는 뜻으로 짐작해 넣었습니다. 뜻이 다르면(예: 「설정」) 번역을 고쳐야 합니다. 이 내용은 note의 「확인 필요」에 적었습니다.\n\nFigma 프레임은 고치지 않아서 캡처하거나 프로토타입을 맞출 일은 없습니다. 화면설계 흐름이 아닌 언어셋 직접 요청이라 작업 기록은 만들지 않았습니다. 이전 요청 R059를 처리한 방식과 같습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R060",
+  "case": "",
+  "takeover": null
+}

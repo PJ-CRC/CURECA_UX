@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-23T18:54:52+09:00",
+  "reportAt": "2026-12-24T17:21:21+09:00",
   "pc": "BREXui-MacBookPro-2.local",
   "slug": "brexui-macbookpro-2-local",
   "user": "유병규",
   "os": "mac",
-  "version": "0.48.10",
-  "alive": false,
-  "status": "dead",
-  "msg": "마지막 처리: JOBS J576 · 컨텍스트 8%",
-  "statusAt": "2026-12-23T18:38:05+09:00",
+  "version": "0.48.11",
+  "alive": true,
+  "status": "idle",
+  "msg": "R036 질문 답을 기다리는 중(18:16까지 이어서 처리) · 컨텍스트 11%",
+  "statusAt": "2026-12-24T17:21:07+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -57,19 +57,217 @@
       "at": "2026-12-18T18:08:33+09:00",
       "kind": "stop",
       "text": "감시 중지 (업데이트)"
-    },
-    {
-      "at": "2026-12-17T15:06:51+09:00",
-      "kind": "start",
-      "text": "감시 시작"
-    },
-    {
-      "at": "2026-12-17T15:06:45+09:00",
-      "kind": "stop",
-      "text": "감시 중지 (업데이트)"
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-24T17:09:53+09:00",
+      "what": "PENDING R036 · 강도 high",
+      "resume": false,
+      "end": "2026-12-24T17:21:02+09:00",
+      "ok": true,
+      "sec": 440
+    },
+    {
+      "at": "2026-12-24T16:17:47+09:00",
+      "what": "PENDING R035 · 강도 high",
+      "resume": false,
+      "end": "2026-12-24T16:22:27+09:00",
+      "ok": true,
+      "sec": 279
+    },
+    {
+      "at": "2026-12-24T15:59:06+09:00",
+      "what": "PENDING R034 · 강도 high",
+      "resume": false,
+      "end": "2026-12-24T16:05:33+09:00",
+      "ok": true,
+      "sec": 385
+    },
+    {
+      "at": "2026-12-24T15:43:48+09:00",
+      "what": "PENDING R033 · 강도 high",
+      "resume": true,
+      "end": "2026-12-24T15:56:31+09:00",
+      "ok": true,
+      "sec": 761
+    },
+    {
+      "at": "2026-12-24T15:36:39+09:00",
+      "what": "PENDING R033 · 강도 high",
+      "resume": true,
+      "end": "2026-12-24T15:42:15+09:00",
+      "ok": true,
+      "sec": 337
+    },
+    {
+      "at": "2026-12-24T15:18:02+09:00",
+      "what": "PENDING R033 · 강도 high",
+      "resume": false,
+      "end": "2026-12-24T15:25:45+09:00",
+      "ok": true,
+      "sec": 462
+    },
+    {
+      "at": "2026-12-24T14:40:22+09:00",
+      "what": "JOBS J715,J716",
+      "resume": false,
+      "end": "2026-12-24T15:17:57+09:00",
+      "ok": true,
+      "sec": 1294
+    },
+    {
+      "at": "2026-12-24T14:38:20+09:00",
+      "what": "JOBS J714",
+      "resume": false,
+      "end": "2026-12-24T14:40:21+09:00",
+      "ok": true,
+      "sec": 120
+    },
+    {
+      "at": "2026-12-24T14:06:48+09:00",
+      "what": "PENDING R031 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-24T14:10:02+09:00",
+      "ok": true,
+      "sec": 194
+    },
+    {
+      "at": "2026-12-24T14:05:36+09:00",
+      "what": "PENDING R031 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T14:06:41+09:00",
+      "ok": true,
+      "sec": 62
+    },
+    {
+      "at": "2026-12-24T14:02:33+09:00",
+      "what": "PENDING R030 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T14:05:21+09:00",
+      "ok": true,
+      "sec": 165
+    },
+    {
+      "at": "2026-12-24T13:56:30+09:00",
+      "what": "PENDING R029 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T14:00:55+09:00",
+      "ok": true,
+      "sec": 263
+    },
+    {
+      "at": "2026-12-24T11:26:36+09:00",
+      "what": "PENDING R028 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T11:29:06+09:00",
+      "ok": true,
+      "sec": 148
+    },
+    {
+      "at": "2026-12-24T11:20:56+09:00",
+      "what": "JOBS J710 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T11:21:35+09:00",
+      "ok": true,
+      "sec": 38
+    },
+    {
+      "at": "2026-12-24T11:07:45+09:00",
+      "what": "JOBS J709 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T11:09:10+09:00",
+      "ok": true,
+      "sec": 84
+    },
+    {
+      "at": "2026-12-24T10:54:14+09:00",
+      "what": "PENDING R027 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:55:12+09:00",
+      "ok": true,
+      "sec": 57
+    },
+    {
+      "at": "2026-12-24T10:50:59+09:00",
+      "what": "PENDING R026 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:53:01+09:00",
+      "ok": true,
+      "sec": 120
+    },
+    {
+      "at": "2026-12-24T10:46:52+09:00",
+      "what": "PENDING R025 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:48:52+09:00",
+      "ok": true,
+      "sec": 119
+    },
+    {
+      "at": "2026-12-24T10:42:41+09:00",
+      "what": "PENDING R024 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:44:22+09:00",
+      "ok": true,
+      "sec": 100
+    },
+    {
+      "at": "2026-12-24T10:38:00+09:00",
+      "what": "PENDING R023 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-24T10:40:02+09:00",
+      "ok": true,
+      "sec": 122
+    },
+    {
+      "at": "2026-12-24T10:35:37+09:00",
+      "what": "PENDING R023 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:37:04+09:00",
+      "ok": true,
+      "sec": 86
+    },
+    {
+      "at": "2026-12-24T10:33:16+09:00",
+      "what": "PENDING R022 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-24T10:34:29+09:00",
+      "ok": true,
+      "sec": 73
+    },
+    {
+      "at": "2026-12-24T10:28:58+09:00",
+      "what": "PENDING R022 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:31:22+09:00",
+      "ok": true,
+      "sec": 143
+    },
+    {
+      "at": "2026-12-24T10:25:29+09:00",
+      "what": "PENDING R021 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-24T10:25:45+09:00",
+      "ok": true,
+      "sec": 15
+    },
+    {
+      "at": "2026-12-24T10:22:33+09:00",
+      "what": "PENDING R021 · 강도 medium",
+      "resume": true,
+      "end": "2026-12-24T10:22:56+09:00",
+      "ok": true,
+      "sec": 23
+    },
+    {
+      "at": "2026-12-24T10:19:39+09:00",
+      "what": "PENDING R021 · 강도 medium",
+      "resume": false,
+      "end": "2026-12-24T10:21:40+09:00",
+      "ok": true,
+      "sec": 120
+    },
     {
       "at": "2026-12-23T16:24:57+09:00",
       "what": "JOBS J576 · 강도 medium",
@@ -381,15 +579,7 @@
       "end": "2026-12-18T10:27:16+09:00",
       "ok": true,
       "sec": 252
-    },
-    {
-      "at": "2026-12-17T16:41:01+09:00",
-      "what": "JOBS J050",
-      "resume": false,
-      "end": "2026-12-17T16:42:38+09:00",
-      "ok": true,
-      "sec": 95
     }
   ],
-  "watcherAt": "2026-12-23T18:38:05+09:00"
+  "watcherAt": "2026-12-24T17:21:07+09:00"
 }

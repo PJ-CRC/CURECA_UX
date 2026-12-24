@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J540",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T16:04:48+09:00",
+  "from": "2026-12-24T16:03:13+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0070 (J540)",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 27,
+  "cacheWrite": 69304,
+  "cacheRead": 868361,
+  "output": 9401,
+  "total": 947093,
+  "usd": 0.9162,
+  "status": "확인 대기",
+  "workMin": 1.5
+}

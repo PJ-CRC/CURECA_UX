@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R061",
+  "kind": "request",
+  "reqId": "R061",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T14:08:52+09:00",
+  "from": "2026-12-24T14:07:37+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "C1) 맞아.\nC2) 이거 무슨 말인데? CID 말하는 거가? 그거 최초 나온 행을 참조하기로 했는데?",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 27,
+  "cacheWrite": 49396,
+  "cacheRead": 679056,
+  "output": 5224,
+  "total": 733703,
+  "usd": 0.6356,
+  "status": "완료",
+  "workMin": 1.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

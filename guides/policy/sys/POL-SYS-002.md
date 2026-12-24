@@ -7,7 +7,7 @@ menus: [Setting]
 cids: [TI-STN-04-02-T]
 status: 확정
 version:
-date: 2026-11-02
+date: 2026-12-24
 sources: [TI-STN-04-02-T 디스크립션 (Ver 2.1.12)]
 provisional: []
 alerts: [Confirm_010, Confirm_016]
@@ -32,6 +32,7 @@ replaced_by:
 4. 입력한 LIS Code는 LIS 연동 때 대응 기준으로 씀.
 5. 고친 내용은 [Save]를 눌러야 반영되며, 저장하지 않고 화면을 떠나면 Confirm_016을 보여 줌.
 6. Code Mapping은 CURECA마다 따로 둠 (POL-COM-005).
+7. Code Mapping은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 고칠 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save]를 비활성화함 (DS-0069).
 
 ## 예외
 
@@ -46,3 +47,4 @@ replaced_by:
 | 버전 | 날짜 | 내용 | 근거 (PD, PV, CR, ADR) |
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 | |
+| | 2026-12-24 | 규칙 7 추가: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 고침, 그 밖의 상태에서는 [Edit] · [Save] 비활성화 | DS-0069 (회의록 m20261224-019de6, 서보경 J541) |

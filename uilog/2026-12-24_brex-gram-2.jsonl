@@ -1,0 +1,35 @@
+{"at":"2026-12-24T00:35:47.991Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"view","page":"Home","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-24T00:39:31.783Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T00:39:31.843Z","pc":"brex-gram-2","team":"cureca","sid":"my0tyxegteug","t":"view","page":"Figma_Workbench","tab":"","from":"Home","fromTab":"","via":"nav"}
+{"at":"2026-12-24T02:11:27.948Z","pc":"brex-gram-2","team":"cureca","sid":"my0xdydophjg","t":"click","page":"Figma_Workbench","tab":"","label":"요청 등록","key":"add","el":"button","area":"main","to":""}
+{"at":"2026-12-24T02:21:17.638Z","pc":"brex-gram-2","team":"cureca","sid":"my0xdydophjg","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:04:11.658Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T04:04:12.321Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T04:04:13.390Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"schedule","label":"회의록","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T04:04:13.391Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T04:04:15.500Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"＋ 새 회의록","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:11:41.920Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:27:03.557Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"수정","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:27:14.311Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:27:25.947Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:27:31.791Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:30:35.577Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"글머리 기호","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:31:55.839Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"저장","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T04:36:09.343Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T04:36:09.427Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-24T04:37:37.617Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
+{"at":"2026-12-24T04:37:47.800Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"이 페이지 화면에 반영할 항목대기 #","key":"pdSum","el":"summary","area":"main","to":""}
+{"at":"2026-12-24T04:59:51.218Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T04:59:51.282Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T04:59:52.127Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"schedule","label":"회의록","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T04:59:52.128Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T04:59:56.455Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T04:59:56.533Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}
+{"at":"2026-12-24T05:07:29.073Z","pc":"brex-gram-2","team":"cureca","sid":"my11exailk0o","t":"click","page":"Figma_Workbench","tab":"","label":"요청 등록","key":"add","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:52:10.079Z","pc":"brex-gram-2","team":"cureca","sid":"my17exunknqq","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
+{"at":"2026-12-24T06:52:10.385Z","pc":"brex-gram-2","team":"cureca","sid":"my17exunknqq","t":"view","page":"Work","tab":"schedule","from":"Figma_Workbench","fromTab":"","via":"nav"}
+{"at":"2026-12-24T06:52:13.802Z","pc":"brex-gram-2","team":"cureca","sid":"my17exunknqq","t":"click","page":"Work","tab":"schedule","label":"회의록#","key":"tab-minutes","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T06:52:13.804Z","pc":"brex-gram-2","team":"cureca","sid":"my17exunknqq","t":"tab","page":"Work","tab":"minutes","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T06:52:15.029Z","pc":"brex-gram-2","team":"cureca","sid":"my17exunknqq","t":"click","page":"Work","tab":"minutes","label":"#-#-#(수) #:# · MS 소모품 트롤리 화면 리뷰작성자 - 하승현 외 #명정책 변경, MS 소모품 t","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T07:45:07.432Z","pc":"brex-gram-2","team":"cureca","sid":"my19b1iguzur","t":"click","page":"Work","tab":"minutes","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
+{"at":"2026-12-24T07:45:07.531Z","pc":"brex-gram-2","team":"cureca","sid":"my19b1iguzur","t":"view","page":"Figma_Workbench","tab":"","from":"Work","fromTab":"minutes","via":"nav"}

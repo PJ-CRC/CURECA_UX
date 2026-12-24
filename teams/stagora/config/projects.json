@@ -49,6 +49,14 @@
       "by": "유병규"
     },
     {
+      "key": "393XDP8GBCINDUZfpEGRcW",
+      "name": "2026. STAgora - 임상의 (기획작업)",
+      "link": "https://www.figma.com/design/393XDP8GBCINDUZfpEGRcW/2026.-STAgora---%EC%9E%84%EC%83%81%EC%9D%98--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=4071-47303&t=VXPYIJH1ladTAcPF-1",
+      "group": "임상의",
+      "addedAt": "2026-12-24T14:37:48+09:00",
+      "by": "유병규"
+    },
+    {
       "key": "VjIJkE3kVnHILa7mxUbmpY",
       "name": "2. STAgora - 임상의 (기획작업)",
       "link": "https://www.figma.com/design/VjIJkE3kVnHILa7mxUbmpY/2.-STAgora---%EC%9E%84%EC%83%81%EC%9D%98--%EA%B8%B0%ED%9A%8D%EC%9E%91%EC%97%85-?node-id=0-1&t=PRZOVQPZcenhNee1-1",
@@ -62,6 +70,14 @@
       "link": "https://www.figma.com/design/wioiNBl3y1VK5hzMeDqBIb/1.-STAgora---%EC%9E%84%EC%83%81%EC%9D%98--%ED%86%B5%ED%95%A9-SB-DE-?node-id=0-1&t=qP7qq0RQXX1sTT8Z-1",
       "group": "임상의",
       "addedAt": "2026-12-23T17:07:23+09:00",
+      "by": "유병규"
+    },
+    {
+      "key": "CIUJ5BY4udeWtY3C2gxG4J",
+      "name": "2026. STAgora - GMCS",
+      "link": "https://www.figma.com/design/CIUJ5BY4udeWtY3C2gxG4J/2026.-STAgora---GMCS?node-id=0-1&t=gP9wJ9CtEFetp6et-1",
+      "group": "GMCS",
+      "addedAt": "2026-12-24T10:09:30+09:00",
       "by": "유병규"
     },
     {
@@ -141,7 +157,8 @@
       "viewers": [
         "mhkim",
         "okwngus456",
-        "ahnahn"
+        "ahnahn",
+        "bkyu"
       ]
     },
     "임상의": {

@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-152134_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T15:21:34+09:00",
+  "note": "직접 수정(자동 기록, 채팅 · 작업에서 원본을 바로 고침): 특성 · 제약",
+  "base": "20261217-150959_brex-06-3",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "modules/consumable-storage.md",
+  "orig": true,
+  "auto": true,
+  "work": "J532"
+}

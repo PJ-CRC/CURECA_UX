@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-152047_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T15:20:47+09:00",
+  "note": "직접 수정(자동 기록): 규칙 3: Consumable Trolley 대수 · 투입 순서는 DWP 배치 계획으로 정해짐. 규칙 4: 「Run 중에도 언제든 빼고 바꿈」 → 투입 때 배정 DWP · 장착 품목을 장비로 보내고, 배정 DWP가 끝나면 PK/IC 뺀 품목을 그 Trolley 1F로 반환 → 반환 완료 알림 → 교체 알림, PK/IC는 Run이 끝나야 마지막 Consumable Trolley로 반환. 요약 · 관련 Event 맞춤",
+  "base": "20261202-105355_brex-06",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "lod/POL-LOD-001.md",
+  "orig": true,
+  "auto": true,
+  "work": "J532"
+}

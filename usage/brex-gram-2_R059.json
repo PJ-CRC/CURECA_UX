@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R059",
+  "kind": "request",
+  "reqId": "R059",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T13:04:07+09:00",
+  "from": "2026-12-24T13:02:33+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "아니 MS는 일단 대소문자 신경쓰지말자. 기존으로 변경해줘.\nC2의 상태 배지는 Completed · Preparing 이게 맞아.",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 27,
+  "cacheWrite": 77280,
+  "cacheRead": 794712,
+  "output": 9841,
+  "total": 881860,
+  "usd": 0.9741,
+  "status": "완료",
+  "workMin": 1.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

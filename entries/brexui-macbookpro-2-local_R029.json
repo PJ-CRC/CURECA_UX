@@ -1,0 +1,62 @@
+{
+  "id": "brexui-macbookpro-2-local_R029",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-24T14:00:45+09:00",
+  "createdAt": "2026-12-24T13:56:29+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R029",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "pageId": "1:4426",
+  "frame": "LR-PRT-02-P",
+  "nodeId": "72:7705",
+  "type": "요청",
+  "layout": "",
+  "text": "[*] 표시\n숫자 및 설명 삭제, \n날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)> 추가\n업데이트는 어제 날짜로",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 — LR-PRT-02-P [*] 표시의 숫자 설명을 지우고 날짜 및 숫자 기본 정책 <Common UX (COMM-4-a)> 참고를 추가했습니다(v1.2, 12/23).\n\n**고친 곳**\n- LR-PRT-02-P [*] 표시: 「숫자 / $N$ : 건수, 세 자리마다 쉼표(,) 표시」 → 회색 취소선으로 남김\n- LR-PRT-02-P [*] 표시: 「날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>」 굵게 추가(링크 · 밑줄), 안내 `[v1.2_12/23 : 날짜 및 숫자 기본 정책 참고 추가, 숫자 표시 삭제]` 추가\n- LR-PRT-02-P 헤더: Ver 0.6 → 1.2, Date 2026.12.07 → 2026.12.23\n- 화면 옆 라벨: `v1.2 update : 12/23` (v0.6 라벨 아래, 변형 v0.2 — LR-PRT-01-P v1.2 라벨과 같은 색)\n- Revision history: v1.2 맨 위에 LR-PRT-02-P 행 추가\n- 프레임 높이 2305 → 2429 (디스크립션 아래 끝 + 100)\n\n**[확인 필요]**\n- C1 v1.2는 아직 통합 공유 전이라 새 버전을 만들지 않고 v1.2(12/23)로 맞췄습니다. 다른 v1.2 화면들도 이미 12/23 날짜입니다.\n- C2 Common UX 링크는 LR-PRT-01-P에 사람이 건 것과 같은 다른 파일 링크(q1QkD0…, 3832-39127)를 썼습니다. 이 파일 common 페이지에도 COMM-4-a 프레임이 있으니, 이 파일 프레임으로 바꿀지 확인해 주세요.\n- C3 Revision History 요청인은 Workbench 요청자(유병규)로 적었습니다. 같은 v1.2의 다른 행은 임지원입니다. 컨펌 요청은 「-」 — 컨펌 요청 필요.\n- 언어셋: UI 문구 변경 없음(디스크립션만) → 반영할 것 없음. 정책 위배 없음.\n\n[한 일] 라벨 채우기 작업 J712가 플러그인 오류(넣을 곳을 찾지 못함, 0개 남음)로 실패해 use_figma로 LR-PRT-01-P v1.2 라벨을 복제해 그렸습니다. 캡처는 Figma 토큰이 없어 Claude가 올림.\n규칙 점검: 10장 13-1 디스크립션 표시(새 줄을 취소선 앞에) · 라벨 · Revision History · 헤더 Ver/Date 같은 버전·날짜 확인\n작업 기준: basis 2026-12-24 · 작업규칙 STAgora 작업규칙 @수정본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 기준데이터(glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R029.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R029.jpg",
+      "nodeId": "72:7705",
+      "frame": "LR-PRT-02-P"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R029-2.jpg",
+      "nodeId": "72:21410",
+      "frame": "Revision history"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "72:7705",
+      "name": "LR-PRT-02-P"
+    },
+    {
+      "nodeId": "72:21410",
+      "name": "Revision history"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T14:00:55+09:00",
+      "text": "R029(LR-PRT-02-P)를 STAgora 작업규칙대로 처리하고 「완료」로 닫았습니다. 버전은 v1.2, 날짜는 요청대로 어제(12/23)로 맞췄습니다.\n\n**고친 곳**\n- **[*] 표시**:\n  - 「숫자 / $N$ : 건수, 세 자리마다 쉼표(,) 표시」는 지우지 않고 회색 취소선으로 남겼습니다.\n  - 「날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>」를 굵게 추가하고 링크를 걸었습니다.\n  - 빨간 안내 `[v1.2_12/23 : 날짜 및 숫자 기본 정책 참고 추가, 숫자 표시 삭제]`를 붙였습니다.\n- **헤더**: Ver 0.6 → 1.2, Date 2026.12.07 → 2026.12.23으로 바꿨습니다.\n- **화면 옆 라벨**: v0.6 라벨 아래에 `v1.2 update : 12/23` 라벨을 붙였습니다. 플러그인 채우기 작업 J712가 넣을 곳을 찾지 못해 실패했습니다(남은 노드 없음). 그래서 LR-PRT-01-P의 v1.2 라벨을 복제해 직접 그렸습니다.\n- **Revision History**: v1.2 맨 위에 LR-PRT-02-P 행을 추가했습니다.\n- **프레임 높이**: 디스크립션이 늘어 2305 → 2429로 키웠습니다.\n- **캡처**: Figma 토큰이 없어 서버가 찍지 못하므로 두 프레임(LR-PRT-02-P, Revision history)을 직접 찍어 올렸습니다.\n- 정책 위배는 없고, UI 문구는 바뀌지 않아 언어셋에 반영할 것도 없습니다. 갱신이 필요한 프로토타입도 없었습니다.\n\n**확인이 필요한 것** (완료 note에도 적었습니다)\n- **v1.2 유지**: v1.2가 아직 통합 공유 전이라 새 버전을 만들지 않았습니다. 다른 v1.2 화면들도 이미 12/23 날짜입니다.\n- **Common UX 링크**: LR-PRT-01-P에 사람이 건 것과 같은 다른 파일 링크를 썼습니다. 이 파일 common 페이지에도 COMM-4-a 프레임이 있어 작업규칙(같은 파일 프레임에만 링크)과 어긋납니다. 이 파일 프레임으로 바꿀지 정해 주셔야 합니다.\n- **요청인**: Revision History 요청인을 이 요청을 올린 유병규로 적었습니다. 같은 v1.2의 다른 행은 임지원입니다. 컨펌 요청 칸은 「-」로 두었으니 컨펌 요청이 필요합니다.\n- **작업 기준 줄**: note 끝 작업 기준 줄의 작업규칙 「@수정본」 표기는 확인하지 않고 적었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R029",
+  "case": "",
+  "takeover": null
+}

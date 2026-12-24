@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J527",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T15:02:12+09:00",
+  "from": "2026-12-24T14:58:38+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: MS 소모품 트롤리 화면 리뷰 (J527)",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 44,
+  "cacheWrite": 96940,
+  "cacheRead": 2377821,
+  "output": 23930,
+  "total": 2498735,
+  "usd": 1.7299,
+  "status": "완료",
+  "workMin": 3.5
+}

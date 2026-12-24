@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R024",
+  "kind": "request",
+  "reqId": "R024",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:44:16+09:00",
+  "from": "2026-12-24T10:42:41+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-01-P",
+  "nodeId": "72:4029",
+  "text": "디자인 쪽 이름이 같아 다음에 LR-PRT-01-P를 다시 옮길 때도 또 새 화면으로 놓일 수 있습니다. 디자인 이름을 다르게(예: LR-PRT-01-P_Design) 두면 제자리에서 바꿔 끼워집니다.\n> 이건 못바꿔 너가 기획서와 디자인 구분을 확인 하고 옮겨야 돼",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 36,
+  "cacheWrite": 69999,
+  "cacheRead": 1007784,
+  "output": 8013,
+  "total": 1085832,
+  "usd": 0.922,
+  "status": "완료",
+  "workMin": 1.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

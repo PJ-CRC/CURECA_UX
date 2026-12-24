@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R025",
+  "kind": "request",
+  "reqId": "R025",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T10:48:45+09:00",
+  "from": "2026-12-24T10:46:52+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "LR-PRT-01-P",
+  "nodeId": "72:4029",
+  "text": "배포 전에는 이름이 겹치는 화면(디자인 섹션과 같은 이름)을 옮기면 또 새 화면으로 놓일 수 있습니다. 그때는 옛 기획서 화면을 지우거나 새 화면을 한 번 더 옮기면(기록이 생겨) 제자리에서 바뀝니다\n\n이걸 대비하는 방법은?",
+  "models": {
+    "claude-opus-5-5": 18
+  },
+  "calls": 18,
+  "input": 37,
+  "cacheWrite": 61046,
+  "cacheRead": 881614,
+  "output": 10239,
+  "total": 952936,
+  "usd": 0.8696,
+  "status": "완료",
+  "workMin": 1.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

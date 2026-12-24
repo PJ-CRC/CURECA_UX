@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R031",
+  "kind": "request",
+  "reqId": "R031",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T14:09:56+09:00",
+  "from": "2026-12-24T14:05:37+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "frame": "",
+  "nodeId": "",
+  "text": "N765-R030\nN765-R029\n2번방 업데이트 해줘",
+  "models": {
+    "claude-opus-5-5": 36
+  },
+  "calls": 36,
+  "input": 72,
+  "cacheWrite": 93693,
+  "cacheRead": 2658410,
+  "output": 19140,
+  "total": 2771315,
+  "usd": 1.6643,
+  "status": "완료",
+  "workMin": 4.1,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

@@ -1,7 +1,7 @@
 ---
 author: 서보경
 authorId: bkseo
-updatedAt: 2026-12-23T16:39:47+09:00
+updatedAt: 2026-12-24T14:18:31+09:00
 ---
 [기타 정책 변경]
 구동(Run start)에 영향이 끼치는 Policy 변경에 대한 정의 변경
@@ -18,7 +18,6 @@ updatedAt: 2026-12-23T16:39:47+09:00
 * Run start 화면에서 Run 2단계에서 Porotocol 선택할 수 있는 단계 제거 필요
 * Policy setting 메뉴에서 'Allow Protocol Changes Before Test' 항목 제거 필요
 
-
 고객사 답변(팀즈)
 제안 방안
 
@@ -30,8 +29,6 @@ updatedAt: 2026-12-23T16:39:47+09:00
 
 답변
 
-* 네 적어주신 내용 읽어봤는데 유저 입장에서 반드시 변경해서 검사를 시작해야하는 Case가 있으니 1안 방안이 좋아보입니다 Policy, Protocol 수정 시 Policy, Protocol 수정을 하면 구성한 소모품 트롤리가 Reset되는데 계속 할건지 물어보는 Alert이 필요할것 같습니다.
+* ~~네 적어주신 내용 읽어봤는데 유저 입장에서 반드시 변경해서 검사를 시작해야하는 Case가 있으니 1안 방안이 좋아보입니다 Policy, Protocol 수정 시 Policy, Protocol 수정을 하면 구성한 소모품 트롤리가 Reset되는데 계속 할건지 물어보는 Alert이 필요할것 같습니다.~~
 * 참고로 장비 통합 상태 중 NotInitialized와 Ready에서만 설정 변경이 가능합니다.
-
-
-<br>
+* 2안으로 변경. 관련된 것은 회의록 12월 24일 참고

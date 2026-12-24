@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R060",
+  "kind": "request",
+  "reqId": "R060",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T13:39:34+09:00",
+  "from": "2026-12-24T13:37:05+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "아 언어셋 DB에 LCR-01-01 화면에서 Reset 버튼과 Set up 버튼이 추가 됐으니, 이것도 추가해줘.\n화면 설계서랑 디자인에는 아직 반영 안됐으니 참고하고",
+  "models": {
+    "claude-opus-5-5": 21
+  },
+  "calls": 21,
+  "input": 42,
+  "cacheWrite": 85107,
+  "cacheRead": 1571596,
+  "output": 11424,
+  "total": 1668169,
+  "usd": 1.2238,
+  "status": "완료",
+  "workMin": 2.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R036",
+  "kind": "request",
+  "reqId": "R036",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T17:20:49+09:00",
+  "from": "2026-12-24T17:09:53+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "백분율(%) : 뒤에 다 취소선이 있어서 애매한대\n백분율(%) : nn.n% 이런식으로 비슷하게 쓸 수 있나",
+  "models": {
+    "claude-opus-5-5": 24
+  },
+  "calls": 24,
+  "input": 45,
+  "cacheWrite": 96677,
+  "cacheRead": 1735878,
+  "output": 15099,
+  "total": 1847699,
+  "usd": 1.4228,
+  "status": "보류",
+  "workMin": 10.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

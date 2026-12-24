@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R035",
+  "kind": "request",
+  "reqId": "R035",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T16:22:17+09:00",
+  "from": "2026-12-24T16:17:47+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "'둘째 자리에서 반올림' 이것도 common에 추가 했어\n기회서 내 관련 디스크립션 찾아서 수정해줘",
+  "models": {
+    "claude-opus-5-5": 28
+  },
+  "calls": 28,
+  "input": 58,
+  "cacheWrite": 100696,
+  "cacheRead": 2198196,
+  "output": 15888,
+  "total": 2314838,
+  "usd": 1.5632,
+  "status": "완료",
+  "workMin": 4.5,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 5
+}

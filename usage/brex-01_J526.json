@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J526",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T14:58:28+09:00",
+  "from": "2026-12-24T14:56:23+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "회의록 요약: MS 소모품 트롤리 및 설정 변경 프로세스 논의 (J526)",
+  "models": {
+    "claude-opus-5-5": 14
+  },
+  "calls": 14,
+  "input": 27,
+  "cacheWrite": 97096,
+  "cacheRead": 1038536,
+  "output": 14532,
+  "total": 1150191,
+  "usd": 1.2752,
+  "status": "완료",
+  "workMin": 2
+}

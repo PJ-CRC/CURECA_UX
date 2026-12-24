@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R062",
+  "kind": "request",
+  "reqId": "R062",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T14:21:04+09:00",
+  "from": "2026-12-24T14:19:28+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "LID-MAS-507 이거 최초로 나온 단어야?",
+  "models": {
+    "claude-opus-5-5": 12
+  },
+  "calls": 12,
+  "input": 25,
+  "cacheWrite": 41080,
+  "cacheRead": 567159,
+  "output": 5364,
+  "total": 613628,
+  "usd": 0.5495,
+  "status": "완료",
+  "workMin": 1.6,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

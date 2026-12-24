@@ -30,6 +30,7 @@ replaced_by:
 5. File type과 Product Name이 같은 파일 중 하나만 Active임. 다른 버전을 Active로 바꾸면 기존 버전은 Inactive가 됨.
 6. Master는 항상 최신 버전이 Active이며 바꿀 수 없음. Pretreatment, Extraction, PCR은 File details에서 Active·Inactive를 바꾸고 [Save]로 저장함 (Confirm_029, Confirm_030).
 7. Active 파일은 지울 수 없음 (Alert_042). Inactive 파일은 Confirm_026을 거쳐 지우며, Instrument에 적용된 데이터에는 영향이 없음.
+8. File details에서 바꾼 Active·Inactive는 장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장([Save])할 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save]를 비활성화함. 등록([Import]), 삭제([Delete]), [Active]·[Inactive] 선택은 장비 통합 상태와 관계없이 할 수 있음.
 
 ## 예외
 
@@ -46,3 +47,4 @@ replaced_by:
 | --- | --- | --- | --- |
 | | 2026-11-02 | 최초 작성 | |
 | | 2026-11-12 | 용어 Service Mode → L-IOS Client Mode, TSS Mode → MS Mode, 데이터 경로 `policy/client-mode-matrix.csv` · `policy/client-mode.md` (규칙 뜻은 그대로) | DS-0001 (2026-11-12, 서보경) |
+| | 2026-12-24 | 규칙 8 추가: 장비 통합 상태가 Not Initialized 또는 Ready일 때만 [Save] 가능, 그 밖의 상태에서는 [Save] 비활성화 | DS-0069 (2026-12-24, 요청자 최고관리자 · Workbench R037 · 작업 기록 20261224-최고관리자-assay-pack-status-lock) |

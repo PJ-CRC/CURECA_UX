@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R062",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-24T14:21:02+09:00",
+  "createdAt": "2026-12-24T14:19:23+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R062",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "LID-MAS-507 이거 최초로 나온 단어야?",
+  "note": "네, **LID-MAS-507(「Set up」 버튼)은 2026-12-24 요청 R060에서 처음 새로 만든 언어셋 항목**입니다(작업규칙 CURECA 작업규칙의 「질문 · 자료 찾기」대로 저장소에서 찾아 답함, 흐름 · 작업 기록 없음).\n\n**찾은 곳**\n- `language-set/db/material-setup.md` 147행: LID-MAS-507 · btn · Set up / 구성 · 상태 「AI 번역」 · 화면 LI-TSS-PSI-LCR-01-01 · 「R060 추가, 화면 설계서 · 디자인 미반영」\n- `language-set/db/history.md` 5358행: 2026-12-24 「추가」 - 요청 R060(LCR-01-01 Set up 버튼 추가). 이 ID의 이력은 이 한 줄뿐(그 전 버전 v0.05 등에는 없음)\n- `pending/open.md` 97행: 반영 대기 LI-TSS-PSI-LCR-01-01-R10 - [Reset](LID-EVT-022) · [Set up](LID-MAS-507) 버튼을 화면 설계서 · 디자인에 넣을 것(자리 · 동작 미정)\n\n**「Set up」이라는 말 자체**\n- 버튼 글자 「Set up」이 단독으로 쓰인 언어셋 항목은 LID-MAS-507 하나뿐입니다. 기준데이터(glossary 용어 표)에도 없습니다.\n- 비슷한 표현은 문장 안에만 있습니다: LID-MAS-087 「The trolley setup is complete.」(Trolley 구성) · LID-MAS-088 「…set up another trolley…」 · LID-STN-283 「SMTP setup required…」. 507의 번역(구성 · Einrichten 등)은 087 · 088 표현을 따랐습니다.\n- Figma 「Protocol Setting」 페이지에도 「Set up」 · LID-MAS-507 글자는 아직 없습니다(디자인 미반영).\n\n[확인 필요]\n- C1 LID-MAS-507은 법인 검토 전(「AI 번역」) 신규 항목이라, 번역 검토와 화면 설계서 반영(반영 대기 R10)이 남아 있습니다.\n작업 기준: basis 2026-12-24 · 작업규칙 CURECA 작업규칙 (rules) · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T14:21:07+09:00",
+      "text": "R062를 완료로 바꿨고, 답은 Workbench note에 남겼습니다. 화면은 고치지 않았고, 고친 프레임이 없어서 캡처할 것도 없습니다.\n\n- **답:** 네, 처음 나온 항목입니다. LID-MAS-507(「Set up」 버튼, 한국어 「구성」)은 2026-12-24 요청 R060에서 새로 만들었습니다. 언어셋 변경 이력에도 이 ID는 그날 추가한 한 줄뿐입니다.\n- **「Set up」이라는 말:** 버튼 글자로 단독으로 쓰인 언어셋 항목은 LID-MAS-507 하나뿐이고, 기준데이터 용어 표에도 없습니다. 비슷한 표현은 문장 안에만 있습니다(LID-MAS-087 · 088 Trolley 구성, LID-STN-283 SMTP setup). 507의 번역은 087 · 088 표현을 따랐습니다.\n- **Figma:** 「Protocol Setting」 페이지에는 아직 「Set up」이나 LID-MAS-507 글자가 없습니다. 디자인에 넣지 않은 상태입니다.\n- **확인 필요:** 507은 아직 법인 검토 전(「AI 번역」)입니다. 화면 설계서와 디자인 반영도 반영 대기(LI-TSS-PSI-LCR-01-01-R10)로 남아 있습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R062",
+  "case": "",
+  "takeover": null
+}

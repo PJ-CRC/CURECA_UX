@@ -1,0 +1,98 @@
+{
+  "id": "brexui-macbookpro-2-local_R030",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-24T14:05:12+09:00",
+  "createdAt": "2026-12-24T14:02:33+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R030",
+  "fileKey": "nKsTNsnxRmtFcfhD6TiCI2",
+  "fileName": "2026. STAgora - Seegene Viewer  premium",
+  "page": "Patient Report",
+  "pageId": "1:4426",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "v1.2 update 업데이트 날짜\n12-23에서 12-18로 전체 변경해줘",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - Patient Report 페이지 v1.2 날짜를 12/23 → 12/18로 모두 바꿈(글자 30곳, 화면 6개)\n\n**고친 곳**\n- 화면 옆 라벨(`Update history`) 11개: `v1.2 update : 12/23` → `12/18`\n  - LR-PRT · LR-PRT-01-P · LR-PRT-02-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05 옆, LR-PRT/Case6 · Case6-1 · Case6-2 · Case6-3 · Case6-4 옆(케이스 추가)\n- 디스크립션 빨간 안내 13곳: `[v1.2_12/23 : …]` → `[v1.2_12/18 : …]`\n  - LR-PRT 3 · LR-PRT-01-P 1 · LR-PRT-02-P 1 · LR-PRT-03 3 · LR-PRT-04 2 · LR-PRT-05 3\n- 헤더 Date 6개: `2026.12.23` → `2026.12.18` (LR-PRT · LR-PRT-01-P · LR-PRT-02-P · LR-PRT-03 · LR-PRT-04 · LR-PRT-05, Ver 1.2 그대로)\n\n[참고]\n- 바뀐 글자만 바꿔 글자 색 · 굵기 등 스타일은 그대로. 페이지에 `v1.2 … 12/23` 표기가 남지 않은 것을 확인함\n- Revision History v1.2 행 11개는 날짜 칸(컨펌 요청)이 이미 2026-12-18이라 고치지 않음 - 이제 안내 · 라벨 · Revision History · 헤더 Date 날짜가 모두 12/18로 맞음(10-13-1)\n- 날짜 표기만 바뀌어 언어셋 · 디자인 영향 없음\n\n규칙 점검: 10-13-1 「안내 · 라벨 · Revision History · 헤더 Date 같은 날짜」 맞춤 확인 / 화면 나눠 그리기 안 함 - 글자 치환 한 번으로 끝남 / 캡처: Figma 토큰 없음 - Claude가 6개 화면 캡처\n작업 기준: basis 2026-12-24 14:10 · 작업규칙 STAgora 작업규칙 @원본 · 정책서 통합운영툴 로컬 서버 정책 (읽지 않음 - 날짜 표기만) · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R030.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030.jpg",
+      "nodeId": "72:3610",
+      "frame": "LR-PRT"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030-2.jpg",
+      "nodeId": "72:4029",
+      "frame": "LR-PRT-01-P"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030-3.jpg",
+      "nodeId": "72:7705",
+      "frame": "LR-PRT-02-P"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030-4.jpg",
+      "nodeId": "72:14902",
+      "frame": "LR-PRT-03"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030-5.jpg",
+      "nodeId": "72:13208",
+      "frame": "LR-PRT-04"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R030-6.jpg",
+      "nodeId": "72:15919",
+      "frame": "LR-PRT-05"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "72:3610",
+      "name": "LR-PRT"
+    },
+    {
+      "nodeId": "72:4029",
+      "name": "LR-PRT-01-P"
+    },
+    {
+      "nodeId": "72:7705",
+      "name": "LR-PRT-02-P"
+    },
+    {
+      "nodeId": "72:14902",
+      "name": "LR-PRT-03"
+    },
+    {
+      "nodeId": "72:13208",
+      "name": "LR-PRT-04"
+    },
+    {
+      "nodeId": "72:15919",
+      "name": "LR-PRT-05"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T14:05:21+09:00",
+      "text": "R030을 「완료」로 닫았습니다. Patient Report 페이지에 있던 v1.2 날짜 12/23을 모두 12/18로 바꿨습니다(STAgora 작업규칙대로 처리).\n\n- **화면 옆 라벨 11개**: `v1.2 update : 12/23` → `12/18`. 대상은 LR-PRT, LR-PRT-01-P ~ 05, LR-PRT/Case6 계열 케이스 5개 옆 라벨입니다.\n- **디스크립션 빨간 안내 13곳**: `[v1.2_12/23 : …]` → `[v1.2_12/18 : …]`\n- **헤더 Date 6개**: `2026.12.23` → `2026.12.18`\n\n글자만 바꿔서 색·굵기 같은 스타일은 그대로입니다. 고친 뒤 페이지를 다시 찾아봐서 v1.2의 12/23 표기가 하나도 남지 않은 것을 확인했습니다.\n\nRevision History 표의 v1.2 행 11개는 날짜 칸이 이미 2026-12-18이라 손대지 않았습니다. 이제 안내·라벨·Revision History·헤더 Date의 날짜가 모두 12/18로 맞습니다.\n\nFigma 토큰이 없어서 서버 대신 제가 고친 화면 6개를 캡처해 올렸고, 「완료」에도 이 6개를 대상 화면으로 보냈습니다. 케이스 5개는 옆 라벨만 바뀌고 화면 안은 그대로라 캡처하지 않았습니다. 다시 맞춰야 할 프로토타입은 없었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R030",
+  "case": "",
+  "takeover": null
+}

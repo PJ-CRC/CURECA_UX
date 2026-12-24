@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R034",
+  "kind": "request",
+  "reqId": "R034",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T16:05:23+09:00",
+  "from": "2026-12-24T15:59:06+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "C2 Revision History 요청자 : 임지원, 컨펌 요청 : 다음주 월요일 날짜로 해줘",
+  "models": {
+    "claude-opus-5-5": 34
+  },
+  "calls": 34,
+  "input": 67,
+  "cacheWrite": 116897,
+  "cacheRead": 3046190,
+  "output": 17755,
+  "total": 3180909,
+  "usd": 1.8998,
+  "status": "완료",
+  "workMin": 6.3,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 3
+}

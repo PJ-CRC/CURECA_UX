@@ -89,6 +89,681 @@
       "at": "2026-12-23T16:27:24+09:00",
       "by": "유병규",
       "job": "J577"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:4029",
+        "name": "LR-PRT-01-P",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:68031"
+      },
+      "hash": "2ff5c252",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "1:12560",
+        "name": "Master Data",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4:189456"
+      },
+      "hash": "5a3d7e17",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:21410",
+        "name": "Revision history",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:73751"
+      },
+      "hash": "b22aed3e",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:15853",
+        "name": "LNB",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2658:39854"
+      },
+      "hash": "a8cf231d",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:7851",
+        "name": "LR-PRT/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:31467"
+      },
+      "hash": "caa7f082",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:7958",
+        "name": "LR-PRT/Case2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:31574"
+      },
+      "hash": "795b5aee",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17417",
+        "name": "LR-PRT/Case6",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4286:42510"
+      },
+      "hash": "2acc6592",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:8162",
+        "name": "LR-PRT-01-P/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:31778"
+      },
+      "hash": "7eb70f35",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:7705",
+        "name": "LR-PRT-02-P",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:71707"
+      },
+      "hash": "9a67f1a1",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:16906",
+        "name": "LR-PRT-02-P/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "3155:28213"
+      },
+      "hash": "c3885d60",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:13447",
+        "name": "LR-PRT-03/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:36171"
+      },
+      "hash": "d7c19286",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:15583",
+        "name": "LR-PRT-03/Case2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:38821"
+      },
+      "hash": "e9796e79",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:14302",
+        "name": "LR-PRT-03/Case3",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:37030"
+      },
+      "hash": "e49e8144",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:13731",
+        "name": "LR-PRT-03/Case4",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:36459"
+      },
+      "hash": "a281e153",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:14752",
+        "name": "LR-PRT-04/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:37494"
+      },
+      "hash": "e9e3ceb6",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17196",
+        "name": "LR-PRT-05/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "3890:27921"
+      },
+      "hash": "af9b67cc",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20522",
+        "name": "질병군 C1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:30449"
+      },
+      "hash": "8dc57324",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:18869",
+        "name": "질병군 C2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:29055"
+      },
+      "hash": "7034e520",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20779",
+        "name": "질병군 D1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:31190"
+      },
+      "hash": "8971bffd",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:22012",
+        "name": "질병군 D2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:33700"
+      },
+      "hash": "c552a0e4",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:22157",
+        "name": "질병군 E1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:33847"
+      },
+      "hash": "7a1121c3",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:7983",
+        "name": "LR-PRT/Case3",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:31599"
+      },
+      "hash": "3321eb3f",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:11596",
+        "name": "LR-PRT-01-P/Case2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:34559"
+      },
+      "hash": "de1aa626",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:14715",
+        "name": "LNB/Case1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:37457"
+      },
+      "hash": "3c01888d",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17057",
+        "name": "LR-PRT-02-P/Case2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "3401:37864"
+      },
+      "hash": "1744535f",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17787",
+        "name": "LR-PRT/Case6-1",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4286:42880"
+      },
+      "hash": "d58e3a7f",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:8054",
+        "name": "LR-PRT/Case4",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:31670"
+      },
+      "hash": "5b23ffdd",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:13961",
+        "name": "LR-PRT-03/Case5",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2190:36689"
+      },
+      "hash": "d53aca05",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:18031",
+        "name": "LR-PRT/Case6-2",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4286:43124"
+      },
+      "hash": "f589bda",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:15778",
+        "name": "LR-PRT-03/Case6",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "2436:20643"
+      },
+      "hash": "e6db3b0b",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17978",
+        "name": "LR-PRT/Case6-3",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4286:43071"
+      },
+      "hash": "a0966cc4",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:22465",
+        "name": "피드백",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4189:51414"
+      },
+      "hash": "76739d7",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:22467",
+        "name": "피드백",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4189:51416"
+      },
+      "hash": "20e7978c",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:22471",
+        "name": "피드백",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4189:51420"
+      },
+      "hash": "ad9951c6",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:18998",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:29237"
+      },
+      "hash": "48ce9fe1",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:19661",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:29643"
+      },
+      "hash": "8deed29f",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20015",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4239:30068"
+      },
+      "hash": "58295fb7",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20063",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:29986"
+      },
+      "hash": "6740d040",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20204",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:30109"
+      },
+      "hash": "8d7fc92c",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "8:20423",
+        "name": "Test Insight Report p1 (wireframe)",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4069:30246"
+      },
+      "hash": "4286dcf",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:17882",
+        "name": "LR-PRT/Case6-4",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4286:42975"
+      },
+      "hash": "d8183df5",
+      "at": "2026-12-24T10:27:19+09:00",
+      "by": "유병규",
+      "job": "J707"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:3610",
+        "name": "LR-PRT",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:67613"
+      },
+      "hash": "6859ec66",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:14902",
+        "name": "LR-PRT-03",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:72091"
+      },
+      "hash": "1c084c6f",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:13208",
+        "name": "LR-PRT-04",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:71853"
+      },
+      "hash": "4b75947f",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
+    },
+    {
+      "from": {
+        "key": "nKsTNsnxRmtFcfhD6TiCI2",
+        "node": "72:15919",
+        "name": "LR-PRT-05",
+        "page": "Patient Report"
+      },
+      "to": {
+        "node": "4450:72771"
+      },
+      "hash": "92aa54a1",
+      "at": "2026-12-24T14:08:58+09:00",
+      "by": "Claude",
+      "job": "J713"
     }
   ]
 }

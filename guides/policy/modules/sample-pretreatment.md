@@ -23,7 +23,7 @@ Sample을 전처리하고 96-DWP로 분주합니다. 응급 Sample은 STAT Stora
 ## 특성 · 제약
 
 1. 제조사가 둘(로체시스템즈, 단디메카)이라 Door 구성이 다름. 가동 중 Waste Bin 비우기는 로체시스템즈는 Door, 단디메카는 Rear Door로 조건부 허용 (`policy/equipment-states.md` 5절)
-2. STAT Storage에는 Sample Socket만. Run 중에 넣으면 Trolley의 Sample보다 먼저 처리하고 별도 Batch가 됨. 넣은 뒤 [Run]을 눌러야 시작 (POL-LOD-003, POL-SMP-008)
+2. STAT Storage에는 Sample Socket만. Run 중에 넣으면 Sample Trolley의 Sample 검사를 모두 마친 뒤 처리하고(이어서 Run Start한 새 Sample Trolley보다는 먼저, 순서는 POL-SMP-008) 별도 Batch가 됨(STAT용 Consumable Trolley는 따로 구성, DS-0068). 넣은 뒤 [Run]을 눌러야 시작 (POL-LOD-003, POL-SMP-008)
 3. 쓴 STAT Sample은 사용자 접근 공간으로만 돌아옴. 사용자 접근 공간은 제조사에 따라 4칸(단디메카) · 3칸(로체시스템즈)이고(화면은 같고 칸 수 영역만 다름), Rack을 넣은 칸은 돌아올 때까지 비워 둠 (POL-LOD-003 정의 · 규칙 3 · 4)
 4. 만료 Reagent는 쓰지 않고 Trolley로 반환 (POL-SMP-007 규칙 3)
 5. 전처리 Device(Sample Processing)는 늘 아래칸에 둠. 위칸에는 분주 Device(Sample Aliquoting)나 전처리 Device를 둠. 분주 방식(type)에 따라 Unit을 나눔 (MT-20260721-01, MT-20260728-01)

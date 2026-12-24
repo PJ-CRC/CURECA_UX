@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-161101_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T16:11:01+09:00",
+  "note": "직접 수정(자동 기록): Preparing · Ready · In use 소모품 Trolley가 있으면 저장 · 적용 불가, 신규 얼럿 (규칙 10 추가, Cost Setting 해당 없음) / 규칙 3: 비활성화 대상에 입력 컨트롤(Switch · Radio · Dropdown · 입력칸)을 더하고 그 밖의 상태 여섯을 이름으로 적음 (배너는 그대로)",
+  "base": "20261224-155313_brex-01",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-001.md",
+  "orig": true,
+  "auto": true,
+  "work": "J543"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "brexui-macbookpro-2-local_R033",
+  "kind": "request",
+  "reqId": "R033",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T15:56:17+09:00",
+  "from": "2026-12-24T15:18:02+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "이제 임상의에도 Seegene Viewer premium 와 동일 하게  날짜 및 숫자 기본 정책이 들어올꺼야\n  날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>\n  이걸 넣고 기존 디스크립션에 중복 내용 삭제 해야 할곳들 리스트 업 해줘",
+  "models": {
+    "claude-opus-5-5": 78
+  },
+  "calls": 78,
+  "input": 154,
+  "cacheWrite": 292371,
+  "cacheRead": 13721467,
+  "output": 117413,
+  "total": 14131405,
+  "usd": 7.4321,
+  "status": "완료",
+  "workMin": 25.2,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 12
+}

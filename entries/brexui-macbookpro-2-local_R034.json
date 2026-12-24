@@ -1,0 +1,71 @@
+{
+  "id": "brexui-macbookpro-2-local_R034",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-24T16:05:22+09:00",
+  "createdAt": "2026-12-24T15:59:04+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R034",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "pageId": "4071:47303",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "C2 Revision History 요청자 : 임지원, 컨펌 요청 : 다음주 월요일 날짜로 해줘",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - R033 확인 항목 C2(컨펌 요청 필요)의 Revision History 8행에서 요청인을 임지원으로, 컨펌 요청을 다음 주 월요일(2026-12-28)로 바꿨습니다.\n\n**고친 곳 (Revision History · R033 때 넣은 v3.2 · v5.0 · v0.3 행)**\n- CL-QSE 표 v3.2 (CL-QSE · CL-QSE/Case7 · CL-QSE/Case9~10 · CL-QSE/Case11): 요청인 유병규 → 임지원, 컨펌 요청 - → 26/12/28\n- CM-LOG 표 v5.0 (CM-LOG · CM-LOG Case1): 요청인 유병규 → 임지원, 컨펌 요청 - → 26/12/28\n- CL-UI 표 v0.3 (CL-UI-01-LP · CL-UI-01-LP-02): 요청인 유병규 → 임지원, 컨펌 요청 - → 12/28\n\n**[확인 필요]**\n- C1 날짜 표기: 정책(10-13-1)은 `YYYY-MM-DD`지만, 15장 「사람이 고친 방식을 다른 줄에도 맞춤」에 따라 표마다 예전 행 표기를 따랐습니다(CL-QSE · CM-LOG는 `26/12/21`처럼 YY/MM/DD, CL-UI는 `10/27`처럼 MM/DD). `2026-12-28`로 통일해야 하면 알려 주세요\n- C2 컨펌 요청은 Claude가 할 수 없어 날짜만 적었습니다. 12/28에 실제 컨펌 요청을 해 주세요(날짜가 바뀌면 칸도 고쳐 주세요). 통합 공유 칸은 `-` 그대로입니다\n\n[참고]\n- Revision History 칸만 바꿨고 버전 · 라벨 · 디스크립션 · 헤더는 그대로입니다. 언어셋 · 디자이너 전달은 필요 없습니다\n- Figma 토큰이 없어 Revision History 프레임 3개는 Claude가 캡처해 올렸습니다\n\n규칙 점검: 10-13-1 Revision History(요청인 · 컨펌 요청 칸, 빈 값 `-`) · 15장(사람이 고친 방식 따름 · 컨펌 요청은 사람이 함)",
+  "shot": "shots/brexui-macbookpro-2-local_R034.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034.jpg",
+      "nodeId": "40017900:175300",
+      "frame": "Revision history"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034-2.jpg",
+      "nodeId": "40019501:171497",
+      "frame": "Revision history"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R034-3.jpg",
+      "nodeId": "40017163:156061",
+      "frame": "Revision history"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "40017900:175300",
+      "name": "Revision history"
+    },
+    {
+      "nodeId": "40019501:171497",
+      "name": "Revision history"
+    },
+    {
+      "nodeId": "40017163:156061",
+      "name": "Revision history"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T16:05:33+09:00",
+      "text": "R034를 마치고 「완료」로 바꿨습니다.\n\n- **「C2」가 가리킨 것**: 화면 이름이 아니라, 바로 앞 요청 R033의 확인 항목 C2 「컨펌 요청 필요」였습니다. 그래서 R033이 넣은 Revision History 8행을 고쳤습니다.\n- **고친 곳**: 8행 모두 요청인을 유병규에서 임지원으로, 컨펌 요청을 `-`에서 다음 주 월요일(2026-12-28)로 바꿨습니다.\n  - CL-QSE 표 v3.2 4행\n  - CM-LOG 표 v5.0 2행\n  - CL-UI 표 v0.3 2행\n- **날짜 표기**: 기획서 작성 정책은 `YYYY-MM-DD`를 정하고 있지만, 「사람이 쓴 방식을 다른 줄에도 맞춘다」는 규칙에 따라 표마다 예전 행 표기를 따랐습니다. CL-QSE · CM-LOG는 `26/12/28`, CL-UI는 `12/28`입니다. `2026-12-28`로 통일할지 note에 「확인 필요」로 남겼습니다.\n- **사람이 할 일**: 컨펌 요청은 Claude가 할 수 없어 날짜만 적었습니다. 12/28에 실제로 요청해 달라고 note에 적었습니다.\n- **캡처**: Figma 토큰이 없어 Revision History 프레임 3개를 직접 캡처해 올렸습니다. 그중 CL-UI 표 캡처에서 바뀐 값이 제대로 보이는 것을 확인했습니다. 「완료」에 프레임 3개를 함께 보냈습니다.\n- 이 프레임들을 쓰는 프로토타입은 없어서 맞출 것이 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "N765-R034",
+  "case": "",
+  "takeover": null
+}

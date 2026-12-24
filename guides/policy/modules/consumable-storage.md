@@ -19,8 +19,8 @@ Prep 시스템(Sample Preparation)이 쓰는 Consumable · Reagent를 담은 Con
 
 ## 특성 · 제약
 
-1. Sample Trolley 한 대에 Consumable Trolley 여러 대를 구성할 수 있음 (POL-LOD-001 규칙 3)
-2. Run 중에도 언제든 빼고 새 Trolley를 바로 도킹할 수 있음. 쓰던 품목은 새 Trolley 1F 빈 Tray로 돌아옴 (POL-LOD-001 규칙 4, POL-MAT-007 규칙 10)
+1. Sample Trolley 한 대에 Consumable Trolley 여러 대를 구성할 수 있음. 대수 · 투입 순서는 장비 제어 시스템의 DWP 배치 계획으로 정해짐 (POL-LOD-001 규칙 3, POL-MAT-007 규칙 2, DS-0068)
+2. Trolley에 배정된 DWP가 끝나면 PK/IC를 뺀 품목이 그 Trolley 1F 빈 Tray로 돌아오고, 반환 완료 알림 뒤 다음 Trolley가 필요하면 교체 알림이 뜸. PK/IC는 Run이 끝나야 마지막 Consumable Trolley로 돌아옴 (POL-LOD-001 규칙 4, POL-MAT-007 규칙 10, DS-0068)
 3. Consumable Trolley가 도킹되지 않았거나 도킹했는데 읽은 Consumable 데이터가 없을 때, 또는 도킹된 Consumable Trolley 1층에 Tray가 없을 때 Run 준비로 넘어가지 않음 (POL-SMP-007 규칙 2, DS-0023)
 4. Prep 시스템은 만료 Reagent를 쓰지 않고 Trolley로 반환함 (Dx는 자동 폐기) (POL-SMP-007 규칙 3)
 5. 다 쓰지 않은 품목은 Trolley로 반환됨. Tip · Stool Swab은 쓴 것을 버리고 남은 것만, Tub · Tube · PK Tube · IC는 쓴 것도 남은 것과 함께 반환됨. Tub를 뺀 나머지를 다시 쓰려면 사용자가 쓴 것을 폐기하고 다시 구성함 (POL-INV-004 규칙 5)

@@ -48,6 +48,7 @@ replaced_by:
 14. Required Quantity 버튼은 Instrument 스케줄에 따라 이 Storage(Index)에 필요한 수량을 보여 주며, 적재를 막지 않음.
 15. MB Tube Storage는 MB Tube를 5개까지 넣음. 원래 10칸이지만 Buffer Cartridge 입고 단위(5)에 맞춰 남은 5칸의 입구를 막아 씀 (MT-20260819-01, MT-20260820-01).
 16. Dx Storage의 칸 수는 장비 모델에 따라 다름(표준형은 기본 개수, 맞춤형은 최대 개수. 예: DWP 5칸 · 6칸). 칸 수는 하드웨어에서 관리하고, 화면은 장비가 올려 주는 값을 그대로 보여 줌 (MT-20260819-01, MT-20260820-01).
+17. MB Tube(DXI-03) · Buffer Cartridge(DXI-04) · PCR Reagent(DXI-06 PCR box 용 Socket)는 Storage에서 꺼낸 뒤 일부 사용된 잔여 품목도 다시 적재할 수 있음(사용 정보(잔여량 · 사용 횟수)는 L-IOS가 관리해 장비로 보냄). 그 밖의 Consumable · Reagent(DWP · Spin Tip(DXI-02), Tip · PCR Plate(DXI-05), MM Tube(DXI-06 MM Tube 용 Socket) 등)는 사용 이력이 없는 신규 품목만 적재하며, 사용 이력이 있는 항목을 스캔하면 Alert를 보여 주고 적재하지 않음. 사용 이력은 장비 · L-IOS가 가진 사용 정보로 판단함. Alert 번호 · 문구는 화면 반영 때 정함 (DS-0067).
 
 ## 예외
 
@@ -61,6 +62,7 @@ replaced_by:
 - 2026-11-03 사용자 답변 (MS6-a)
 - DS-0043 (2026-12-04 결정): MB Tube · Tip/PCR Plate Storage의 「모두 제거」 [Remove]
 - DS-0044 (2026-12-04 결정): 변경 없음 · [Done] 비활성으로 닫으면 저장 · Toast 없이 돌아감 (LI-TSS-DXI-01 ~ 06 [Done] 「※ 추가 정책」대로), `alert/toast-catalog-ms.csv` MS_Toast_015
+- DS-0067 (2026-12-24 결정, 고객 · 회의): MB Tube · Buffer Cartridge · PCR 시약만 잔여 품목 재적재 허용, 그 밖은 사용 이력 없는 신규만 적재 (씨젠 시스템 운영 정책서 3.8)
 
 ## 변경 이력
 
@@ -72,3 +74,4 @@ replaced_by:
 | | 2026-12-04 | 규칙 12: MB Tube Storage · Tip/PCR Plate Storage에도 [Remove]를 두되 위치를 고르지 않고 MS_Confirm_028로 모든 항목 제거(카운팅 모두 차감, [Done] 때 반영). alerts에 MS_Confirm_028 | DS-0043 |
 | | 2026-12-04 | 규칙 13 · summary: 변경 사항이 없거나 [Done]이 비활성인 채 닫으면 저장하지 않고 돌아가며 MS_Toast_015를 보이지 않음 | DS-0044 |
 | | 2026-12-23 | 규칙 7: MM Tube 용 Socket은 만료 · 폐기를 확인하지 않음을 더함. 규칙 11: 순서 안내 Toast를 화면별 번호(MS_Toast_013 · 014)와 카탈로그 문구로 고침 | 작업방 `Page 70`(2026-12-23 AS IS 화면 정의서) LI-TSS-DXI-06 1 Case 2 · 3, `alert/toast-catalog-ms.csv` |
+| | 2026-12-24 | 규칙 17 추가: MB Tube · Buffer Cartridge · PCR Reagent만 꺼낸 뒤 일부 사용된 잔여 품목 재적재 허용, 그 밖의 Consumable · Reagent는 사용 이력이 있으면 Alert를 보여 주고 적재하지 않음(Alert 번호는 화면 반영 때 정함) | DS-0067 |

@@ -1,0 +1,42 @@
+{
+  "id": "brex-gram-2_R058",
+  "kind": "request",
+  "team": "cureca",
+  "status": "완료",
+  "at": "2026-12-24T11:34:30+09:00",
+  "createdAt": "2026-12-24T11:31:06+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "reqId": "R058",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "pageId": "4397:17867",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "C1) Add new로 할 경우 규칙에 안맞아?\nC2) 뭘 확인해야 하는데? Standard Tube/Tub 툴팁 유지해.\nC3) 한국어 번역까지 같이 진행하고 최대한 기존 언어셋 DB에 있는 어투, 어체, 표현 활용해서 번역해.",
+  "note": "R057 확인 C1 ~ C3에 답하고, 언어셋 원본에 툴팁 유지와 한국어 표현 맞춤을 반영했습니다(Figma는 고치지 않음).\n작업규칙 CURECA 작업규칙 「그 밖(언어셋)」대로 처리 · 언어셋 원본 `language-set/db/material-setup.md` · 항목 이력 3줄\n\n**[C1 답] `Add new`는 규칙에 맞지 않습니다**\n- 작업규칙의 공통 글자 규칙(flow/3-design.md 마침 점검 C15 · Common UX 4장)에서 **버튼은 단어마다 첫 글자 대문자**입니다. 그래서 `Add New`가 맞습니다.\n- 언어셋에도 `Add New`(LID-MAS-018)가 이미 있고 다른 화면 7곳과 안내 문구 `[Add New]`가 같은 표기를 씁니다. `Add new`로 두면 새 ID를 따로 만들어야 하고 화면끼리 표기가 갈립니다.\n- 그래서 R057에서 UX 화면(LI-TSS-PSI-LCR-01-04)의 버튼 글자를 `Add New`로 고쳐 달라고 했습니다. UI 디자인(옛 이름 LI-TSS-PSI-LCR-01-03 프레임)에도 `Add new`가 2곳 있습니다.\n\n**[C2 답] UX와 UI 디자인이 다른 곳을 알려 드린 것입니다**\n- 언어셋은 UX 화면설계서 기준이라, UI 디자인에만 있는 글자는 언어셋에 넣지 않았습니다. UI 디자이너가 맞춰야 할 곳은 이렇습니다.\n  - 상태 배지 `Returned` · `Loading` → UX는 `Completed` · `Preparing`(Q2 답)\n  - 표 머리 `Consumable And Reagent` → UX는 `Consumable and reagent`\n- **Standard Tube/Tub 툴팁은 답대로 유지합니다**: 지웠던 LID-MAS-107을 다시 「사용」으로 바꾸고 화면을 LI-TSS-PSI-LCR-01-04(Tray 적재 화면, UI에서 같은 화면에 있음)로 옮겼습니다.\n\n**[C3 답] 한국어 번역**\n- 새 줄 14개의 한국어는 R057 때 채워 두었습니다. 이번에 기존 DB 표현과 하나씩 대조했습니다.\n- 기존 DB는 Guide를 모두 「안내」로 번역합니다(STEP 1. Guide → 1단계 안내 · Process Guide → 프로세스 안내 · handling guide → 사용 안내). 그래서 아래 2줄을 고쳤습니다.\n  - LID-MAS-505 Loading Guide: 장착 가이드 → **장착 안내**\n  - LID-MAS-506 Basic Guide: 기본 가이드 → **기본 안내**\n- 나머지 줄은 기존 표현과 같아서 그대로 두었습니다.\n  - Load → 장착 / Scan the … → … 스캔 / 및 / … 상태 / Qty → 수량 / Load materials → Material 장착(LNB 메뉴와 같음)\n  - Trolley · Tray · Standard Tube처럼 영어로 두는 말도 기존 DB와 같습니다.\n\n**[한 일]**\n- `language-set/db/material-setup.md`\n  - LID-MAS-107 삭제 → 사용, CID LI-TSS-PSI-LCR-01-04\n  - 505 · 506 한국어 수정\n  - 머리말 행 수: 사용 397 · 삭제 53\n- `language-set/README.md`: 메뉴 표 행 수를 같게 맞춤\n- `db/history.md` 항목 이력 3줄\n  - LID-MAS-107 `추가`(삭제 줄을 다시 씀)\n  - 505 · 506 `번역 수정 (Korean)`\n\n**[확인 필요]**\n- C1 새 줄의 검증 상태는 그대로 `AI 번역`(법인 검토 전)입니다. README 규칙에는 한국어를 언어셋 담당자 · 법인이 채우게 되어 있지만, 요청대로 Claude가 번역했습니다.\n\n규칙 점검: language-set/README.md 「고치는 법」대로 원본과 항목 이력을 함께 고침(삭제 → 사용은 `추가`, 근거에 삭제 줄을 다시 씀)\n작업 기준: basis 2026-12-24 11:35 · 작업규칙 CURECA 작업규칙 @원본 · 정책서 없음 · UX가이드 없음 · 기준데이터 기준데이터 (glossary) · 화면 정의서 없음",
+  "shot": "",
+  "shots": [],
+  "images": [],
+  "frames": [],
+  "marks": [],
+  "ask": null,
+  "replies": [],
+  "raws": [
+    {
+      "at": "2026-12-24T11:34:39+09:00",
+      "text": "R058을 「완료」로 바꿨습니다. R057에서 남긴 확인 C1~C3에 답하고, 언어셋 원본에서 3줄을 고쳤습니다. Figma는 고치지 않아서 캡처와 `frames`는 없습니다.\n\n**C1 · `Add new`로 두면 규칙에 맞지 않습니다**\n- 작업규칙의 공통 글자 규칙에서 버튼은 단어마다 첫 글자를 대문자로 써야 해서 `Add New`가 맞습니다.\n- 언어셋에도 `Add New`(LID-MAS-018)가 이미 있고, 다른 화면들과 안내 문구 `[Add New]`가 같은 표기를 씁니다.\n- UI 디자인 프레임 2곳에도 아직 `Add new`가 남아 있다고 note에 적었습니다.\n\n**C2 · R057에서 확인해 달라고 한 것은 UX와 UI 디자인이 다른 곳입니다**\n- 상태 배지는 UI가 `Returned` · `Loading`, UX가 `Completed` · `Preparing`입니다.\n- 표 머리는 UI가 `Consumable And Reagent`, UX가 `Consumable and reagent`입니다.\n- 언어셋은 UX 기준이라 이 두 곳은 UI 디자이너가 맞추면 됩니다.\n- Standard Tube/Tub 툴팁은 요청대로 유지했습니다. R057에서 삭제했던 LID-MAS-107을 다시 「사용」으로 바꾸고, 쓰는 화면을 Tray 적재 화면(LI-TSS-PSI-LCR-01-04)으로 바꿨습니다.\n\n**C3 · 한국어 번역**\n- 새 줄 14개의 한국어는 R057 때 이미 채워져 있었고, 이번에 기존 DB 표현과 하나씩 대조했습니다.\n- 기존 DB는 Guide를 모두 「안내」로 번역해서 2줄을 고쳤습니다.\n  - Loading Guide: 장착 가이드 → 장착 안내\n  - Basic Guide: 기본 가이드 → 기본 안내\n- 나머지 12줄은 기존 표현과 같아 그대로 두었습니다(Load → 장착, Qty → 수량 등).\n\n**고친 파일**\n- `material-setup.md`: 위 3줄을 고쳤고, 행 수는 사용 397 · 삭제 53입니다. 실제 개수와 맞는지 확인했습니다.\n- `language-set/README.md`: 메뉴 표 행 수를 같게 맞췄습니다.\n- `db/history.md`: 항목 이력 3줄을 더했습니다.\n\n새 줄 번역은 아직 법인 검토 전 상태(`AI 번역`)입니다. 언어셋 규칙에는 한국어를 언어셋 담당자 · 법인이 채우게 되어 있는데, 이번에는 요청대로 Claude가 번역했다고 note의 「확인 필요」에 적었습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": null,
+  "uid": "WBAH-R058",
+  "case": "",
+  "takeover": null
+}

@@ -6,8 +6,8 @@ title: Assay Pack File Details
 path: Setting > Assay Pack Setting > Assay Pack File Details
 type: Popup
 version: 0.4.0
-date: 2026.10.22
-author: 이상헌
+date: 2026.12.24
+author: 최고관리자
 client_mode: []
 user_type: [Service]
 policies: [POL-TST-008, POL-TST-010]
@@ -55,19 +55,19 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 **2-1  다른 Row의 Details**
 - 동작
   - 선택 시 패널 내용 변경
-  - <span style="color:red">Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)</span>
+  - Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)
 
 **3  File Details**
 - 정의
   - 파일 종류별 JSON 순서대로 Reagent 정보 노출 (파일당 Reagent 1개)
 - 노출 항목
-  - File Info : <span style="color:red">File Name</span>(확장자 제외), <span style="color:red">File Type</span>, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active
+  - File Info : File Name(확장자 제외), File Type, File Version, File Created Date/Time(YYYY-MM-DD hh:mm:ss), Active
   - Import Info : Registered Date/Time(YYYY-MM-DD hh:mm:ss), User ID(service)
   - Reagent 정보 : 파일 종류별 항목 (아래 「파일 종류별 노출 항목」)
 - Active(Active · Inactive 태그)
-  - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 <span style="color:red">미노출</span>(변경 불가)
+  - Master : 최신 버전 강제 활성(Active 고정), [Active] · [Inactive] 버튼 미노출(변경 불가)
   - Pretreatment · Extraction · PCR : 최신 버전 등록 시 최신 버전 자동 활성, [Active] · [Inactive]로 변경 가능
-  - 같은 Reagent(<span style="color:red">File Type</span> · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
+  - 같은 Reagent(File Type · Product Name 동일)은 1개만 활성, 다른 버전을 Active로 바꾸면 기존 활성 버전은 Inactive로 전환
   - 변경 후 하단 [Save] 선택 시 반영
 - 파일 종류별 노출 항목
   - Master : Product Name 「Master Info」, Test Group Info(표) → Sample Type Info(표) → Barcode Schema Info(스키마 탭 · 길이 · Expiration Date Segment 순서 · Segment 표) → Item Group Info(표) → PCR Reagent Socket Component Info(표 · Component ID · Type · Color Code)
@@ -90,7 +90,7 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
 **3-1  [닫기] 버튼**
 - 동작
   - 선택 시 패널 닫힘, [TI-STN-08] 목록으로 돌아가며 Row 활성화 해제
-  - <span style="color:red">Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)</span>
+  - Active · Inactive를 바꾸고 [Save] 없이 선택 시 바꾼 값 버림 (다시 묻지 않음)
 
 **4  [Delete] 버튼, [Save] 버튼**
 - [Delete] 버튼
@@ -104,10 +104,12 @@ figma: https://www.figma.com/design/etCQFF3CTf1EA6C79d4BBf/UX-AI-TEST?node-id=38
   - 활성화 조건
     - Default 비활성화
     - Active · Inactive를 바꾸면 활성화
+    - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능</span>
+    - <span style="color:red">그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save] 버튼 비활성화 (Disabled)</span>
   - 동작
     - Active로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_029
     - Inactive로 바꾼 뒤 선택 시 Confirm 노출 : Confirm_030
-    - 확인 시 반영 <span style="color:red">(Confirm_029의 [Activate]는 Toast 미노출)</span>
+    - 확인 시 반영 (Confirm_029의 [Activate]는 Toast 미노출)
 - 정책 참고 : POL-TST-008
 
 ## 케이스

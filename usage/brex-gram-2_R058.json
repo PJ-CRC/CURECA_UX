@@ -1,0 +1,36 @@
+{
+  "id": "brex-gram-2_R058",
+  "kind": "request",
+  "reqId": "R058",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T11:34:32+09:00",
+  "from": "2026-12-24T11:31:08+09:00",
+  "by": "하승현",
+  "doneBy": "Claude",
+  "pc": "BREX_GRAM_2",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "Protocol Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "C1) Add new로 할 경우 규칙에 안맞아?\nC2) 뭘 확인해야 하는데? Standard Tube/Tub 툴팁 유지해.\nC3) 한국어 번역까지 같이 진행하고 최대한 기존 언어셋 DB에 있는 어투, 어체, 표현 활용해서 번역해.",
+  "models": {
+    "claude-opus-5-5": 27
+  },
+  "calls": 27,
+  "input": 52,
+  "cacheWrite": 88172,
+  "cacheRead": 1864762,
+  "output": 16716,
+  "total": 1969702,
+  "usd": 1.4129,
+  "status": "완료",
+  "workMin": 3.4,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "rev": "20261224-161116_brex-01",
+  "by": "서보경",
+  "at": "2026-12-24T16:11:16+09:00",
+  "note": "직접 수정(자동 기록): Preparing · Ready · In use 소모품 Trolley가 있으면 저장 · 추가 · 삭제 불가, 신규 얼럿 (규칙 12 추가), 규칙 11 조회 대상에 삭제([Delete]) 더함 / 규칙 3: 그 밖의 상태에서 [Edit] · [Copy] · [Modify] 버튼을 비활성화함을 덧붙임",
+  "base": "20261224-155313_brex-01-2",
+  "pc": "BREX_01",
+  "req": "",
+  "jobId": "",
+  "file": "tst/POL-TST-006.md",
+  "orig": true,
+  "auto": true,
+  "work": "J543"
+}

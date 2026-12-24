@@ -1,23 +1,29 @@
 # 논의 리스트
 
-> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-17
+> 항목 머리말에서 다시 만드는 보기입니다. 손으로 고치지 않습니다(`node/ds-list.js`). 마지막으로 만든 날: 2026-12-24
 
 각 줄: ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태
 
 ## 1. 결정 · 반영할 것
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0072](DS-0072.md) | 소모품 Trolley 목록(LCR-01-01)에 [Reset]을 둠 — Ready · Preparing만 Reset, Completed · In use는 Undocking 뒤, 상태 없으면 버튼 없음 | 내부 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0073](DS-0073.md) | 소모품 Trolley를 도킹하면 Ready → In use가 되고 Completed 전까지 In use를 유지하며, In use에서는 Undocking할 수 없음 | 고객 | POL-LOD-001, POL-MAT-007 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0074](DS-0074.md) | In use 소모품 Trolley에 필요 수량이 추가되면(부족 예상 · 부족 Event 알림이 뜬 때) Warning · Error 아이콘을 보여 줌 | 고객 | POL-MAT-007, POL-INV-003 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
+| [DS-0075](DS-0075.md) | 소모품 Trolley 상태값 Loading을 Preparing으로 바꿈 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
+| [DS-0076](DS-0076.md) | Required quantity 노출 수량 정의 — LCR-01-01은 적재되지 않은 항목 · 수량만, LCR-01-04는 In use면 추가된 필요 수량만 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
+| [DS-0078](DS-0078.md) | MS 소모품 Trolley 리뉴얼 화면 피드백 — Trolley name 체계, Guide는 팝업 하나로, Tray 5개 뒤 Add new 불가, STEP 4 [Done] | 고객 | POL-MAT-007, POL-MAT-002 | LI-TSS-PSI-LCR-01-03, LI-TSS-PSI-LCR-01-03-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 
 ## 2. 논의 중 · 고객
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 논의 중 |
-| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 논의 중 |
+없음
 
 ## 3. 논의 중 · 내부
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0080](DS-0080.md) | 소모품 구성이 있는 검체 Trolley를 고칠 때 — 수정 불가 · 리셋 Confirm(12-15 회의)과 다시 계산(12-17 개선안) 중 무엇으로 할지 | 내부 | POL-MAT-007, POL-MAT-006 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-03-02, LI-TSS-DXI-01, LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 논의 중 |
 
 ## 4. 결정 · 작업 중
 
@@ -25,7 +31,9 @@
 
 ## 5. 보류
 
-없음
+| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [DS-0079](DS-0079.md) | 적재 단계 화면을 Sample 적재처럼 적재 현황 중심으로 개편 (가이드는 팝업, 메인은 현황) — 다음 버전에 소모품 · DX 함께 | 고객 | POL-MAT-007, POL-LOD-002 | LI-TSS-PSI-LCR-01-03, LI-TSS-DXI | 2026-12-24 | 보류 |
 
 ## 6. 후속 확인 필요
 
@@ -33,7 +41,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [DS-0033](DS-0033.md) | Today’s Orders의 Orders는 검체 수로 셈 | 내부 | POL-SMP-009 | TI-DAS, LI-DAS, TI-ADS | 2026-12-01 | 종료 |
 | [DS-0040](DS-0040.md) | MS_Alert_001을 첫 스캔 · 완료 화면에도 둘지, 위치 스캔 전 항목 교체 때 Toast | 내부 | POL-MAT-005 | LI-TSS-PSI-SAM-01-01, LI-TSS-PSI-SAM-01-04, LI-TSS-PSI-SAM-02-01, LI-TSS-PSI-SAM-02-02, LI-TSS-PSI-SAM-02-03, LI-TSS-PSI-SAM-03-01, LI-TSS-PSI-SAM-03-02, LI-TSS-PSI-SAM-03-03 | 2026-12-03 | 종료 |
-| [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 종료 |
 | [DS-0052](DS-0052.md) | 계정 만들기에서 고를 수 있는 User Type — Service · Admin 모두 Admin · User (Service 계정은 1개, 새로 만들지 않음. 2026-12-13 다시 결정) | 내부 | POL-ACC-002 | TI-STN-05-01-P | 2026-12-13 | 종료 |
 | [DS-0054](DS-0054.md) | Service 계정의 User Type은 바꿀 수 없음 (2026-12-13 「마지막」 뺌) | 내부 | POL-ACC-002 | TI-STN-05-03-P | 2026-12-13 | 종료 |
 
@@ -41,6 +48,12 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 종료 |
+| [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
+| [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
+| [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 종료 |
+| [DS-0068](DS-0068.md) | STAT 운영 정책 논의 (DWP 배치 계획 기준 소모품 Trolley 구성 · 교체, STAT Storage용 소모품 Trolley 우선 투입) | 고객 | POL-MAT-007, POL-LOD-001, POL-LOD-003, POL-SMP-008 | LI-TSS-PSI-01, LI-TSS-DXI-01 | 2026-12-16 | 종료 |
+| [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
 | [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
@@ -58,6 +71,7 @@
 | [DS-0050](DS-0050.md) | Tube Setting 입력 값 조건(필수 항목 · 코드 중복 · 치수 범위)을 정책서에 정함 | 내부 | POL-TST-009 | TI-SVS-01, TI-SVS-01-P, LI-SVS-01, LI-SVS-01-P | 2026-12-08 | 종료 |
 | [DS-0049](DS-0049.md) | 정책서의 Run Report 메뉴 이름을 IA대로 「Run Report (Information > Run Report)」로 맞추고, Run Report 화면을 걸린 정책 cids에 더함 | 내부 | POL-COM-006, POL-SMP-004, POL-EVT-001 | TI-INF-03-01, TI-INF-03-02 | 2026-12-08 | 종료 |
 | [DS-0048](DS-0048.md) | Run Report Detail의 Module / Unit Current Run Run-time은 시간 · 분(h · m)으로 보여 줌 (POL-EQP-005 규칙 4 예외) | 내부 | POL-EQP-005 | TI-INF-03-02 | 2026-12-08 | 종료 |
+| [DS-0047](DS-0047.md) | STAT Sample을 「LIS에서 STAT 값으로 받은 Sample」로 고치고, STAT Storage에는 일반 Sample도 넣을 수 있게 정의를 바꿈 | 내부 | POL-SMP-008, POL-LOD-003, POL-SMP-004 | TI-INF-03-02, LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, LI-QUK | 2026-12-08 | 종료 |
 | [DS-0046](DS-0046.md) | T-IOS Language는 Profile > General에서 고르고 로그인한 계정의 T-IOS에만 적용함 (POL-COM-004) | 내부 | POL-COM-004 | TI-CPW-01-P, TI-STN-02 | 2026-12-07 | 종료 |
 | [DS-0045](DS-0045.md) | Samples Details · Protocol Info 화면을 Sample 상태 · Protocol 정책의 걸린 화면(cids)에 더함 | 내부 | POL-SMP-001, POL-TST-006, POL-TST-007, POL-SMP-007 | TI-SPT-01-01, LI-SPT-01-01, TI-SPT-01-02, LI-SPT-01-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-07 | 종료 |
 | [DS-0044](DS-0044.md) | Dx Storage를 변경 없이 닫으면 저장 · Toast 없이 돌아갈지 | 내부 | POL-LOD-002 | LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-04 | 종료 |

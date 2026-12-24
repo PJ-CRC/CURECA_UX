@@ -1,0 +1,178 @@
+{
+  "id": "brexui-macbookpro-2-local_R033",
+  "kind": "request",
+  "team": "stagora",
+  "status": "완료",
+  "at": "2026-12-24T15:56:14+09:00",
+  "createdAt": "2026-12-24T14:50:15+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "reqId": "R033",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "pageId": "4071:47303",
+  "frame": "",
+  "nodeId": "",
+  "type": "요청",
+  "layout": "",
+  "text": "이제 임상의에도 Seegene Viewer premium 와 동일 하게  날짜 및 숫자 기본 정책이 들어올꺼야\n  날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>\n  이걸 넣고 기존 디스크립션에 중복 내용 삭제 해야 할곳들 리스트 업 해줘",
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - 화면 19개에서 COMM-4-a와 겹치는 날짜 · 숫자 표기를 회색 취소선으로 지우고, 「*」 행에 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`를 넣었습니다(모두 다음 버전, 12/24).\n\n**고친 곳 (번호 = 지운 줄이 있는 항목)**\n- CL-REP v1.1 → 1.2 (1): 소수점 첫째 자리 · 둘째 자리 버림처리 · 천 단위 쉼표 줄 삭제\n- CL-REP v1.0 → 1.1 (2): 위와 같음\n- 우리 병원 리포트 - 공통 정의 (2/2) 1.2 → 1.3 (3): 「→ YYYY-MM-DD ~ YYYY-MM-DD」 삭제\n- CL-QSE 3.0 → 3.2 (1) (3.1): 기간 표기 · 「(천 단위 쉼표 처리)」 삭제\n- CL-QSE/Case7 0.7 → 3.2 (1): 「(천 단위 쉼표 처리)」 삭제\n- CL-QSE/Case9~10 2.4 → 3.2 · Case11 2.5 → 3.2 (#): 「$N,NNN$ 천 단위 쉼표」 · 「소수점 1자리까지 노출」 · 「$YYYY-MM-DD$ 날짜 표기」 삭제, 반올림 남김\n- CM-LOG ×2 4.9 · 1.8 → 5.0 (3) (5.3): 「YYYY-MM-DD HH:MM:SS (시/분/초)」 · 소수점 첫째 자리 · 「(0%도 0.0%로 표기)」 · 쉼표 줄 삭제, 「24시간제」 · 반올림 남김\n- CM-LOG/Case1 1.5.1 → 5.0 (6.3.3) (6.3.6): 소수점 첫째 자리 · 쉼표 줄 삭제\n- CL-GSR ×2 0.3 → 0.4 (1-1) · CL-GSR-EAP 0.2 → 0.3 (1-1): 「표기 : YYYY-MM-DD」 삭제\n- CL-GSR-01 · CL-LSR 0.1 → 0.2 (3.2)(3.5) · (1)(5): 검체 접수일 형식 · 검출률 소수점 줄 삭제\n- CL-UI-01-LP v0.1 → v0.3 (4.1)(4.2) · CL-UI-01-LP-02 v0.1 → v0.3 (1)(3.1)(3.2): 「$YYYY-MM-DD$」 표기 줄 삭제\n- Negative&Positive / Print 3 0.1 → 0.2 (2)(3)(4-1)(5.1.2)(6)(6.1)(6.2) · Positive / Print 6 0.5 → 0.6 (2)(3-1): 날짜 · 기간 · 퍼센트 소수점 · <0.1% 줄 삭제\n\n**표시 (10-13-1)**\n- 고친 행: 제목 아래 빨간 안내 `[v버전_12/24 : 날짜 · 숫자 표기 중복 내용 삭제 (COMM-4-a 참고)]` + 배경 #FF0000 10%\n- 「*」 행: 헤더 아래 새로 만듦(15개 화면) · 이미 있는 「*」 행 끝에 「참고」 블록 추가(CM-LOG ×2 · CL-GSR-01 · CL-LSR), 안내 `[v버전_12/24 : 날짜 및 숫자 기본 정책 참고 추가]`, 참조 줄 굵게 · `<Common UX (COMM-4-a)>`에 밑줄과 같은 파일 Common UX 페이지 COMM-4-a 링크\n- 헤더 Ver · Date: 위 버전 · 2026.12.24 (CL-UI 두 화면은 기존 표기대로 v0.3 · 2026-12-24)\n- 화면 옆 라벨 19개: 마지막 라벨 아래에 `v버전 update : 12/24` / `[*] 날짜 및 숫자 기본 정책 참고 추가` / `[번호] 날짜 · 숫자 표기 중복 내용 삭제`, 앞 라벨과 다른 색\n- Revision History 8행: CL-QSE 묶음 v3.2(CL-QSE · Case7 · Case9~10 · Case11) · CM-LOG 묶음 v5.0(CM-LOG · CM-LOG Case1) · CL-UI 묶음 v0.3(LP · LP-02), 요청인 유병규, 컨펌 요청 · 통합 공유 `-`\n- 프레임 높이: CM-LOG ×2 1644 → 1804\n\n**[확인 필요]**\n- C1 CL-REP · 공통 정의 · CL-GSR · CL-GSR-EAP · CL-GSR-01 · CL-LSR · Print 줄은 Revision History 표가 없어 행을 남기지 못했습니다(라벨 · 안내 · 헤더만). 표가 필요하면 알려 주세요\n- C2 컨펌 요청 필요 - Revision History 컨펌 요청 · 통합 공유 칸은 `-`로 두었습니다\n- C3 Case 화면(Case7 · Case9~10 · Case11 · CM-LOG/Case1)의 헤더 Ver를 묶음 버전(3.2 · 5.0)으로 맞췄습니다(예전 Ver는 화면마다 달랐음)\n- C4 캡처는 Figma 토큰이 없어 대표 화면 12개만 Claude가 올렸습니다(frames 최대 12개). CL-QSE/Case7 · Case11 · CM-LOG(예전 줄) · CL-GSR(-2930) · CL-LSR · Print 3 · Print 6은 Workbench에서 「캡처 받기」를 눌러 주세요\n\n[참고]\n- 고치지 않은 것: 초 없는 일시 줄(Q3 그대로 둠), 정렬 줄(Q4), 화면 문구 틀(CM-LOG (2) 「지난 $1주$ (…)」 등), Ct value · 주차 · 반올림 기준\n- CL-TRE: 지울 줄은 프레임 밖에 가려진 예전 패널에만 있어 고치지 않음\n- 언어셋: 디스크립션만 바뀌어 UI 문구 변경 없음 → 반영할 것 없음 / 디자이너 전달 필요 없음\n- 라벨 컴포넌트(`ver`)는 변형마다 안쪽 글 이름이 달라 채우기 작업(fill)으로 넣을 수 없어 기존 라벨을 복제해 고쳤고, 새 「*」 행도 링크가 필요해 같은 패널의 Description 행을 복제해 use_figma로 만들었습니다\n\n규칙 점검: 1-3(고른 줄만 반영) · 8장 Common UX 참조(대상 : <Common UX (COMM-x-x)>, 같은 파일 링크 · 밑줄) · 10장 7 · 11장(Common UX에 있는 규칙은 참조만, 반올림 · 초 미노출 등 화면 예외는 남김) · 10-13-1 안내 · 배경 · 취소선 · 라벨 · Revision History · 헤더 / 화면 나눠 그리기 안 함 - 같은 스크립트로 화면마다 바꿀 것이 적고 Revision History(공용 틀)를 함께 고침\n작업 기준: basis 2026-12-24 16:30 · 작업규칙 STAgora 작업규칙 @지금 본문 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R033.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033.jpg",
+      "nodeId": "40004918:68508",
+      "frame": "CL-REP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-2.jpg",
+      "nodeId": "40004918:70967",
+      "frame": "CL-REP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-3.jpg",
+      "nodeId": "40004918:134474",
+      "frame": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-4.jpg",
+      "nodeId": "40013115:121938",
+      "frame": "CL-QSE"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-5.jpg",
+      "nodeId": "40014577:136543",
+      "frame": "CL-QSE/Case9~10"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-6.jpg",
+      "nodeId": "40019501:179243",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-7.jpg",
+      "nodeId": "40017334:165783",
+      "frame": "CM-LOG/Case1"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-8.jpg",
+      "nodeId": "40013410:141489",
+      "frame": "CL-GSR"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-9.jpg",
+      "nodeId": "40013410:140630",
+      "frame": "CL-GSR-01"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-10.jpg",
+      "nodeId": "40013416:133148",
+      "frame": "CL-GSR-EAP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-11.jpg",
+      "nodeId": "40016212:200073",
+      "frame": "CL-UI-01-LP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R033-12.jpg",
+      "nodeId": "40016682:168591",
+      "frame": "CL-UI-01-LP-02"
+    }
+  ],
+  "images": [],
+  "frames": [
+    {
+      "nodeId": "40004918:68508",
+      "name": "CL-REP"
+    },
+    {
+      "nodeId": "40004918:70967",
+      "name": "CL-REP"
+    },
+    {
+      "nodeId": "40004918:134474",
+      "name": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "nodeId": "40013115:121938",
+      "name": "CL-QSE"
+    },
+    {
+      "nodeId": "40014577:136543",
+      "name": "CL-QSE/Case9~10"
+    },
+    {
+      "nodeId": "40019501:179243",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "40017334:165783",
+      "name": "CM-LOG/Case1"
+    },
+    {
+      "nodeId": "40013410:141489",
+      "name": "CL-GSR"
+    },
+    {
+      "nodeId": "40013410:140630",
+      "name": "CL-GSR-01"
+    },
+    {
+      "nodeId": "40013416:133148",
+      "name": "CL-GSR-EAP"
+    },
+    {
+      "nodeId": "40016212:200073",
+      "name": "CL-UI-01-LP"
+    },
+    {
+      "nodeId": "40016682:168591",
+      "name": "CL-UI-01-LP-02"
+    }
+  ],
+  "marks": [],
+  "ask": null,
+  "replies": [
+    {
+      "at": "2026-12-24T15:36:38+09:00",
+      "by": "유병규",
+      "q": "Q1 ~ Q5에 답해 주세요",
+      "text": "Q1: 진행\nQ2: 두 벌 모두 고침\nQ3: 시간은 Locale 정책 없어, 날짜까지만 Locale 적용 할꺼야. 너의 의견을 알려줘\nQ4: 정렬 줄은 모두 남김\nQ5: 화면 맨 위에 「*」 행을 새로 만들어 넣음\n「둘째 자리에서 버림처리」도 삭제 해줘"
+    },
+    {
+      "at": "2026-12-24T15:43:47+09:00",
+      "by": "유병규",
+      "q": "Q3 ~ Q6에 답해 주세요",
+      "text": "Q3: 그대로 둠 (초 미노출은 화면 예외)\nQ6: 모두 다음 버전으로 올림 (다른 화면 날짜는 그대로)"
+    }
+  ],
+  "raws": [
+    {
+      "at": "2026-12-24T15:25:45+09:00",
+      "text": "R033은 계획 단계에서 「보류」로 두었습니다. 요청에 계획 먼저(`planFirst`)가 켜져 있고, 작업규칙 1-3에 따라 SB(화면설계서)는 영향도 목록에서 사람이 고른 줄만 고칠 수 있어서입니다. Figma는 읽기만 했고 고친 곳은 없습니다.\n\n- **기준:** 이 파일 Common UX 페이지에 있는 COMM-4-a(Data Notation Rules v2.1)입니다. 날짜 · 일시 · 기간 형식, 퍼센트 소수점, 수량 쉼표, 0과 값 없음(-), 질병군 · 검사 항목 · 분석체 알파벳 순, Locale을 다룹니다.\n- **찾은 것:** 작업 페이지 디스크립션 행 1,748개를 훑어 날짜 · 숫자 · 정렬 표기가 있는 96행(화면 44개)을 찾았습니다. 페이지에 COMM-4-a를 이미 참조한 곳은 없었습니다.\n- **목록 (note):**\n  - C1~C20은 COMM-4-a와 같은 내용이라 지울 후보입니다(CL-REP, CL-TRE, CL-QSE, CM-LOG, CL-GSR, CL-UI-01-LP 등).\n  - C21~C30은 알파벳 정렬 줄입니다. 정렬 대상이 질병군 · 검사 항목 · 분석체일 때만 COMM-4-a와 겹칩니다.\n  - 반올림 · 버림 기준, 주차 표기, 툴팁 · msg 문구 틀, Ct value처럼 COMM-4-a에 없는 내용은 고치지 않는 쪽으로 따로 적었습니다.\n- **반영 방법(계획):** 고른 줄은 회색 취소선으로 남깁니다. 그 화면 참고에는 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`를 넣고, 같은 파일의 COMM-4-a 프레임으로 링크를 겁니다. 업데이트 표시는 작업규칙 10-13-1대로 합니다.\n- **예상:** 화면 약 38개, 약 $21, 약 41분입니다(이 팀 기록 23건 기준).\n- **질문 5개 (`ask`):**\n  1. 이 계획대로 진행할지\n  2. 같은 이름 화면이 두 벌인 곳(CM-LOG, CL-GSR, CL-GSR-01, CL-REP, CL-MYP, 종합 트렌드)을 어느 쪽 고칠지\n  3. 초가 없는 일시(`YYYY-MM-DD HH:MM`)를 어떻게 할지 — COMM-4-a에 없는 형식이라 화면 예외로 그대로 두는 쪽을 추천했습니다.\n  4. 알파벳 정렬 줄도 지울지\n  5. 「*」 행이 없는 화면에는 참고를 어디에 넣을지\n\n언어셋은 디스크립션만 바뀌어 반영할 것이 없습니다. 적용된 정책서(로컬 서버 정책)는 임상의 화면과 관계가 없습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-24T15:42:15+09:00",
+      "text": "R033은 다시 「보류」로 두었습니다. 묶음마다 버전 · 날짜 사정이 달라 확인이 하나 더 필요해서, Figma는 아직 고치지 않았습니다.\n\n받은 답(Q1 진행, Q2 두 벌 모두 고침, Q4 정렬 줄 남김, Q5 새 「*」 행 추가, 「둘째 자리에서 버림처리」도 삭제)으로 반영할 화면 19개를 정했습니다.\n\n목록에서 바뀐 것:\n- **CL-TRE (C4)**: 지울 줄은 프레임 밖에 가려진 예전 패널에만 있습니다. 지금 패널에는 초 없는 일시 줄만 있어 Q3 답에 따라 정합니다.\n- **두 번째 「CL-GSR-01」**: 같은 화면 두 벌이 아니라 헤더 CID가 CL-LSR(재단용 GMCS 리포트)인 다른 화면이었습니다. 겹치는 내용이 같아 함께 고칩니다.\n\n다시 올린 질문 2개:\n- **Q3 (초 없는 일시)**: 날짜 부분은 COMM-4-a(Locale), 시간 hh:mm도 COMM-4-a와 같습니다. 다른 점은 초를 보이지 않는 것뿐이고, 이는 화면 예외라 그 줄은 그대로 두자고 추천했습니다.\n- **Q6 (버전 · 날짜)**: 작업규칙대로 하면 요청 밖 화면의 날짜도 바뀌어서 여쭸습니다.\n  - CM-LOG는 통합 공유 전인 v4.9에 합치게 되어, 다른 v4.9 화면 9개 날짜도 12/24로 바뀝니다.\n  - CL-QSE는 v3.1이 이미 공유되어 v3.2 새 버전입니다.\n  - CL-UI는 공유 전인 v0.2에 합치게 되어, CM-LOG-PP 날짜도 바뀝니다.\n  - CL-REP · CL-GSR · Print 묶음은 Revision History 표가 없어 공유 여부를 알 수 없습니다.\n\n다음 차례에 쓰려고 이 파일의 디스크립션 행 · 라벨 · Revision History 구성을 `projects/393XDP8GBCINDUZfpEGRcW/components.md`에 적어 두었습니다.",
+      "cut": false
+    },
+    {
+      "at": "2026-12-24T15:56:31+09:00",
+      "text": "R033을 「완료」로 닫았습니다. 화면 19개에서 COMM-4-a와 겹치는 날짜 · 숫자 표기 줄을 회색 취소선으로 지웠고, 각 화면 「*」 행에 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`를 넣었습니다.\n\n- **고친 내용:**\n  - 15개 화면은 헤더 아래에 「*」 행을 새로 만들었습니다. 이미 「*」 행이 있던 CM-LOG ×2 · CL-GSR-01 · CL-LSR은 그 행 끝에 「참고」를 붙였습니다.\n  - `<Common UX (COMM-4-a)>`에는 밑줄과 이 파일 Common UX 페이지의 COMM-4-a 링크를 걸었습니다. 다른 페이지 노드로 바로 거는 링크는 Figma가 받지 않아, 그 프레임 주소(URL) 링크로 걸었습니다.\n  - 「둘째 자리에서 버림처리」도 지웠습니다. 반올림 기준은 COMM-4-a에 없어 남겼습니다.\n- **버전 (Q6 답대로 모두 다음 버전, 12/24):**\n  - CL-QSE 묶음 v3.2, CM-LOG 묶음 v5.0, CL-UI 묶음 v0.3입니다.\n  - Revision History 표가 없는 화면은 헤더 Ver를 +0.1 했습니다.\n  - Case 화면(CL-QSE/Case7 · Case9~10 · Case11 · CM-LOG/Case1)은 헤더 Ver를 묶음 버전(3.2 · 5.0)에 맞췄습니다. 예전에는 화면마다 달랐습니다.\n- **업데이트 표시 (작업규칙 10-13-1):**\n  - 고친 행마다 빨간 안내와 배경, 화면 옆 라벨 19개를 넣었습니다.\n  - Revision History는 표가 있는 세 묶음에만 8행을 넣었습니다. CL-REP · CL-GSR · Print 묶음은 표가 없어 행을 남기지 못했습니다.\n  - 헤더 Ver/Date를 바꿨고, CM-LOG ×2는 프레임 높이를 1644 → 1804로 늘렸습니다.\n- **고치지 않은 것:** 초 없는 일시 줄(Q3), 정렬 줄(Q4), CM-LOG (2)의 「지난 $1주$ (…)」 같은 화면 문구 틀은 그대로 두었습니다. CL-TRE는 지울 줄이 프레임 밖에 가려진 예전 패널에만 있어 고치지 않았습니다.\n- **도구:** 라벨과 새 「*」 행은 채우기 작업(fill)으로 넣을 수 없었습니다. 라벨 컴포넌트는 변형마다 안쪽 글 이름이 다르고, 「*」 행에는 링크가 필요해서입니다. 그래서 기존 라벨과 행을 복제해 use_figma로 고쳤습니다.\n- **캡처:** Figma 토큰이 없어 대표 화면 12장만 올렸습니다(`frames` 최대 12개). 나머지 7개(CL-QSE/Case7 · Case11 · 예전 CM-LOG · 두 번째 CL-GSR · CL-LSR · Print 3 · Print 6)는 Workbench에서 「캡처 받기」를 눌러야 합니다.\n\nnote에 남긴 확인 필요:\n- 표가 없는 묶음에도 Revision History가 필요한지\n- 컨펌 요청 · 통합 공유 칸은 사람이 해야 해서 `-`로 두었습니다(컨펌 요청 필요)\n- 나머지 7개 화면 캡처\n\n언어셋은 UI 문구가 바뀌지 않아 반영할 것이 없고, 갱신이 필요한 프로토타입도 없습니다.",
+      "cut": false
+    }
+  ],
+  "work": "",
+  "handoff": null,
+  "prevNote": {
+    "at": "2026-12-24T15:41:54+09:00",
+    "text": "작업규칙 STAgora 작업규칙대로 처리 - 답(Q1 진행 · Q2 두 벌 모두 · Q4 정렬 남김 · Q5 새 「*」 행 · 버림처리도 삭제)을 받아 반영할 곳을 확정했습니다. 버전 · 날짜를 정해야 해서 Figma를 고치기 전에 한 번 더 여쭙니다.\n\n**반영할 화면 (19개)**\n- 줄 삭제(회색 취소선) + 새 「*」 행에 `날짜 및 숫자 기본 정책 : <Common UX (COMM-4-a)>`(같은 파일 COMM-4-a로 링크)\n  - CL-REP ×2 (C1 · C2, 「둘째 자리에서 버림처리」까지 삭제) · 우리 병원 리포트 - 공통 정의 (2/2) · CL-QSE · CL-QSE/Case7 · CL-QSE/Case9~10 · CL-QSE/Case11 · CM-LOG/Case1 · CL-GSR ×2 · CL-GSR-EAP · CL-UI-01-LP · CL-UI-01-LP-02 · Negative&Positive / Print 3 · Positive / Print 6\n- 이미 있는 「*」 행에 참고 추가: CM-LOG ×2 · CL-GSR-01 ×2\n- 반올림 기준(CM-LOG · CL-QSE)은 COMM-4-a에 없어 남김\n\n**[참고] 목록에서 바뀐 것**\n- C4 CL-TRE: 지울 줄 「표기: YYYY-MM-DD~YYYY-MM-DD」는 프레임 밖에 가려진 예전 패널(Ver 1.2)에만 있고, 지금 패널(Ver 1.9)에는 초 없는 일시 줄만 있어 Q3에 따라 정합니다\n- C15 「CL-GSR-01」(40013836:157637)은 같은 화면 두 벌이 아니라 헤더 CID가 CL-LSR(재단용 GMCS 리포트)인 다른 화면입니다. 내용이 같아 함께 고칩니다\n- C21 ~ C30 정렬 줄은 Q4대로 고치지 않습니다\n\n**Q3 의견 (초 없는 일시 YYYY-MM-DD HH:MM)**\n- 날짜만 Locale을 따르고 시간은 Locale이 없으니, 날짜 부분은 COMM-4-a(Locale)를 따르고 시간 부분은 COMM-4-a의 시간 표기(hh:mm)와 같습니다\n- 다만 COMM-4-a의 일시는 초까지(YYYY-MM-DD hh:mm:ss)라, 이 화면들이 「초를 보이지 않는다」는 것은 화면 예외입니다 → 그 줄은 남기는 것이 맞다고 봅니다(10장 11 「화면마다 다른 부분은 화면에 남김」)\n- 대신 날짜 형식을 화면에 고정해 적은 것처럼 보이지 않게, 「날짜 + 시간 HH:mm (초 미노출)」로 바꿔 쓰는 방법도 있습니다\n\n규칙 점검: 10-13-1 버전 단위(통합 공유 여부는 Revision History 「통합 공유」 칸) - 묶음마다 공유 여부가 달라 확인 요청 / 아직 Figma 고친 곳 없음\n작업 기준: basis 2026-12-24 15:50 · 작업규칙 STAgora 작업규칙 @지금 본문 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 glossary · 화면 정의서 UX-Kit(Component) 화면 정의서\n\n**[답해 주실 것]**\nQ3 초가 없는 일시 줄(CL-FAQ-02-01 · CL-FAQ-02-T · CL-TRE)은 어떻게 할까요?\n\n| 화면 (번호) | 지금 글 |\n| --- | --- |\n| CL-FAQ-02-01 (1) · /Case1 (3) | 문의 · 답변 날짜: YYYY-MM-DD HH:MM |\n| CL-FAQ-02-T (3.5) · /Case1 (3) | 표기 · 문의 일시: YYYY-MM-DD HH:MM |\n| CL-TRE (1) | 표기: YYYY-MM-DD HH:MM ~ YYYY-MM-DD HH:MM |\n\n  - 그대로 둠 (초 미노출은 화면 예외) (추천, COMM-4-a 일시는 초까지라 초를 빼는 것은 화면마다 다른 부분입니다 10장 11 .)\n      고르면: 이 화면들은 고치지 않습니다.\n  - 「날짜 + 시간 HH:mm (초 미노출)」로 바꿔 씀\n      고르면: 날짜 형식 부분만 취소선으로 바꾸고, 그 화면 「*」 행에 COMM-4-a 참고를 넣습니다.\n  날짜는 Locale을 따르고 시간은 Locale이 없다고 하셨습니다. 날짜 부분은 COMM-4-a, 시간 hh:mm도 COMM-4-a와 같고, 다른 것은 「초를 안 보임」뿐입니다.\n  근거: COMM-4-a · CL-FAQ-02-01 (1) · CL-FAQ-02-T (3.5) · CL-TRE (1)\nQ6 이번 수정의 버전 · 날짜를 어떻게 표시할까요?\n\n| 묶음 | 지금 최신 버전 | 작업규칙(10-13-1)대로 하면 |\n| --- | --- | --- |\n| CM-LOG ×2 · CM-LOG/Case1 | v4.9 (12/21, 통합 공유 전) | v4.9에 합침 → 다른 v4.9 화면 9개 날짜도 12/24로 |\n| CL-QSE · Case7 · Case9~10 · Case11 | v3.1 (10/30 통합 공유) | v3.2 새 버전 (12/24) |\n| CL-UI-01-LP · LP-02 | v0.2 (10/27, 통합 공유 전) | v0.2에 합침 → CM-LOG-PP v0.2 날짜도 12/24로 |\n| CL-REP ×2 · 공통 정의 · CL-GSR ×2 · CL-GSR-EAP · CL-GSR-01 · CL-LSR · Print 3 · Print 6 | Revision History 표 없음 (헤더 Ver만) | 공유 여부를 알 수 없음 |\n\n  - 작업규칙대로 (공유 전 버전에 합치고 그 버전 날짜를 모두 12/24로, 공유된 묶음은 다음 버전) (추천, 10-13-1 「같은 버전 안에서 다시 고친 내용」 · 「버전 올리기」 규칙입니다.)\n      고르면: 표의 오른쪽 칸대로 하고, Revision History가 없는 화면은 헤더 Ver를 다음 버전으로 올리고 라벨 · 안내만 남깁니다.\n  - 모두 다음 버전으로 올림 (다른 화면 날짜는 그대로)\n      고르면: CM-LOG v5.0 · CL-QSE v3.2 · CL-UI v0.3, 표 없는 화면은 헤더 Ver +0.1로 하고 이번에 고친 화면만 12/24로 표시합니다.\n  묶음마다 통합 공유 여부가 달라, 규칙대로 하면 이번 요청 밖 화면의 날짜까지 바뀝니다. 날짜를 12/24가 아닌 다른 날로 하려면 직접 입력 칸에 적어 주세요.\n  근거: Revision history 40019501:171497 · 40017900:175300 · 40017163:156061"
+  },
+  "uid": "N765-R033",
+  "case": "",
+  "takeover": null
+}
