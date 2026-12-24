@@ -50,3 +50,4 @@
 {"at":"2026-12-24T00:09:24.890Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"tab","page":"Work","tab":"worklogs","from":"Work","fromTab":"decisions","via":"tab"}
 {"at":"2026-12-24T00:48:14.559Z","pc":"brex-06","team":"cureca","sid":"my0uexgfjege","t":"click","page":"Work","tab":"worklogs","label":"홈 (BREX AI Run)","key":"","el":"a","area":"nav","to":"Home"}
 {"at":"2026-12-24T00:48:14.631Z","pc":"brex-06","team":"cureca","sid":"my0uexgfjege","t":"view","page":"Home","tab":"","from":"Work","fromTab":"worklogs","via":"nav"}
+{"at":"2026-12-24T01:38:35.453Z","pc":"brex-06","team":"cureca","sid":"my0w7oe5pb3x","t":"click","page":"Home","tab":"","label":"Figma Workbench","key":"","el":"a","area":"nav","to":"Figma_Workbench"}
