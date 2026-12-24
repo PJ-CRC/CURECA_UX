@@ -21,6 +21,7 @@ figma_page: Setting  Ⓛ / Ⓣ_As Is (3288:235028)
 # TI-STN-08-P Assay Pack File Details
 
 > 기존 화면(작업방 「Setting  Ⓛ / Ⓣ_As Is」 페이지, Ver 0.4.0)을 2026-11-26에 다시 옮긴 것입니다(처음 옮긴 날 2026-11-02, 2026-11-25에는 기존 작업방 파일에서 옮김). 디스크립션은 원문 그대로이며 정책 정리 전 내용입니다.
+> 2026-12-24 요청자 요청(Workbench R037)으로 4번 [Save] 버튼에 장비 통합 상태 조건 두 줄(빨간 글)을 더했습니다. 「Assay Pack  Setting_asis(완료)」 페이지(3763:95612 · 3763:96123)와 같은 글입니다.
 
 - T/L 차이: T-IOS만 Active·Inactive 변경과 [Save], [Delete]
 - 호출하는 화면: 없음 (패널 안의 [Delete] · [Save]는 Confirm · Alert만 엶)
@@ -102,6 +103,8 @@ Table (47), Title (30), Check Box/Square (12), Reagent Product Name (11), 2 Dept
   - 삭제한 파일은 적용 중이 아니므로 장비 반영 데이터에 영향 없음 · [TI-STN-08 / 정책] 4
 - [Save] 버튼 (우측)
   - 디폴트 : 비활성, Active · Inactive를 바꾸면 활성 (T-IOS만, L-IOS 미노출)
+  - <span style="color:red">장비 통합 상태가 Not Initialized 또는 Ready일 때만 저장 가능</span>
+  - <span style="color:red">그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Save] 버튼 비활성화 (Disabled)</span>
   - 선택 시 → Active로 바꿨으면 Confirm_029, Inactive로 바꿨으면 Confirm_030 → 확인 시 반영
 
 ### 케이스
