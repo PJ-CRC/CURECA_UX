@@ -1,0 +1,37 @@
+{
+  "id": "brex-01_R031",
+  "kind": "request",
+  "reqId": "R031",
+  "reqType": "요청",
+  "team": "cureca",
+  "at": "2026-12-24T18:13:07+09:00",
+  "from": "2026-12-24T18:08:21+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "etCQFF3CTf1EA6C79d4BBf",
+  "fileName": "UX AI 작업방",
+  "page": "LIS Setting",
+  "frame": "",
+  "nodeId": "",
+  "text": "여기 민트색바 2.1 2차 화면에도 JKSB-R030에 반영한 것 빨간색 글씨로 추가해줘. 정책 참고 이런것은 쓰지 말고 내용만 동일하게 추가해줘. \n작업페이지가 다른 피그마지만 거기가서 작업해줘.  \nhttps://www.figma.com/design/kI8nm6HBJsfBa4fbReZwgh/1-2.-CURECA_%EA%B8%B0%ED%9A%8D-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%9E%91%EC%97%85%EB%B0%A9-Part.2-?node-id=5457-477749&t=xDaw9JAapC3MMYgI-1",
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 59,
+  "cacheWrite": 101986,
+  "cacheRead": 2691147,
+  "output": 17281,
+  "total": 2810473,
+  "usd": 1.7,
+  "status": "완료",
+  "workMin": 4.7,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  },
+  "screens": 2
+}
