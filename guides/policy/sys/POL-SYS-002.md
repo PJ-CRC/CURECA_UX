@@ -32,6 +32,7 @@ replaced_by:
 4. 입력한 LIS Code는 LIS 연동 때 대응 기준으로 씀.
 5. 고친 내용은 [Save]를 눌러야 반영되며, 저장하지 않고 화면을 떠나면 Confirm_016을 보여 줌.
 6. Code Mapping은 CURECA마다 따로 둠 (POL-COM-005).
+7. Code Mapping은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 고칠 수 있음. 그 밖의 상태(Initializing, Running, Partial Running, Stopping, Paused, Error)에서는 [Edit] · [Save]를 비활성화함 (DS-0069).
 
 ## 예외
 
