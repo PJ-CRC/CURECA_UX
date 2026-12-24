@@ -1,0 +1,30 @@
+{
+  "id": "brex-01_J541",
+  "kind": "work",
+  "reqId": "",
+  "reqType": "",
+  "team": "cureca",
+  "at": "2026-12-24T16:07:38+09:00",
+  "from": "2026-12-24T16:06:09+09:00",
+  "by": "서보경",
+  "doneBy": "Claude",
+  "pc": "BREX_01",
+  "fileKey": "",
+  "fileName": "",
+  "page": "",
+  "frame": "",
+  "nodeId": "",
+  "text": "논의 대상: DS-0069 (J541)",
+  "models": {
+    "claude-opus-5-5": 13
+  },
+  "calls": 13,
+  "input": 25,
+  "cacheWrite": 56032,
+  "cacheRead": 766492,
+  "output": 8468,
+  "total": 831017,
+  "usd": 0.771,
+  "status": "확인 대기",
+  "workMin": 1.4
+}
