@@ -213,12 +213,12 @@ module.exports = function register(on, h) {
       const mine = new Set(); a.frames.forEach((f) => { mine.add(f[0]); if (f[7]) mine.add(f[7]); });
       const rec = core.arr(h.xferRec(j.to.key).items).filter((x) => x && x.from && x.from.key === j.from.key && x.to && x.to.node && mine.has(x.from.node)), recTo = new Set(core.arr(h.xferRec(j.to.key).items).map((x) => x && x.to && x.to.node));
       if (!cmpJob(id, (x) => { x.note = `Figma 토큰으로 읽는 중 - 보내는 화면 ${a.frames.length}개 · 받는 화면 ${b.frames.length}개`; })) return;   // 사람이 멈춤
-      const ia = a.frames.map((f) => f[0]).concat(rec.map((x) => x.from.node)), nameB = {}; b.frames.forEach((f) => { nameB[f[0]] = nn(f[1]); });
+      const ia = a.frames.map((f) => f[0]).concat(rec.map((x) => x.from.node)), nameB = {}, psB = {}; b.frames.forEach((f) => { nameB[f[0]] = nn(f[1]); psB[f[0]] = f[7] ? nn(f[6]).split(' › ').pop() : ''; });
       const ib = [...new Set(rec.map((x) => x.to.node).concat(b.frames.map((f) => f[0])))];
       let got = 0; const all = new Set(ia).size + ib.length, step = (n, why) => { got += n; cmpJob(id, (x) => { x.note = `Figma 토큰으로 읽는 중 ${got} / ${all}` + (why ? ` - ${why}` : ''); }); };   // 진행 표시 · 오래 걸려도 「멈춘 작업」으로 되돌리지 않게
       const [sa, sb] = await Promise.all([sigsOf(j.from.key, a.ver, ia, step), sigsOf(j.to.key, b.ver, ib, step)]);
       if (!cmpJob(id, () => {})) return;
-      h.xferAct({ id, action: 'scan', frames: ib.filter((n) => sb[n]).map((n) => ({ node: n, name: nameB[n] || '', sig: sb[n], rec: recTo.has(n) ? 1 : 0 })) });
+      h.xferAct({ id, action: 'scan', frames: ib.filter((n) => sb[n]).map((n) => ({ node: n, name: nameB[n] || '', sig: sb[n], rec: recTo.has(n) ? 1 : 0, ps: psB[n] || '' })) });
       h.xferAct({ id, action: 'check', frames: [...new Set(ia)].map((n) => sa[n] ? { from: n, sig: sa[n] } : { from: n, gone: true }) });
     } catch (e) {
       log('토큰 비교 ' + id + ': ' + e.message);

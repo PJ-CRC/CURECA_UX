@@ -18,5 +18,5 @@ const beforeCode = (pid, names) => infoFns() + page(pid, '받는') + `const nm=n
 // 붙인 뒤 ②: 새로 생긴 같은 이름 노드를 찾아 놓고, 링크를 이 파일의 같은 페이지 · 화면으로 바꾼다
 const placeCode = (pid, frames, before, opt) => rule() + page(pid, '받는') + `const F=${js(frames)},had=new Set(${js(before)}),nm=new Set(F.map(f=>xN(f.name))),id=n=>n.id.split(':').map(Number);
 const got=xUnits(P).filter(c=>!had.has(c.id)&&nm.has(xN(c.name))&&!had.has(c.parent.id)&&!(c.parent.type==='SECTION'&&nm.has(xN(c.parent.name)))).sort((a,b)=>id(a)[0]-id(b)[0]||id(a)[1]-id(b)[1]);
-const O=${js(Object.assign({ ms: 40000 }, opt))},r=await xPut(P,got,F,O);try{r.links=await xLink(O);}catch(e){r.links={err:String(e&&e.message||e).slice(0,160)};}return r;`;
+const O=${js(Object.assign({ ms: 40000 }, opt))},r=await xPut(P,got,F,O);if(r.made.length)try{r.links=await xLink(O);}catch(e){r.links={err:String(e&&e.message||e).slice(0,160)};}return r;`;
 module.exports = { MAX, srcCode, beforeCode, placeCode };
