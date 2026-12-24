@@ -737,3 +737,6 @@
 | 2026-12-24 |  | LID-MSA-042-S | Alert / Confirm / Toast | MS_Alert_042 | 추가 |  | Scan {Trolley Name} and try again. | 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley를 스캔하면 막음 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | LID-MSA-042-BP | Alert / Confirm / Toast | MS_Alert_042 | 추가 |  | OK | 이미 소모품 Trolley가 구성된 차례에서 다른 Trolley를 스캔하면 막음 (Figma SH Room Section 4) | Claude (서보경 요청) |
 | 2026-12-24 |  | LID-MSA-040-T | Alert / Confirm / Toast | MS_Alert_040 | 변경 | This item is not required for the selected trolley. | This consumable or reagent is not required for the selected trolley. | item을 consumable or reagent로 바꿈 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSA-043-T | Alert / Confirm / Toast | MS_Alert_043 | 추가 |  | This trolley already has 5 trays. | Tray 5개를 저장한 차례에서 다른 Tray를 스캔하면 막음 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSA-043-S | Alert / Confirm / Toast | MS_Alert_043 | 추가 |  | Scan one of the configured trays and try again. | Tray 5개를 저장한 차례에서 다른 Tray를 스캔하면 막음 (Figma SH Room Section 4) | Claude (서보경 요청) |
+| 2026-12-24 |  | LID-MSA-043-BP | Alert / Confirm / Toast | MS_Alert_043 | 추가 |  | OK | Tray 5개를 저장한 차례에서 다른 Tray를 스캔하면 막음 (Figma SH Room Section 4) | Claude (서보경 요청) |
