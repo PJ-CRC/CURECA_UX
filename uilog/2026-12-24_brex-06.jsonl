@@ -10,3 +10,5 @@
 {"at":"2026-12-24T00:04:21.523Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Prototypes","tab":"","label":"관리","key":"","el":"a","area":"nav","to":"Projects"}
 {"at":"2026-12-24T00:04:21.584Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Projects","tab":"","from":"Prototypes","fromTab":"","via":"nav"}
 {"at":"2026-12-24T00:04:23.718Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Projects","tab":"","label":"감시 상태","key":"","el":"a","area":"nav","to":"Agents"}
+{"at":"2026-12-24T00:04:23.766Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"view","page":"Agents","tab":"","from":"Projects","fromTab":"","via":"nav"}
+{"at":"2026-12-24T00:04:41.014Z","pc":"brex-06","team":"cureca","sid":"my0su1l1rwyc","t":"click","page":"Agents","tab":"","label":"계정 관리","key":"","el":"a","area":"nav","to":"Accounts"}
