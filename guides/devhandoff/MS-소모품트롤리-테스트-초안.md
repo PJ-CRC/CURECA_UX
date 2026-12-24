@@ -332,11 +332,13 @@
 | LCR-01-03 | 잔여 항목이 적재된 Tray 스캔 | 적재된 만큼 slot 점유 & 선택한 Trolley 몫으로 카운팅 |
 | LCR-01-03 | 저장한 Tray가 5개인 차례에서 다른 Tray 스캔 | MS_Alert_043. 다른 팝업과 함께 해당되면 MS_Alert_043만 노출 |
 | LCR-01-04 · 01-04-01 | 필요 항목 외 소모품/시약 스캔 | MS_Alert_040. 이어서 쓰는 Trolley의 잔여 항목이 필요 항목 외면 「적재 수량 / -」 표기 |
+| LCR-01-04 | Required Quantity | LCR-01-01에서 선택한 차례의 필요 수량을 노출 |
 | LCR-01-04 | [Add new] | LCR-01-03으로 이동만 함 (저장 안 함). [Save]를 누르기 전이거나 (저장 후 변경한 경우 포함) 5번째 Tray를 구성하고 [Save]를 누른 뒤에는 비활성화. Trolley당 Tray는 최대 5개 |
 | LCR-01-04 | [Save] | 저장하지 않은 변경 사항이 있으면 활성화. Tray & 하위 데이터 저장, 필요 수량 차감, 현재 화면 유지 & MS_Toast_006 |
 | LCR-01-04 | [Next] | 필요 수량을 모두 채우고 [Save]로 저장하면 활성화 (저장 후 변경하면 다시 [Save]를 눌러야 활성화). LCR-01-05로 이동만 함 (저장 안 함) |
 | LCR-01-05 | Tray 스캔 | LCR-01-03에서 스캔한 Tray만 적재 가능 (이전에 [Save]로 저장한 해당 차례의 Tray 포함). 소모품/시약이 적재된 그 외 Tray는 MS_Alert_001. 빈 Tray는 1F에 적재 가능 |
 | LCR-01-05 | 적재한 Tray 개수 | 이미 floor에 적재된 Tray가 있는 Trolley는 적재된 개수부터 노출 (예: 4/6) |
+| LCR-01-05 | [Remove] | 적재된 Trolley floor 수가 1개 이상이면 활성화 |
 | LCR-01-05 | [Done] | Tray를 1개 이상 적재하면 활성화 (필요 수량을 다 채우지 않아도 가능). 저장 뒤 상태는 필요 수량을 floor에 모두 적재하고 1F에 빈 Tray를 적재했으면 Ready, 하나라도 모자라면 Preparing, 도킹된 Trolley는 In use 유지. LCR-01-01로 이동하고 Preparing → Ready로 바뀐 경우만 MS_Toast_008 |
 | PKI-02 · 04, LPR-02 · 04 | 다른 검체 Trolley 몫 socket 스캔 | MS_Confirm_026. 리셋으로 연결이 끊긴 socket은 026 없이 새 몫으로 카운팅하고, 적재된 Tube · Box는 다시 스캔하지 않음 |
 | PKI-03, LPR-03 | 필요 항목 외 PK/IC Tube · PCR Box 스캔 | MS_Alert_040. 026으로 옮겨 온 socket의 잔여 항목이 필요 항목 외면 「NN/-」 표기 |
@@ -360,9 +362,9 @@
 
 | ID | 쓰는 때 | 쓰는 화면 |
 |---|---|---|
-| MS_Confirm_031 | 소모품 Trolley가 구성된 검체 항목을 추가 · 제거 · 이동할 때 | SAM-01-01 ~ 04 · 02-02 · 03-02, LCR-01-02 · 01-03, DXI-01 |
-| MS_Confirm_032 | 다른 차례에서 Completed된 소모품 Trolley 스캔 | LCR-01-02 |
-| MS_Confirm_033 | 다른 차례의 Preparing · Ready 소모품 Trolley 스캔 | LCR-01-02 |
+| MS_Confirm_031 | 소모품 Trolley가 구성된 검체 항목을 추가 · 제거 · 이동할 때. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | SAM-01-01 ~ 04 · 02-02 · 03-02, LCR-01-02 · 01-03, DXI-01 |
+| MS_Confirm_032 | 다른 차례에서 Completed된 소모품 Trolley 스캔. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | LCR-01-02 |
+| MS_Confirm_033 | 다른 차례의 Preparing · Ready 소모품 Trolley 스캔. STAT이면 Trolley 이름 자리에 STAT Storage로 노출 | LCR-01-02 |
 | MS_Confirm_034 | 소모품 Trolley 목록의 [Reset] 선택 | LCR-01-01 |
 | MS_Alert_036 | Run Start(Batch ID 생성)한 검체 Trolley의 Tube · Socket · Tray · Trolley 스캔 | SAM-01-01 ~ 03-03 |
 | MS_Alert_037 | STAT Run Start 뒤 STAT 검체가 모두 반환되기 전 STAT Storage 스캔 | DXI |
