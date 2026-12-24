@@ -2,8 +2,8 @@
   "id": "brexui-macbookpro-2-local_R040",
   "kind": "request",
   "team": "stagora",
-  "status": "진행 중",
-  "at": "2026-12-24T18:43:12+09:00",
+  "status": "완료",
+  "at": "2026-12-24T18:46:13+09:00",
   "createdAt": "2026-12-24T18:32:53+09:00",
   "by": "유병규",
   "doneBy": "Claude",
@@ -18,11 +18,121 @@
   "type": "요청",
   "layout": "",
   "text": "검사 시행일: YYYY-MM-DD\n통계 기간: YYYY-MM-DD ~ YYYY-MM-DD\n이런식으로는 표시 해야 할거 같아 \nYYYY-MM-DD, YYYY-MM-DD ~ YYYY-MM-DD 다시 살려줘\n그리고\n검출률(%) 표기: 소수점 첫째 자리까지 노출\n증감률(%) 표기: 소수점 첫째 자리까지 노출|\n이런건\n검출률(%) 표기: N.N%\n이렇게 나와야 할거 같아\n너의 의견은?",
-  "note": "작업규칙 STAgora 작업규칙대로 처리 - 답대로 18화면 디스크립션 · 라벨 · Revision History를 고치는 중\n\n작업 기준: basis 2026-12-24 18:40 · 작업규칙 STAgora 작업규칙 @원본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
-  "shot": "",
-  "shots": [],
+  "note": "작업규칙 STAgora 작업규칙대로 처리 - 답(Q1 진행 · Q2 N.N% · Q3 $N,NNN$ · Q4 살림 · Q5 지운 채 둠 · Q6 원문 그대로)대로 화면 18개를 고쳤습니다.\n\n**[날짜 · 기간 · 일시 줄 살림 (취소선만 풂, 원문 그대로)]**\n- Negative&Positive / Print 3: (2) `- 표기: YYYY-MM-DD` · (3) `표기 / 검사 시행일: YYYY-MM-DD / 통계 기간: YYYY-MM-DD ~ YYYY-MM-DD` · (6.1) `표기: YYYY-MM-DD ~ YYYY-MM-DD`\n- 우리 병원 리포트 - 공통 정의 (2/2) (3): `년/월/일` · `→ YYYY-MM-DD ~ YYYY-MM-DD`\n- CL-QSE (1): `표기: YYYY-MM-DD ~ YYYY-MM-DD`\n- CM-LOG ×2 (3): `, YYYY-MM-DD HH:MM:SS (시/분/초)`\n- CL-GSR ×2 · CL-GSR-EAP (1-1): `표기 : YYYY-MM-DD`\n- CL-GSR-01 (3.2) · CL-GSR-01(157637) (1): 검체 접수일 `: YYYY-MM-DD`\n- CL-UI-01-LP (4.1)(4.2) · CL-UI-01-LP-02 (1)(3.1)(3.2): `표기: $YYYY-MM-DD$` · `형식: $YYYY-MM-DD$`\n- CL-REP ×2 (1)(2): `- 소수점 첫째 자리까지 노출, 둘째 자리에서 버림처리` (Q4 화면 예외)\n\n**[숫자 형식 줄 추가 (지운 줄은 취소선 그대로, 새 줄을 그 앞에 굵게)]**\n- Print 3: (4-1) 검출률 · 동시 검출률 아래 `- N.N%`, (5.1.2) · (6) `검출률(%) : N.N%`, (6.2) `증감률(%) : N.N%`\n- Positive / Print 6: (2) Ct Value 아래 `- N.N`, (3-1) `검출률(%) : N.N%`\n- CL-GSR-01 ×2 (3.5)(5): `- 검출률(%) : N.N%`\n- CL-QSE/Case9~10 · Case11 (#): `숫자 : $N,NNN$` · `백분율(%) : N.N%` (날짜 풀이 줄은 Q5대로 지운 채 둠)\n- CL-QSE (3.1) · CL-QSE/Case7 (1): `- 검사 수: N건`의 `N`만 취소선 → `$N,NNN$` 굵게\n\n**[표시 (10-13-1 같은 버전 안에서 다시 고침 - 새 버전 없음)]**\n- 지운 줄이 모두 살아난 항목 16곳: 빨간 안내 `[…_12/24 : 날짜 · 숫자 표기 중복 내용 삭제 …]`와 빨간 배경을 뺌\n- 형식 줄을 넣은 항목 12곳: 안내 끝에 `, 숫자 형식 간략 표시 추가` (R036 CM-LOG와 같은 문구)\n- 화면 옆 라벨 16개 · Revision History 7행: 살아난 번호는 「중복 내용 삭제」 줄에서 빼고(살아난 것뿐이면 줄 삭제), 형식 줄 넣은 번호는 `[번호] 숫자 형식 간략 표시 추가` 줄 추가\n- 「*」 행 COMM-4-a 참조 · 헤더 Ver · Date는 그대로. CM-LOG ×2 프레임 높이 1804 → 1852 (R036에서 늘어난 디스크립션 반영)\n\n**[확인 필요]**\n- C1 Print 3 (6.2) Change의 지운 줄은 글자가 없고 취소선 공백만 남아 있었습니다. 요청 글의 「증감률(%) 표기: 소수점 첫째 자리까지 노출」로 보고 `증감률(%) : N.N%`만 넣었습니다. 원래 줄을 취소선으로 되살려야 하면 알려 주세요\n- C2 Q3 답은 `$N,NNN$` 표기로 보고 `예 :` 줄 없이 넣었습니다(Q2와 같은 모양). CL-REP의 기존 `N.N%` · `N,NNN` 줄은 그대로 두어 쉼표 규칙 줄만 지운 채로 남았습니다\n- C3 CL-QSE (1)의 `참고) 관련 정책 바로가기`(링크 없음)는 R033 전부터 지운 줄인지 알 수 없어 취소선 그대로 두었습니다. CL-GSR-EAP의 `설정된 날짜 표시` · 아래쪽 `표기 : YYYY-MM-DD / 변경 불가`는 v0.2 때 지운 줄로 보고 그대로 두었습니다\n- C4 빨간 배경을 뺀 항목은 배경 없음으로 되돌렸습니다(R033 전 배경 값은 남아 있지 않음)\n- C5 캡처는 Figma 토큰이 없어 Claude가 12개만 올렸습니다. Positive / Print 6 외에 CL-REP(70967) · CL-QSE/Case7 · Case11 · CM-LOG(132785) · CL-GSR-01(157637) · CL-GSR(164730)은 Workbench에서 「캡처 받기」를 눌러 주세요\n\n**[참고]**\n- 디스크립션만 바뀌고 UI 문구는 그대로라 언어셋 · 디자이너 전달은 해당 없음\n- 작업규칙 11장에 「값마다 형식 한 줄은 화면에 남기고 규칙 문장만 COMM-4-a 참조」를 적어 둘지는 논의 대상으로 올릴 수 있습니다(필요하면 새 요청)\n\n규칙 점검: 10장 5 · 7 · 11, 10-13-1(같은 버전 안에서 다시 고침 · 통째로 바뀐 줄은 새 줄을 앞에 · 일부만 바뀐 줄 · 라벨 · Revision History), 화면 나눠 그리기 안 함 - 같은 모양의 글 고치기라 한 번의 스크립트가 빠름\n작업 기준: basis 2026-12-24 18:40 · 작업규칙 STAgora 작업규칙 @원본 · 정책서 통합운영툴 - 로컬 서버 정책 · UX가이드 CURECA UX 가이드 (UX가이드_CURECA-UX-가이드) · 기준데이터 기준데이터 (glossary) · 화면 정의서 UX Kit(Component) 화면 정의서",
+  "shot": "shots/brexui-macbookpro-2-local_R040.jpg",
+  "shots": [
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040.jpg",
+      "nodeId": "40011147:119116",
+      "frame": "Negative&Positive / Print 3"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-2.jpg",
+      "nodeId": "40011840:118699",
+      "frame": "Positive / Print 6"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-3.jpg",
+      "nodeId": "40004918:68508",
+      "frame": "CL-REP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-4.jpg",
+      "nodeId": "40004918:134474",
+      "frame": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-5.jpg",
+      "nodeId": "40013115:121938",
+      "frame": "CL-QSE"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-6.jpg",
+      "nodeId": "40014577:136543",
+      "frame": "CL-QSE/Case9~10"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-7.jpg",
+      "nodeId": "40019501:179243",
+      "frame": "CM-LOG"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-8.jpg",
+      "nodeId": "40013410:140630",
+      "frame": "CL-GSR-01"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-9.jpg",
+      "nodeId": "40013410:141489",
+      "frame": "CL-GSR"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-10.jpg",
+      "nodeId": "40013416:133148",
+      "frame": "CL-GSR-EAP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-11.jpg",
+      "nodeId": "40016212:200073",
+      "frame": "CL-UI-01-LP"
+    },
+    {
+      "file": "shots/brexui-macbookpro-2-local_R040-12.jpg",
+      "nodeId": "40016682:168591",
+      "frame": "CL-UI-01-LP-02"
+    }
+  ],
   "images": [],
-  "frames": [],
+  "frames": [
+    {
+      "nodeId": "40011147:119116",
+      "name": "Negative&Positive / Print 3"
+    },
+    {
+      "nodeId": "40011840:118699",
+      "name": "Positive / Print 6"
+    },
+    {
+      "nodeId": "40004918:68508",
+      "name": "CL-REP"
+    },
+    {
+      "nodeId": "40004918:134474",
+      "name": "우리 병원 리포트 - 공통 정의 (2/2)"
+    },
+    {
+      "nodeId": "40013115:121938",
+      "name": "CL-QSE"
+    },
+    {
+      "nodeId": "40014577:136543",
+      "name": "CL-QSE/Case9~10"
+    },
+    {
+      "nodeId": "40019501:179243",
+      "name": "CM-LOG"
+    },
+    {
+      "nodeId": "40013410:140630",
+      "name": "CL-GSR-01"
+    },
+    {
+      "nodeId": "40013410:141489",
+      "name": "CL-GSR"
+    },
+    {
+      "nodeId": "40013416:133148",
+      "name": "CL-GSR-EAP"
+    },
+    {
+      "nodeId": "40016212:200073",
+      "name": "CL-UI-01-LP"
+    },
+    {
+      "nodeId": "40016682:168591",
+      "name": "CL-UI-01-LP-02"
+    }
+  ],
   "marks": [],
   "ask": null,
   "replies": [
