@@ -14,7 +14,6 @@
 | [DS-0074](DS-0074.md) | In use 소모품 Trolley에 필요 수량이 추가되면(부족 예상 · 부족 Event 알림이 뜬 때) Warning · Error 아이콘을 보여 줌 | 고객 | POL-MAT-007, POL-INV-003 | LI-TSS-PSI-LCR-01-01 | 2026-12-24 | 결정 |
 | [DS-0075](DS-0075.md) | 소모품 Trolley 상태값 Loading을 Preparing으로 바꿈 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 | [DS-0076](DS-0076.md) | Required quantity 노출 수량 정의 — LCR-01-01은 적재되지 않은 항목 · 수량만, LCR-01-04는 In use면 추가된 필요 수량만 | 고객 | POL-MAT-007 | LI-TSS-PSI-LCR-01-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
-| [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 결정 |
 | [DS-0078](DS-0078.md) | MS 소모품 Trolley 리뉴얼 화면 피드백 — Trolley name 체계, Guide는 팝업 하나로, Tray 5개 뒤 Add new 불가, STEP 4 [Done] | 고객 | POL-MAT-007, POL-MAT-002 | LI-TSS-PSI-LCR-01-03, LI-TSS-PSI-LCR-01-03-01, LI-TSS-PSI-LCR-01-04 | 2026-12-24 | 결정 |
 
 ## 2. 논의 중 · 고객
@@ -56,6 +55,7 @@
 
 | ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [DS-0077](DS-0077.md) | Run 준비의 Protocol 선택 단계(Check Test Protocol)와 Policy Setting의 Allow Protocol Changes Before Test 항목을 없앰 | 고객 | POL-TST-001, POL-SMP-007 | TI-STN-01, LI-RUN-02-01 | 2026-12-24 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
 | [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
