@@ -109,3 +109,20 @@
 {"at":"2026-12-24T05:03:55.354Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Work","tab":"schedule","from":"","fromTab":"","via":"direct"}
 {"at":"2026-12-24T05:17:19.962Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Home","tab":"","from":"Login","fromTab":"","via":"direct"}
 {"at":"2026-12-24T05:17:32.685Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Setup","tab":"","from":"Login","fromTab":"","via":"direct"}
+{"at":"2026-12-24T05:17:36.748Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"view","page":"Change_History","tab":"","from":"","fromTab":"","via":"direct"}
+{"at":"2026-12-24T05:17:46.210Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:47.715Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:48.753Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸용어집","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:50.271Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:51.786Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸module-units.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:53.305Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:53.508Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:55.020Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:55.234Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸modules.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:56.750Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:56.953Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:58.456Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:17:58.672Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸pcr-reagents.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:00.205Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:00.420Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"▸consumables.csv","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T05:18:01.922Z","pc":"brex-06","team":"cureca","sid":"my13ejw06y1d","t":"click","page":"UX_Guide","tab":"","label":"CSV 다운로드","key":"csvBtn","el":"button","area":"main","to":""}
