@@ -63,3 +63,4 @@
 {"at":"2026-12-24T02:06:55.490Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Figma_Workbench","tab":"","label":"UX 문서","key":"","el":"a","area":"nav","to":"Common_UX_Guide"}
 {"at":"2026-12-24T02:06:55.642Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"view","page":"Common_UX_Guide","tab":"rule","from":"Figma_Workbench","fromTab":"","via":"nav"}
 {"at":"2026-12-24T02:07:03.573Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"문서 수정#","key":"editBtn","el":"button","area":"doc","to":""}
+{"at":"2026-12-24T02:07:18.754Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my0v5vcsdrpi","t":"click","page":"Common_UX_Guide","tab":"rule","label":"▸#. 기획서 작성 정책","key":"","el":"button","area":"doc","to":""}
