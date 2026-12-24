@@ -174,3 +174,5 @@
 {"at":"2026-12-24T07:46:28.680Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"dialog","to":""}
 {"at":"2026-12-24T07:46:36.136Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"worklogs","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T07:46:36.139Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"worklogs","via":"tab"}
+{"at":"2026-12-24T07:47:53.395Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"논의 대상#","key":"tab-decisions","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T07:47:53.397Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"decisions","from":"Work","fromTab":"backlog","via":"tab"}
