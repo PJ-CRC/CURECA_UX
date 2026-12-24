@@ -17,9 +17,7 @@
 
 ## 2. 논의 중 · 고객
 
-| ID | 제목 | 누가 정하나 | 걸린 정책 | 걸린 화면 | 생긴 날 | 상태 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 논의 중 |
+없음
 
 ## 3. 논의 중 · 내부
 
@@ -55,6 +53,7 @@
 | [DS-0071](DS-0071.md) | T-IOS 설정 저장(적용)은 L-IOS에 가능 여부를 먼저 조회하고, L-IOS는 불가 사유를 3가지로 나눠 응답함 | 내부 | POL-TST-001, POL-TST-006 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0070](DS-0070.md) | 소모품 Trolley 장착 정보가 있으면 T-IOS Protocol · Policy Setting 저장(적용)을 막고 새 얼럿을 보여 줌 — 적용 조건이 두 가지로 적혀 있음 | 내부 | POL-TST-001, POL-TST-006, POL-MAT-007 | TI-STN-01, TI-STN-03-01, TI-STN-03-02 | 2026-12-24 | 종료 |
 | [DS-0069](DS-0069.md) | T-IOS Protocol · Policy · LIS · Tube · Assay Setting은 장비 통합 상태가 Not Initialized 또는 Ready일 때만 바꿀 수 있고, 그 밖에는 UI 입력 컨트롤을 비활성화함 | 내부 | POL-TST-001, POL-TST-006, POL-TST-009, POL-SYS-001 | TI-STN-01, TI-STN-03-01, TI-STN-03-02, TI-SVS-01, TI-STN-04-01-T | 2026-12-24 | 종료 |
+| [DS-0067](DS-0067.md) | DX 소모품/시약 입고 정책 논의건 (사용 이력 있는 소모품 · 시약의 Dx 적재 제한) | 고객 | POL-LOD-002, POL-INV-007, POL-INV-004 | LI-TSS-DXI, LI-TSS-DXI-01, LI-TSS-DXI-02, LI-TSS-DXI-03, LI-TSS-DXI-04, LI-TSS-DXI-05, LI-TSS-DXI-06 | 2026-12-16 | 종료 |
 | [DS-0066](DS-0066.md) | Extraction Protocol Setting (View) Plate 7 이름이 EB인지 — Plate 7도 N/A로 결정 (M9600 Plate 배치) | 내부 | POL-TST-007 | TI-STN-03-02-02-V | 2026-12-14 | 종료 |
 | [DS-0065](DS-0065.md) | M9600 쓰지 않는 Plate 5 · 7 이름을 Not Used에서 N/A로 표시함 | 내부 | POL-TST-007 | TI-STN-03-02-02-V, TI-STN-03-02-02-M, LI-STN-03-02-02, TI-SPT-01-03, LI-SPT-01-03 | 2026-12-14 | 종료 |
 | [DS-0064](DS-0064.md) | POL-SMP-002 cids에 Test TAT 화면(TI-STA-03-01 · TI-STA-03-02)을 더함 | 내부 | POL-SMP-002, POL-STA-004 | TI-STA-03-01, TI-STA-03-02 | 2026-12-11 | 종료 |
