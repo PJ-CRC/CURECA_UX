@@ -41,6 +41,7 @@ replaced_by:
 Event Message는 Instrument와 개발사가 만들고, CURECA 화면은 받은 대로 보여 줌 (POL-EVT-001 규칙 7). 아래는 어떤 상황에 생기는지 알고 검토에 쓰려고 적음.
 
 - 회수 Trolley: [Run Start] 뒤 Door를 연 기록이 없으면 Warning Event가 생김 (MT-20261021-01).
+- Consumable Trolley: 배정된 DWP가 끝나 품목 반환을 마치면 반환 완료 알림, 다음 Consumable Trolley가 필요하면 교체 알림 (규칙 4, DS-0068). 장비 Event라 문구는 정하지 않음.
 
 ## 질문
 
@@ -61,6 +62,7 @@ Event Message는 Instrument와 개발사가 만들고, CURECA 화면은 받은 �
 - 2026-11-03 사용자 답변 (MS1): Consumable Trolley 1F 빈 Tray는 반환 자리
 - MT-20261026-01 "검체 트롤리(투입)는 Run Start 이후 도킹 해제할 수 없음", 2026-11-06 사용자 확인 (규칙 6 · 7)
 - MT-20260828-01 업체별 도킹 방식 · 회수 시나리오 (규칙 10 · 11), MT-20261021-01 회수 트롤리 Event, MT-20261105-01 도킹된 트롤리 스캔 Alert (규칙 12)
+- DS-0068 (2026-12-24 결정, 서보경): Consumable Trolley 대수 · 투입 순서는 DWP 배치 계획으로, 배정 DWP가 끝나면 반환 → 반환 완료 알림 → 교체 알림, PK/IC는 Run이 끝나야 반환 (규칙 3 · 4)
 
 ## 변경 이력
 
@@ -71,3 +73,4 @@ Event Message는 Instrument와 개발사가 만들고, CURECA 화면은 받은 �
 | | 2026-11-06 | 제조사별 도킹(규칙 10), 도킹 해제는 Door 상태로(규칙 11), 도킹된 Trolley 스캔 알럿(규칙 12, 추가 예정), 관련 Event 참고 | MT-20260828-01, MT-20261021-01, MT-20261105-01 |
 | | 2026-11-18 | Module · Unit 이름 바꿈: Prep Consumable Storage → Consumable Storage, Sample Preparation Module → Sample Pre-treatment, Sample Pretreatment → Sample Processing, Sample Aliquot → Sample Aliquoting. 검사 단계 · Prep 시스템의 Sample Preparation은 그대로 | 사용자 결정 (서보경), `glossary/modules.csv` · `module-units.csv` |
 | | 2026-12-02 | 규칙 10: 단디메카 "유리문을 닫으면 Door가 자동으로 잠기고 Trolley가 도킹됨" → "유리문을 닫으면 Trolley가 자동으로 도킹됨. Door는 [Lock]으로 잠금, Run은 잠긴 뒤 이어서 진행" (DS-0017과 맞춤, 작업 기록 20261130-최고관리자-instrument 요청자 확인 16) | DS-0017, 요청자 확인 (최고관리자, 2026-12-02) |
+| | 2026-12-24 | 규칙 3: Consumable Trolley 대수 · 투입 순서는 DWP 배치 계획으로 정해짐. 규칙 4: 「Run 중에도 언제든 빼고 바꿈」 → 투입 때 배정 DWP · 장착 품목을 장비로 보내고, 배정 DWP가 끝나면 PK/IC 뺀 품목을 그 Trolley 1F로 반환 → 반환 완료 알림 → 교체 알림, PK/IC는 Run이 끝나야 마지막 Consumable Trolley로 반환. 요약 · 관련 Event 맞춤 | DS-0068 |
