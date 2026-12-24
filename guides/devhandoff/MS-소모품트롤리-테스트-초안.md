@@ -128,7 +128,7 @@
 |---|---|
 | 선택한 차례에 구성 중이거나 연결 없음 | Confirm 없이 진행 (도킹된 자기 차례 Trolley 포함) |
 | 다른 차례의 Preparing · Ready | 어느 검체 Trolley의 몇 번째 차례인지 알리고 옮길지 물음 (MS_Confirm_033) |
-| 다른 차례의 Completed | 위치값을 지울지, 이어서 쓸지 물음 (MS_Confirm_032 [Reset] / [Continue]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
+| 다른 차례의 Completed | 이어서 쓸지, 위치값을 지울지 물음 (MS_Confirm_032 [Continue] / [Reset] / [X]). 어느 쪽이든 이전 차례 연결은 풀리고 잔여 수량은 유지 |
 | 다른 차례의 In use | 막음 (MS_Alert_041) |
 
 - In use 소모품 Trolley는 검체 적재 화면(SAM-03-01 · 03-03)에서 스캔해도 MS_Alert_041로 막음
@@ -432,7 +432,7 @@
 ### 10-5. 정책서와 함께 바꿀 것
 
 - 팝업 목록: MS_Confirm_031 ~ 034, MS_Alert_036 ~ 041 추가, MS_Confirm_027 사용 안 함
-- Common UX 가이드 Confirm: 버튼 3개인 경우 추가 (MS_Confirm_032는 [Reset] · [Continue] · [X])
+- Common UX 가이드 Confirm: 버튼 3개인 경우 추가 (MS_Confirm_032는 [Continue] · [Reset] · [X])
 
 ### 10-6. 아직 정하지 않은 것
 
