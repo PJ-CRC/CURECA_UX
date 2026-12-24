@@ -170,3 +170,4 @@
 {"at":"2026-12-24T07:45:40.236Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"Sample Tracking(화면 #개)대기 #작업 중 #","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T07:45:53.307Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"#-서보경-samples-export-popup","key":"","el":"a","area":"main","to":""}
 {"at":"2026-12-24T07:45:53.380Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"view","page":"Work","tab":"worklogs","from":"Work","fromTab":"backlog","via":"direct"}
+{"at":"2026-12-24T07:46:20.034Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"worklogs","label":"멈추기","key":"","el":"button","area":"main","to":""}
