@@ -1,14 +1,14 @@
 {
-  "reportAt": "2026-12-24T15:17:09+09:00",
+  "reportAt": "2026-12-24T15:18:09+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
   "os": "windows",
   "version": "0.47.11",
   "alive": true,
-  "status": "idle",
-  "msg": "마지막 처리: JOBS J531 · 컨텍스트 8%",
-  "statusAt": "2026-12-24T15:16:57+09:00",
+  "status": "working",
+  "msg": "처리 중: JOBS J532 · 강도 medium",
+  "statusAt": "2026-12-24T15:18:06+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -35,6 +35,14 @@
     }
   ],
   "turns": [
+    {
+      "at": "2026-12-24T15:17:54+09:00",
+      "what": "JOBS J532 · 강도 medium",
+      "resume": false,
+      "end": "",
+      "ok": null,
+      "sec": null
+    },
     {
       "at": "2026-12-24T15:13:04+09:00",
       "what": "JOBS J531 · 강도 medium",
@@ -124,5 +132,5 @@
       "sec": 37
     }
   ],
-  "watcherAt": "2026-12-24T15:17:01+09:00"
+  "watcherAt": "2026-12-24T15:17:42+09:00"
 }
