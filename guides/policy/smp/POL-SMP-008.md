@@ -1,7 +1,7 @@
 ---
 id: POL-SMP-008
 title: STAT 검사
-summary: STAT Sample은 LIS에서 STAT 값이 체크되어 온 Sample이며, 검사 중인 Trolley가 있을 때 STAT Storage에 Sample을 넣고 Run하면 지금 투입된 Consumable Trolley에 배정된 DWP까지 마치고 STAT Storage의 Sample을 처리한 뒤 남은 Consumable Trolley를 이어서 처리함
+summary: STAT Sample은 LIS에서 STAT 값이 체크되어 온 Sample이며, 검사 중인 Trolley가 있을 때 STAT Storage에 Sample을 넣고 Run하면 진행 중인 Sample Trolley의 Sample 검사를 모두 마친 뒤 STAT Storage의 Sample을 처리함(이어서 Run Start한 새 Sample Trolley보다는 먼저)
 domain: SMP
 menus: [Material Setup, Test Management, Run, Information]
 cids: [LI-TSS-DXI-01, TI-TMG-01, LI-TMG-01, TI-TMG-02, LI-TMG-02, LI-RUN-01, TI-INF-03-02]
