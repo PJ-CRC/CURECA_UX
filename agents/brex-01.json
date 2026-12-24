@@ -1,5 +1,5 @@
 {
-  "reportAt": "2026-12-24T15:06:03+09:00",
+  "reportAt": "2026-12-24T15:07:04+09:00",
   "pc": "BREX_01",
   "slug": "brex-01",
   "user": "서보경",
@@ -8,7 +8,7 @@
   "alive": true,
   "status": "idle",
   "msg": "마지막 처리: JOBS J529 · 컨텍스트 6%",
-  "statusAt": "2026-12-24T15:05:57+09:00",
+  "statusAt": "2026-12-24T15:06:58+09:00",
   "claude": "따로 설치",
   "claudeWay": "cli",
   "autoWatch": true,
@@ -108,5 +108,5 @@
       "sec": 37
     }
   ],
-  "watcherAt": "2026-12-24T15:05:57+09:00"
+  "watcherAt": "2026-12-24T15:06:58+09:00"
 }
