@@ -1,0 +1,36 @@
+{
+  "id": "brexui-macbookpro-2-local_R037",
+  "kind": "request",
+  "reqId": "R037",
+  "reqType": "요청",
+  "team": "stagora",
+  "at": "2026-12-24T18:00:46+09:00",
+  "from": "2026-12-24T17:55:50+09:00",
+  "by": "유병규",
+  "doneBy": "Claude",
+  "pc": "BREXui-MacBookPro-2.local",
+  "fileKey": "393XDP8GBCINDUZfpEGRcW",
+  "fileName": "2026. STAgora - 임상의 (기획작업)",
+  "page": "⭐️ 통합 SB&DE-Ver2.",
+  "frame": "",
+  "nodeId": "",
+  "text": "CL-TRE 이 기획서에는 날짜 및 숫자 기본 정책이 왜 빠졌지?",
+  "models": {
+    "claude-opus-5-5": 31
+  },
+  "calls": 31,
+  "input": 59,
+  "cacheWrite": 95832,
+  "cacheRead": 2220418,
+  "output": 17487,
+  "total": 2333796,
+  "usd": 1.5607,
+  "status": "완료",
+  "workMin": 4.9,
+  "stats": {
+    "sessions": 1,
+    "sizeCloses": 0,
+    "limits": 0,
+    "errors": 0
+  }
+}
