@@ -227,3 +227,4 @@
 {"at":"2026-12-24T06:36:29.550Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my138bfha41t","t":"click","page":"Figma_Workbench","tab":"","label":"자세히Claude 원래 답변","key":"","el":"summary","area":"main","to":""}
 {"at":"2026-12-24T06:36:38.211Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my138bfha41t","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
 {"at":"2026-12-24T06:43:47.777Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my138bfha41t","t":"click","page":"Figma_Workbench","tab":"","label":"고른 답 한 번에 보내기","key":"","el":"button","area":"main","to":""}
+{"at":"2026-12-24T06:52:01.523Z","pc":"brexui-macbookpro-2-local","team":"stagora","sid":"my138bfha41t","t":"click","page":"Figma_Workbench","tab":"","label":"일정/작업","key":"","el":"a","area":"nav","to":"Work"}
