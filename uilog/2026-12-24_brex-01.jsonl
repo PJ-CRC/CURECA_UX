@@ -207,3 +207,5 @@
 {"at":"2026-12-24T08:24:05.655Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"schedule","from":"Work","fromTab":"backlog","via":"tab"}
 {"at":"2026-12-24T08:24:09.764Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"schedule","label":"화면설계서 작업대기#","key":"tab-backlog","el":"tab","area":"main","to":""}
 {"at":"2026-12-24T08:24:09.769Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"backlog","from":"Work","fromTab":"schedule","via":"tab"}
+{"at":"2026-12-24T08:25:15.602Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"click","page":"Work","tab":"backlog","label":"일정","key":"tab-schedule","el":"tab","area":"main","to":""}
+{"at":"2026-12-24T08:25:15.604Z","pc":"brex-01","team":"cureca","sid":"my1560offyll","t":"tab","page":"Work","tab":"schedule","from":"Work","fromTab":"backlog","via":"tab"}
